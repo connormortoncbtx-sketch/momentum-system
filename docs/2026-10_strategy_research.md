@@ -3632,6 +3632,7 @@ Connor chose to run the 2pm condor with real money ahead of the Jan 5 review: 1 
 - `live_stack.py` keeps $100/contract in cash while CONDOR_LIVE is yes/probe/dry and ignores option positions.
 - Floor rule (Connor, Nov 24): no condor while account equity < $180 (CONDOR_FLOOR); phone alert, resume automatically above it. Connor will add regular deposits if the trial shows promise.
 - Sizing (Nov 25): CONDOR_STAKE_PCT (30) of equity / that day's max loss per contract, min 1, max CONDOR_MAX (5, a ceiling until the live record is long; binds above ~$1,270); skip if max loss per contract is outside 40–98% of the width (bad quotes). Stock bot reserves the same % in cash.
+- 3pm slot (Nov 30, Connor): CONDOR_SLOTS="14,15" splits CONDOR_STAKE_PCT across 2pm (k=1, range cut 1.4) and 3pm (k=0.5 as the 3pm paper account, range cut 1.5 = top ~10% by 3pm); 2pm always trades >= 1 contract, 3pm skips while its share can't cover a contract (account < ~$500). 2022-26 backtest at 30% total: 2pm only +5.7%/wk vs 2pm+3pm +7.2%/wk, days <= -10% 10.5% -> 8.0% (absolute levels optimistic; noon added at a fixed 30% lowered growth).
 - Switch: repo variable CONDOR_LIVE (`dry` → `yes`), CONDOR_CONTRACTS = 1. Public ledger `data/live_condor_ledger.jsonl` holds ratios only.
 
 ## Own same-day option data via Alpaca (Nov 24, 2026, `automation/chain_logger.py`)

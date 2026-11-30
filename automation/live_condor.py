@@ -52,6 +52,13 @@ UND, PROXY = "XSP", "SPY"
 K_MOVE, WING = 1.0, 1.0
 ENTRY_FROM, ENTRY_TO = dt.time(13, 58), dt.time(14, 30)
 RANGE_CUT, MIN_NAT = 1.4, 0.05
+# Entry slots (Nov 30, Connor: split the stake across 2pm and 3pm). CONDOR_SLOTS = "14" (default) or "14,15".
+# 14: 2pm, shorts 1 implied move out, skip when range so far >= 1.4x (the tested rule, top ~10% by 2pm).
+# 15: 3pm, shorts 0.5 implied moves out (the 3pm paper account's tested setup), skip when range >= 1.5x (top ~10%
+#     by 3pm in the 2020-26 skip study). Each slot gets CONDOR_STAKE_PCT / (number of slots); the 2pm slot always
+#     trades at least 1 contract, any other slot SKIPS when its share can't cover one contract.
+SLOTS = {14: dict(start=dt.time(13, 58), end=dt.time(14, 30), k=1.0, cut=1.4),
+         15: dict(start=dt.time(14, 58), end=dt.time(15, 20), k=0.5, cut=1.5)}
 # Floor rule (Connor, Nov 24): below this account equity one contract is far above the ~30% stake -> pause and ask.
 FLOOR = float(os.environ.get("CONDOR_FLOOR") or 180)
 STEP, WAIT_S, MAX_STEPS = 0.01, 45, 12
@@ -249,7 +256,7 @@ def reconcile(today, notify):
         other = [a for a in acts if a.get("activity_type") != "FILL"]
         credit = sum((1 if a.get("side", "").startswith("sell") else -1) * float(a["price"]) * float(a["qty"]) * 100 for a in fills)
         settle = sum(float(a.get("net_amount") or 0) for a in other)
-        q = max(float(a.get("qty") or 1) for a in fills)
+        q = max(1.0, sum(float(a.get("qty") or 0) for a in fills if str(a.get("side", "")).startswith("sell")) / 2)
         risk = WING * 100 * q - credit
         if not fills or risk <= 0:
             continue
@@ -275,14 +282,19 @@ def main():
         reconcile(now.date(), say)
     except Exception as ex:
         print(f"::warning::live condor reconcile failed: {str(ex)[:200]}")
-    if not (ENTRY_FROM <= now.time() <= ENTRY_TO):
-        print(f"::notice::live condor: outside the entry window ({now:%H:%M} ET) -- reconcile only"); return
+    global K_MOVE, RANGE_CUT
+    slots = [int(x) for x in (os.environ.get("CONDOR_SLOTS") or "14").replace(" ", "").split(",") if x in ("14", "15")] or [14]
+    slot = next((h for h in slots if SLOTS[h]["start"] <= now.time() <= SLOTS[h]["end"]), None)
+    if slot is None:
+        print(f"::notice::live condor: outside the entry windows {slots} ({now:%H:%M} ET) -- reconcile only"); return
+    K_MOVE, RANGE_CUT = SLOTS[slot]["k"], SLOTS[slot]["cut"]
     if not api("GET", "/v2/clock").get("is_open"):
         print("::notice::live condor: market closed"); return
     if LEDGER.exists() and any(json.loads(l).get("date") == now.date().isoformat() and json.loads(l).get("mode") == mode
+                               and json.loads(l).get("slot", 14) == slot
                                for l in LEDGER.read_text().splitlines() if l.strip()):
         print("::notice::live condor: already handled today"); return
-    row = {"date": now.date().isoformat(), "mode": mode}   # no quantity: public repo
+    row = {"date": now.date().isoformat(), "mode": mode, "slot": slot}   # no quantity: public repo
     from automation.fed_calendar import fed_event, LAST_KNOWN
     ev = fed_event(now.date())
     if ev:
@@ -307,12 +319,16 @@ def main():
         row["status"] = f"error: {str(ex)[:160]}"
         _finish(row); notify_alert("Live XSP condor", f"{mode}: could not price today's condor: {ex}"); return
     row.update(credit_frac_natural=round(e["natural"] / WING, 3), credit_frac_mid=round(e["mid"] / WING, 3), feed=e["feed"])
-    pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100
+    pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100 / len(slots)
+    too_small = False
     ml = (WING - e["natural"]) * 100                      # max loss per contract at the natural credit
     bad_ml = not (0.40 * WING * 100 <= ml <= 0.98 * WING * 100)
     if pct > 0 and not bad_ml:
         cap = max(1, int(os.environ.get("CONDOR_MAX") or 5))
-        want = max(1, int(pct * eq // ml))
+        want = int(pct * eq // ml)
+        if want < 1 and slot != slots[0]:
+            too_small = True
+        want = max(1, want)
         qty = min(want, cap)
         sizing_note = (f"; stake {pct * 100:.0f}% of ${eq:,.0f} / ${ml:,.0f} max loss = {want} contract(s)"
                        + (f", CAPPED at {cap} (raise CONDOR_MAX to go higher)" if want > cap else ""))
@@ -324,6 +340,8 @@ def main():
     need = (WING - max(e["natural"], 0)) * 100 * qty
     if bad_ml:
         row["status"] = "skipped: max loss per contract looks wrong (bad quotes?)"
+    elif too_small:
+        row["status"] = f"skipped: account too small for a second slot ({pct * 100:.0f}% of the account < 1 contract)"
     elif rr is not None and rr >= RANGE_CUT:
         row["status"] = "skipped: high range day"
     elif e["natural"] < MIN_NAT:
@@ -349,7 +367,7 @@ def main():
         except RuntimeError as ex:
             row["status"] = f"error: {str(ex)[:160]}"
     _finish(row)
-    msg = f"{mode.upper()} {row['date']}: {row['status']}\n{plan}\noptions buying power covers it: {obp >= need}"
+    msg = f"{mode.upper()} {row['date']} {slot}:00 ET: {row['status']}\n{plan}\noptions buying power covers it: {obp >= need}"
     (notify_alert if row["status"].startswith(("error", "probe: order REJECTED")) else notify_success)("Live XSP condor", msg)
     print(f"::notice::live condor ({mode}): {row['status']}; credit/width natural {row.get('credit_frac_natural')}, "
           f"range ratio {row.get('range_ratio')}")
