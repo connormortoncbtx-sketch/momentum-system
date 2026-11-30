@@ -13,7 +13,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 28.73,
-      "order_id": "4ed63432-8f8c-4595-a90a-93fdd2228323"
+      "order_id": "4ed63432-8f8c-4595-a90a-93fdd2228323",
+      "hard_stop_order_id": "ca7fc75d-7b5d-4167-81fb-4b066a24d396",
+      "hard_stop_price": 25.87,
+      "entry_price_actual": 28.74
     },
     "AGL": {
       "shares": 68,
@@ -27,7 +30,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 85.75,
-      "order_id": "8a5dcb18-beb9-41b9-9708-52f4da43b84c"
+      "order_id": "8a5dcb18-beb9-41b9-9708-52f4da43b84c",
+      "hard_stop_order_id": "bb118971-9df5-4eab-b62d-ced5e7f6fcbe",
+      "hard_stop_price": 79.52,
+      "entry_price_actual": 88.36
     },
     "DAVE": {
       "shares": 23,
@@ -41,7 +47,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 246.37,
-      "order_id": "d4e5cc0f-fc50-441d-ba9c-3330330c14d0"
+      "order_id": "d4e5cc0f-fc50-441d-ba9c-3330330c14d0",
+      "hard_stop_order_id": "783f092e-7493-4360-b6c6-304faa55f7b3",
+      "hard_stop_price": 228.23,
+      "entry_price_actual": 245.41
     },
     "SMTC": {
       "shares": 57,
@@ -55,7 +64,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 103.22,
-      "order_id": "9d4036c0-e527-4b11-9f0f-21c40b49ca77"
+      "order_id": "9d4036c0-e527-4b11-9f0f-21c40b49ca77",
+      "hard_stop_order_id": "e69a3ecc-d824-4fdc-b07a-205e3beb3fd8",
+      "hard_stop_price": 92.91,
+      "entry_price_actual": 103.23
     },
     "SECZ": {
       "shares": 861,
@@ -69,7 +81,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 6.86,
-      "order_id": "f1a531e6-6bbc-4bac-8a3a-fa2190d2e256"
+      "order_id": "f1a531e6-6bbc-4bac-8a3a-fa2190d2e256",
+      "hard_stop_order_id": "93187821-fbc0-412a-bb88-79995d0a0657",
+      "hard_stop_price": 6.13,
+      "entry_price_actual": 6.86
     },
     "ROG": {
       "shares": 49,
@@ -83,7 +98,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 118.21,
-      "order_id": "d144d809-c47a-488b-8df6-673ca84dc8ac"
+      "order_id": "d144d809-c47a-488b-8df6-673ca84dc8ac",
+      "hard_stop_order_id": "ef0532fb-107a-4b13-9f9a-3d60370fa423",
+      "hard_stop_price": 112.04,
+      "entry_price_actual": 120.47
     },
     "TEAM": {
       "shares": 41,
@@ -97,7 +115,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 141.12,
-      "order_id": "b83a590b-31d7-48f0-a503-dbd0eb8cbbbe"
+      "order_id": "b83a590b-31d7-48f0-a503-dbd0eb8cbbbe",
+      "hard_stop_order_id": "cf71b60f-51d1-4567-b94b-8ebc3e6bae34",
+      "hard_stop_price": 135.18,
+      "entry_price_actual": 145.35
     },
     "FTNT": {
       "shares": 41,
@@ -111,7 +132,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 143.84,
-      "order_id": "2adb8459-53d5-4085-bb7f-18c1c971b91e"
+      "order_id": "2adb8459-53d5-4085-bb7f-18c1c971b91e",
+      "hard_stop_order_id": "daa37c9a-97ac-4874-bd3f-5fe0037a922a",
+      "hard_stop_price": 130.44,
+      "entry_price_actual": 144.93
     },
     "AMPL": {
       "shares": 334,
@@ -125,7 +149,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 17.66,
-      "order_id": "7ec7b915-b8eb-4985-9b89-43725d1b3214"
+      "order_id": "7ec7b915-b8eb-4985-9b89-43725d1b3214",
+      "hard_stop_order_id": "503cdb08-85f8-4e09-a8ab-7faa1f0be4da",
+      "hard_stop_price": 16.42,
+      "entry_price_actual": 17.66
     },
     "NABL": {
       "shares": 1104,
@@ -139,7 +166,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 5.34,
-      "order_id": "a833a468-b814-4358-afd5-98dd2e57abd0"
+      "order_id": "a833a468-b814-4358-afd5-98dd2e57abd0",
+      "hard_stop_order_id": "babb026b-afcb-4bd8-92ce-8fd58a75ce4f",
+      "hard_stop_price": 4.98,
+      "entry_price_actual": 5.35
     }
   },
   "entry_date": "2026-11-30"
