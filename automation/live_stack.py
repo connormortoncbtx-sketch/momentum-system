@@ -84,11 +84,13 @@ CONDOR_MAXLOSS_SPY2, CONDOR_RISK = 170.0, 0.04   # SPY $2-wide condor, ~max loss
 # cash per contract (a $1-wide condor's max loss) out of the stock/SGOV targets, and never touch option positions.
 CONDOR_ON = (os.environ.get("CONDOR_LIVE") or "").strip().lower() in ("yes", "probe", "dry")
 def condor_reserve(equity):
-    """Cash kept for the condor: CONDOR_STAKE_PCT of equity (capped at CONDOR_MAX x $100), else $100 per contract."""
+    """Cash kept for the condor: CONDOR_STAKE_PCT of equity (capped at CONDOR_MAX x $100 per slot), else $100 per
+    contract. At least $100 per slot that can trade (a second slot only trades once its share covers a contract)."""
     if not CONDOR_ON:
         return 0.0
     pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100
-    cap = 100.0 * max(1, int(os.environ.get("CONDOR_MAX") or 5))
+    n_slots = len([x for x in (os.environ.get("CONDOR_SLOTS") or "14").split(",") if x.strip() in ("14", "15")]) or 1
+    cap = 100.0 * max(1, int(os.environ.get("CONDOR_MAX") or 5)) * n_slots       # per-slot ceiling x slots
     return min(max(pct * equity, 100.0), cap) if pct > 0 else 100.0 * max(1, int(os.environ.get("CONDOR_CONTRACTS") or 1))
 
 
