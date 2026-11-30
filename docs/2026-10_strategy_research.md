@@ -3677,3 +3677,11 @@ Connor: "optimize all components, backed with data, but not overfit to the point
 | C5 | News shock (after entry) | close the condor at the next 15-min mark when crisis+geopolitics headlines in the prior 15 min ≥ the trailing-60-day 98th percentile | Sharpe up vs hold in chain data; closing cost at the logged natural |
 | C6 | Second trade | add the 3pm condor ($1 wings) at half stake each | live/paper 3pm record within its backtest range at the Jan 5 review AND combined Sharpe up in chain data |
 Expected sample by March: ~60–80 trading days of chain data — enough to reject clearly bad rules, not to prove small gains; a C-test that "passes" on chain data alone goes to paper/shadow first. Condor-side trials so far: range skip (passed), CNN/GBM/NN skip, VIX level/term (failed), inverse-CNN (failed), Fed-day (weak; adopted as insurance), = 7; C1–C6 add 6 families.
+
+## Trading the condor's skip days (Nov 30, 2026)
+Connor: use the days the condor skips. (1) Reverse the condor (buy it / a straddle): on range-rule skip days the condor seller's mean is -0.2% / -1.6% (2pm, 2020-23 / 2024-26) and -2.7% / -8.4% (3pm; only the last t -2.3) — roughly break-even, so a buyer's gain is far smaller than the extra ~$0.10 bid-ask a buyer pays. Rejected without a new test. (2) Intraday momentum (`research/intraday_momentum_skip.py`, pre-registered): on skip days, does SPY continue in the day's direction from entry to the close? SPY 5-min bars 2018-26.
+| Primary: sign vs prior close, skip days | 2018-21 | 2022-26 |
+|---|---|---|
+| 14:00 entry → close | +9.0 bp, hit 45%, t 0.9 (n 129) | **-6.9 bp**, hit 47%, t -1.2 (n 103) |
+| 15:00 entry → close | +13.6 bp, t 2.1 (n 156) | +0.2 bp, t 0.0 (n 151) |
+**Fail** — the sign flips at 14:00 and the 15:00 effect vanished in the daily-expiry era (plausibly 0DTE dealer hedging). Skip days do keep moving (mean absolute move to the close 42-64 bp vs ~29 bp on other days), confirming the skip rule, but the direction is unpredictable and option prices already charge for the bigger move. Skip days stay flat. Trials +2.
