@@ -266,6 +266,157 @@
           "pm_volume": 0
         }
       }
+    },
+    {
+      "check_num": 3,
+      "check_name": "7:00",
+      "timestamp": "13:01:33",
+      "prices": {
+        "NTSK": {
+          "premarket_price": 29.0,
+          "prior_close": 28.5,
+          "gap_pct": 0.0175,
+          "pm_volume": 0
+        },
+        "AGL": {
+          "premarket_price": 85.75,
+          "prior_close": 85.75,
+          "gap_pct": 0.0,
+          "pm_volume": 0
+        },
+        "DAVE": {
+          "premarket_price": 250.0,
+          "prior_close": 246.37,
+          "gap_pct": 0.0147,
+          "pm_volume": 0
+        },
+        "SMTC": {
+          "premarket_price": 100.72,
+          "prior_close": 97.36,
+          "gap_pct": 0.0345,
+          "pm_volume": 0
+        },
+        "SECZ": {
+          "premarket_price": 6.69,
+          "prior_close": 6.81,
+          "gap_pct": -0.0176,
+          "pm_volume": 0
+        },
+        "ROG": {
+          "premarket_price": 119.5,
+          "prior_close": 118.21,
+          "gap_pct": 0.0109,
+          "pm_volume": 0
+        },
+        "TEAM": {
+          "premarket_price": 145.6,
+          "prior_close": 145.95,
+          "gap_pct": -0.0024,
+          "pm_volume": 0
+        },
+        "FTNT": {
+          "premarket_price": 141.87,
+          "prior_close": 139.48,
+          "gap_pct": 0.0171,
+          "pm_volume": 0
+        },
+        "AMPL": {
+          "premarket_price": 17.76,
+          "prior_close": 17.64,
+          "gap_pct": 0.0068,
+          "pm_volume": 0
+        },
+        "NABL": {
+          "premarket_price": 5.41,
+          "prior_close": 5.38,
+          "gap_pct": 0.0056,
+          "pm_volume": 0
+        },
+        "SENS": {
+          "premarket_price": 8.9,
+          "prior_close": 8.85,
+          "gap_pct": 0.0056,
+          "pm_volume": 0
+        },
+        "COHR": {
+          "premarket_price": 235.3,
+          "prior_close": 223.79,
+          "gap_pct": 0.0514,
+          "pm_volume": 0
+        },
+        "ALAB": {
+          "premarket_price": 214.98,
+          "prior_close": 206.84,
+          "gap_pct": 0.0394,
+          "pm_volume": 0
+        },
+        "PAR": {
+          "premarket_price": 24.48,
+          "prior_close": 24.31,
+          "gap_pct": 0.007,
+          "pm_volume": 0
+        },
+        "OUST": {
+          "premarket_price": 28.83,
+          "prior_close": 28.23,
+          "gap_pct": 0.0213,
+          "pm_volume": 0
+        },
+        "UI": {
+          "premarket_price": 671.0,
+          "prior_close": 658.35,
+          "gap_pct": 0.0192,
+          "pm_volume": 0
+        },
+        "ASAN": {
+          "premarket_price": 10.0,
+          "prior_close": 9.98,
+          "gap_pct": 0.002,
+          "pm_volume": 0
+        },
+        "VIAV": {
+          "premarket_price": 28.91,
+          "prior_close": 28.15,
+          "gap_pct": 0.027,
+          "pm_volume": 0
+        },
+        "DDOG": {
+          "premarket_price": 169.75,
+          "prior_close": 165.75,
+          "gap_pct": 0.0241,
+          "pm_volume": 0
+        },
+        "NTNX": {
+          "premarket_price": 46.65,
+          "prior_close": 46.5,
+          "gap_pct": 0.0032,
+          "pm_volume": 0
+        },
+        "ACLS": {
+          "premarket_price": 105.97,
+          "prior_close": 103.0,
+          "gap_pct": 0.0288,
+          "pm_volume": 0
+        },
+        "ASML": {
+          "premarket_price": 1341.43,
+          "prior_close": 1325.82,
+          "gap_pct": 0.0118,
+          "pm_volume": 0
+        },
+        "UMAC": {
+          "premarket_price": 9.85,
+          "prior_close": 9.57,
+          "gap_pct": 0.0293,
+          "pm_volume": 0
+        },
+        "BLZE": {
+          "premarket_price": 7.01,
+          "prior_close": 6.88,
+          "gap_pct": 0.0189,
+          "pm_volume": 0
+        }
+      }
     }
   ]
 }
