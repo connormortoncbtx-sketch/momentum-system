@@ -3741,3 +3741,5 @@
 {"timestamp": "2026-11-30T04:36:08.864243+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Skipped: not a normal trading week", "metrics": {}, "errors": []}
 {"timestamp": "2026-11-30T09:28:27.136096+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Starting weekend refresh (manual_refresh)", "metrics": {}, "errors": []}
 {"timestamp": "2026-11-30T09:47:56.209074+00:00", "workflow": "weekend_refresh", "status": "success", "message": "Refresh complete (manual_refresh)", "metrics": {"run_label": "manual_refresh", "symbols": 2524, "regime": "risk_off_mild", "top_pick": "SECZ", "top_score": 0.808}, "errors": []}
+{"timestamp": "2026-11-30T12:01:28.173509+00:00", "workflow": "premarket_monitor", "status": "info", "message": "Starting premarket monitor", "metrics": {}, "errors": []}
+{"timestamp": "2026-11-30T14:01:41.766986+00:00", "workflow": "premarket_monitor", "status": "success", "message": "Completed 5 premarket checks", "metrics": {"date": "2026-11-30", "checks_done": 5, "tickers_tracked": 30, "go": 26, "caution": 0, "skip": 0}, "errors": []}
