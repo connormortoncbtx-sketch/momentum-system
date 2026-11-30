@@ -1,37 +1,5 @@
 [
   {
-    "run_label": "manual_refresh",
-    "timestamp": "2026-09-14T06:08:36.369142",
-    "regime": "choppy_neutral",
-    "top_5": [
-      {
-        "symbol": "SLN",
-        "alpha_score": 0.735204,
-        "alpha_rank": 3
-      },
-      {
-        "symbol": "SNDK",
-        "alpha_score": 0.682582,
-        "alpha_rank": 14
-      },
-      {
-        "symbol": "AMLX",
-        "alpha_score": 0.662255,
-        "alpha_rank": 29
-      },
-      {
-        "symbol": "AMPL",
-        "alpha_score": 0.68554,
-        "alpha_rank": 13
-      },
-      {
-        "symbol": "DNA",
-        "alpha_score": 0.695071,
-        "alpha_rank": 10
-      }
-    ]
-  },
-  {
     "run_label": "sunday_night",
     "timestamp": "2026-09-21T02:09:11.089715",
     "regime": "trending_mixed",
@@ -636,6 +604,38 @@
         "symbol": "CAI",
         "alpha_score": 0.9322429999999999,
         "alpha_rank": 9
+      }
+    ]
+  },
+  {
+    "run_label": "manual_refresh",
+    "timestamp": "2026-11-30T09:47:56.205066",
+    "regime": "risk_off_mild",
+    "top_5": [
+      {
+        "symbol": "SECZ",
+        "alpha_score": 0.8080489999999999,
+        "alpha_rank": 9
+      },
+      {
+        "symbol": "SENS",
+        "alpha_score": 0.798271,
+        "alpha_rank": 16
+      },
+      {
+        "symbol": "XRPN",
+        "alpha_score": 0.7846519999999999,
+        "alpha_rank": 31
+      },
+      {
+        "symbol": "NTSK",
+        "alpha_score": 0.905164,
+        "alpha_rank": 1
+      },
+      {
+        "symbol": "ASAN",
+        "alpha_score": 0.774478,
+        "alpha_rank": 43
       }
     ]
   }
