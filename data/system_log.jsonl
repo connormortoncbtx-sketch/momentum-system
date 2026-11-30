@@ -3751,3 +3751,5 @@
 {"timestamp": "2026-11-30T21:11:36.262308+00:00", "workflow": "alpaca_trader", "status": "success", "message": "place_stops: 10 placed, 0 adopted, 0 skipped, 0 failed", "metrics": {"placed": 10, "adopted": 0, "skipped": 0, "failed": 0}, "errors": []}
 {"timestamp": "2026-11-30T23:00:37.255904+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Starting weekend refresh (manual_refresh)", "metrics": {}, "errors": []}
 {"timestamp": "2026-11-30T23:00:37.258537+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Skipped: manual_refresh already ran today (2026-11-30)", "metrics": {}, "errors": []}
+{"timestamp": "2026-11-30T23:52:22.062485+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Starting weekend refresh (manual_refresh)", "metrics": {}, "errors": []}
+{"timestamp": "2026-11-30T23:52:22.064852+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Skipped: manual_refresh already ran today (2026-11-30)", "metrics": {}, "errors": []}
