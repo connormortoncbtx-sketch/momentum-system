@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ET = ZoneInfo("America/New_York")
 OUT = ROOT / "data" / "chain_log"
 DATA, TRADE = "https://data.alpaca.markets", "https://paper-api.alpaca.markets"
-UNDS = ("SPY", "QQQ", "XSP", "XND")   # XND = Nasdaq-100 micro index option (QQQ-sized, cash-settled), added Nov 30 to compare with QQQ/XSP
+UNDS = ("SPY", "QQQ", "XSP", "XND", "IWM")   # XND = Nasdaq-100 micro index option (QQQ-sized, cash-settled), added Nov 30 to compare with QQQ/XSP; IWM (Russell 2000, daily expiries) added Nov 30
 K_GRID = (0.5, 0.75, 1.0, 1.25, 1.5)
 WINGS = (1, 2, 5)
 FIRST, LAST = dt.time(10, 0), dt.time(15, 45)
