@@ -189,16 +189,41 @@ def price_condor(today):
 
 
 # ------------------------------------------------------------------ orders
-def leg_body(legs):
-    return [{"symbol": legs["long_put"], "ratio_qty": "1", "side": "buy", "position_intent": "buy_to_open"},
-            {"symbol": legs["short_put"], "ratio_qty": "1", "side": "sell", "position_intent": "sell_to_open"},
-            {"symbol": legs["short_call"], "ratio_qty": "1", "side": "sell", "position_intent": "sell_to_open"},
-            {"symbol": legs["long_call"], "ratio_qty": "1", "side": "buy", "position_intent": "buy_to_open"}]
+def open_option_positions():
+    """{symbol: signed qty} of open XSP option positions (an earlier slot's legs, same day)."""
+    try:
+        return {p["symbol"]: float(p["qty"]) for p in api("GET", "/v2/positions") if UND in p.get("symbol", "")
+                and "option" in str(p.get("asset_class", "")).lower()}
+    except Exception:
+        return {}
+
+
+def leg_body(legs, qty=1, held=None):
+    """A later slot can BUY a strike the earlier slot is SHORT (e.g. 3pm wing = 2pm short strike). Alpaca then needs
+    buy_to_close for that leg (Dec 1 error 42210000). Netting is economically identical: same strikes, same total
+    max loss. Raises if a leg would only partly close (mixed open/close in one leg is not allowed)."""
+    held = held or {}
+    out = []
+    for name, side in (("long_put", "buy"), ("short_put", "sell"), ("short_call", "sell"), ("long_call", "buy")):
+        sym, h = legs[name], held.get(legs[name], 0.0)
+        if side == "buy" and h < 0:
+            if -h < qty:
+                raise RuntimeError(f"leg {name} would partly close an earlier short ({-h:g} < {qty})")
+            intent = "buy_to_close"
+        elif side == "sell" and h > 0:
+            if h < qty:
+                raise RuntimeError(f"leg {name} would partly close an earlier long ({h:g} < {qty})")
+            intent = "sell_to_close"
+        else:
+            intent = f"{side}_to_open"
+        out.append({"symbol": sym, "ratio_qty": "1", "side": side, "position_intent": intent})
+    return out
 
 
 def place(legs, qty, credit):                     # negative limit = credit (the paper account's verified convention)
     return api("POST", "/v2/orders", {"order_class": "mleg", "qty": str(qty), "type": "limit", "time_in_force": "day",
-                                      "limit_price": f"{-credit:.2f}", "legs": leg_body(legs)})
+                                      "limit_price": f"{-credit:.2f}",
+                                      "legs": leg_body(legs, qty, open_option_positions())})
 
 
 def cancel(oid):
