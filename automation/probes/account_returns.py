@@ -19,6 +19,9 @@ for i in range(1, len(days)):
     f = flow.get(days[i], 0.0)
     r = (eq[i] - eq[i - 1] - f) / eq[i - 1] if eq[i - 1] else 0
     rows.append((days[i], r)); lines.append(f"{days[i]}: equity ${eq[i]:,.2f}, deposits ${f:,.2f}, return {r * 100:+.2f}%")
+base = eq[-1] or 1
+print("::notice::series: " + " | ".join(f"{d} {(e or 0) / base:.3f}" for d, e in zip(days, eq)) + " || ts " + str(h["timestamp"][-3:]))
+print("::notice::flow dates: " + ", ".join(f"{k} {'in' if v > 0 else 'out'}" for k, v in sorted(flow.items())) + " | activity date fields: " + str([(a.get('date'), a.get('transaction_time', '')[:19], a.get('activity_type')) for a in acts][:4]))
 for d, r in rows[-6:]:
     print(f"::notice::{d}: deposit-adjusted return {r * 100:+.2f}%")
 try:
