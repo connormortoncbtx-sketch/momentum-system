@@ -1,0 +1,30 @@
+name: Weekly condor stake report (growth-optimal stake from live results; report only)
+on:
+  schedule:
+    - cron: '17 15 * * 6'   # Saturday ~10am ET (late runs are fine: weekly report)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install numpy
+      - name: Report
+        env:
+          NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL }}
+          CONDOR_STAKE_PCT: ${{ vars.CONDOR_STAKE_PCT }}
+        run: python automation/condor_kelly_report.py
+      - name: Commit (ratios only)
+        run: |
+          git config user.name  "momentum-bot"
+          git config user.email "momentum-bot@users.noreply.github.com"
+          git add data/condor_kelly.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "condor stake report: $(date +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 3; done
