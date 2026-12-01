@@ -2,3 +2,4 @@
 {"date": "2026-11-30", "mode": "yes", "range_ratio": 0.465, "credit_frac_natural": 0.24, "credit_frac_mid": 0.29, "feed": "live-key/indicative", "status": "filled", "steps": 4, "credit_frac": 0.25}
 {"date": "2026-11-30", "ror": 0.3333, "events": []}
 {"date": "2026-12-01", "mode": "yes", "slot": 14, "range_ratio": 0.453, "credit_frac_natural": 0.1, "credit_frac_mid": 0.17, "feed": "live-key/indicative", "status": "filled", "steps": 3, "credit_frac": 0.15}
+{"date": "2026-12-01", "mode": "yes", "slot": 15, "range_ratio": 0.458, "credit_frac_natural": 0.18, "credit_frac_mid": 0.23, "feed": "live-key/indicative", "status": "error: POST /v2/orders -> 422: {\"code\":42210000,\"message\":\"position intent mismatch, inferred: buy_to_close, specified: buy_to_open\"}"}
