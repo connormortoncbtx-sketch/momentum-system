@@ -3677,6 +3677,7 @@ Connor: "optimize all components, backed with data, but not overfit to the point
 | C4 | News shock (pre-entry) | skip when crisis+geopolitics headline count 12:00–14:00 ET is in its top 10% (trailing 60 days) | as C1 |
 | C5 | News shock (after entry) | close the condor at the next 15-min mark when crisis+geopolitics headlines in the prior 15 min ≥ the trailing-60-day 98th percentile | Sharpe up vs hold in chain data; closing cost at the logged natural |
 | C6 | Second trade | add the 3pm condor ($1 wings) at half stake each | live/paper 3pm record within its backtest range at the Jan 5 review AND combined Sharpe up in chain data |
+| C7 | Third slot: noon vs 1pm (added Dec 1) | condor at 12:00 and at 13:00 (k=1, $1 wings) alongside 2pm+3pm at an equal 1/3 split of the same total stake | correlation with the 2pm condor in chain data; pick the slot whose 3-way split raises weekly growth vs 2pm+3pm in chain data AND in the backtest grid (12:00 / 13:00 entries) |
 Expected sample by March: ~60–80 trading days of chain data — enough to reject clearly bad rules, not to prove small gains; a C-test that "passes" on chain data alone goes to paper/shadow first. Condor-side trials so far: range skip (passed), CNN/GBM/NN skip, VIX level/term (failed), inverse-CNN (failed), Fed-day (weak; adopted as insurance), = 7; C1–C6 add 6 families.
 
 ## Trading the condor's skip days (Nov 30, 2026)
