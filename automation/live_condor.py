@@ -12,6 +12,9 @@ Trade (the 2pm afternoon condor of docs/2026-10_strategy_research.md, small-acco
   strikes     shorts 1 implied move out (ATM straddle mid at entry), long wings $1 further out
   skip        on scheduled 2pm-ET Fed releases (FOMC decision and minutes days, automation/fed_calendar.py; Connor,
               Nov 28: rare days whose downside dwarfs the upside -- an insurance rule, weak backtest evidence)
+              and on the last trading day of each month (Dec 1, research/condor_calendar_skip.py: worse on month-end
+              in all 4 index x period tests, Sharpe up every time; t -1.7 / -3.2 on SPY -- a near-pass with a known
+              mechanism, month-end rebalancing orders at the close)
               when SPY's high-low range so far today >= 1.4x its 20-day mean daily range (pre-registered Nov 15 rule,
               top ~10% of days by 2pm: kept 100-118% of the P&L, removed ~1/3 of max-loss trades)
               and when the natural credit is < $0.05 (nothing to sell)
@@ -299,7 +302,9 @@ def main():
     ev = fed_event(now.date())
     if ev:
         row["status"] = f"skipped: {ev} day"
-        _finish(row); notify_success("Live XSP condor", f"{mode.upper()} {row['date']}: skipped -- {ev} at 2pm ET")
+        _finish(row); notify_success("Live XSP condor", f"{mode.upper()} {row['date']} {slot}:00 ET: skipped -- {ev} day"
+                                                         + (" (2pm ET Fed release)" if ev.startswith("Fed") else
+                                                            " (month-end rebalancing flows into the close)"))
         print(f"::notice::live condor: skipped ({ev} day)"); return
     if now.date().isoformat() > LAST_KNOWN:
         notify_alert("Live XSP condor", "Fed calendar in automation/fed_calendar.py has run out -- extend it")

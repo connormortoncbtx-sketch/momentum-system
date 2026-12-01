@@ -13,7 +13,27 @@ MINUTES_DAYS = {(dt.date.fromisoformat(d) + dt.timedelta(days=21)).isoformat() f
 LAST_KNOWN = max(DECISION_DAYS | MINUTES_DAYS)
 
 
+# Full-day NYSE closures (same list as live_stack.NYSE_HOLIDAYS); extend before 2028.
+NYSE_HOLIDAYS = {dt.date.fromisoformat(d) for d in (
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07",
+    "2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24")}
+
+
+def is_month_end(day):
+    """True on the last NYSE trading day of the month (condor skip, research/condor_calendar_skip.py, Dec 1, 2026)."""
+    d = day if isinstance(day, dt.date) else dt.date.fromisoformat(day)
+    n = d + dt.timedelta(days=1)
+    while n.weekday() >= 5 or n in NYSE_HOLIDAYS:
+        n += dt.timedelta(days=1)
+    return n.month != d.month
+
+
 def fed_event(day):
     """'Fed decision' / 'Fed minutes' / None for a date or ISO string."""
     d = day if isinstance(day, str) else day.isoformat()
-    return "Fed decision" if d in DECISION_DAYS else "Fed minutes" if d in MINUTES_DAYS else None
+    if d in DECISION_DAYS:
+        return "Fed decision"
+    if d in MINUTES_DAYS:
+        return "Fed minutes"
+    return "month-end" if is_month_end(d) else None
