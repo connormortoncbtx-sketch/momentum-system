@@ -3769,3 +3769,5 @@
 {"timestamp": "2026-12-01T12:03:38.752458+00:00", "workflow": "shadow_fipveto", "status": "success", "message": "Shadow FIP+veto 2026-11-30: nav 93.3 | SPY 97.4 | held", "metrics": {"shadow_nav": 93.2709, "spy_index": 97.3734}, "errors": []}
 {"timestamp": "2026-12-01T12:05:08.856143+00:00", "workflow": "shadow_lazy", "status": "success", "message": "Shadow FIP+CNN+lazy 2026-11-30: nav 93.0 | SPY 97.4 | held", "metrics": {"shadow_nav": 93.0492, "spy_index": 97.3734}, "errors": []}
 {"timestamp": "2026-12-01T17:44:53.173579+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 26 judged-eligible, new long 0, new short 11, open trades 553, diversified-book NAV 82.54", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-01T20:46:41.165255+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=entry", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-01T20:46:41.167620+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not entry day (expected monday)", "metrics": {}, "errors": []}
