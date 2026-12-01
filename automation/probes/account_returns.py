@@ -3,11 +3,11 @@ import json, os, urllib.request, urllib.parse
 H = {"APCA-API-KEY-ID": os.environ["KL"], "APCA-API-SECRET-KEY": os.environ["SL"]}
 B = "https://api.alpaca.markets"
 get = lambda p, **q: json.loads(urllib.request.urlopen(urllib.request.Request(B + p + ("?" + urllib.parse.urlencode(q) if q else ""), headers=H), timeout=30).read())
-h = get("/v2/account/portfolio/history", period="2W", timeframe="1D", intraday_reporting="market_hours")
+h = get("/v2/account/portfolio/history", period="1M", timeframe="1D")
 import datetime as dt
 days = [dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat() for t in h["timestamp"]]
 eq = h["equity"]
-acts = get("/v2/account/activities", activity_types="CSD,CSW,JNLC,WIRE", after=(dt.date.today() - dt.timedelta(days=20)).isoformat())
+acts = get("/v2/account/activities", activity_types="CSD,CSW,JNLC", after=(dt.date.today() - dt.timedelta(days=20)).isoformat() + "T00:00:00Z")
 flow = {}
 for a in acts:
     d = (a.get("date") or a.get("transaction_time", "")[:10])
