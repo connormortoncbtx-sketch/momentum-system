@@ -15,6 +15,8 @@ quotes are not redistributed):
 Settlement (the 4pm close vs the strikes) is computed later in research from daily closes, so nothing is kept open.
 It also starts shadow #11 (automation/shadow_premium.py) inside its noon / 2pm / 3pm windows, which its own cron misses.
 Output: data/chain_log/YYYY-MM-DD.csv.gz (one row per underlying x time x k x wing).
+Depth (Nov 30, scaling question): quoted sizes on the four legs at the natural prices (natural_depth = the smallest),
+to find where each product's depth runs out (XSP -> SPY -> SPX switch points). Old files lack these columns.
 Open interest (Nov 28): once a day, each same-day contract's open interest (OCC, as of the prior close) ->
 data/chain_log/oi_YYYY-MM-DD.csv.gz (und, type, strike, open_interest) -- the input for a dealer-gamma estimate.
 News (Nov 28, Connor: market-moving news isn't just the Fed -- wars, layoffs, CEO news...): each snapshot also counts
@@ -42,13 +44,15 @@ ROOT = Path(__file__).resolve().parent.parent
 ET = ZoneInfo("America/New_York")
 OUT = ROOT / "data" / "chain_log"
 DATA, TRADE = "https://data.alpaca.markets", "https://paper-api.alpaca.markets"
-UNDS = ("SPY", "QQQ", "XSP", "XND", "IWM")   # XND = Nasdaq-100 micro index option (QQQ-sized, cash-settled), added Nov 30 to compare with QQQ/XSP; IWM (Russell 2000, daily expiries) added Nov 30
+UNDS = ("SPY", "QQQ", "XSP", "XND", "IWM", "SPX")   # SPX added Nov 30 (scaling: depth vs XSP)   # XND = Nasdaq-100 micro index option (QQQ-sized, cash-settled), added Nov 30 to compare with QQQ/XSP; IWM (Russell 2000, daily expiries) added Nov 30
 K_GRID = (0.5, 0.75, 1.0, 1.25, 1.5)
 WINGS = (1, 2, 5)
 FIRST, LAST = dt.time(10, 0), dt.time(15, 45)
 SHADOW_AT = (dt.time(12, 5), dt.time(14, 5), dt.time(15, 5))
 FIELDS = ["date", "time", "und", "feed", "spot", "straddle_mid", "straddle_nat", "k", "wing", "ps", "cs",
-          "condor_nat", "condor_mid", "put_nat", "put_mid", "call_nat", "call_mid", "leg_spread_share", "n_quotes"]
+          "condor_nat", "condor_mid", "put_nat", "put_mid", "call_nat", "call_mid", "leg_spread_share", "n_quotes",
+          "natural_depth", "short_put_bid_size", "short_call_bid_size", "long_put_ask_size", "long_call_ask_size",
+          "atm_call_sizes"]
 
 
 def get(base, path, **q):
@@ -78,7 +82,7 @@ def chain(und, day):
                     bp, ap = float(lq.get("bp") or 0), float(lq.get("ap") or 0)
                     if ap > 0:
                         tail = sym[-15:]                       # yymmdd + C/P + 8-digit strike x1000
-                        out[(tail[6], int(tail[7:]) / 1000)] = (bp, ap)
+                        out[(tail[6], int(tail[7:]) / 1000)] = (bp, ap, float(lq.get("bs") or 0), float(lq.get("as") or 0))
                 tok = js.get("next_page_token")
                 if not tok:
                     break
@@ -122,13 +126,16 @@ def rows_for(und, now, Q, feed):
             put_nat, put_mid = sp[0] - bp_[1], (sp[0] + sp[1]) / 2 - (bp_[0] + bp_[1]) / 2
             call_nat, call_mid = sc_[0] - bc[1], (sc_[0] + sc_[1]) / 2 - (bc[0] + bc[1]) / 2
             cmid = put_mid + call_mid
-            spread = sum(a - b for b, a in (sp, sc_, bp_, bc))
+            spread = sum(x[1] - x[0] for x in (sp, sc_, bp_, bc))
+            depth = min(sp[2], sc_[2], bp_[3], bc[3])               # contracts quoted at the natural prices
             out.append(dict(date=now.date().isoformat(), time=f"{now:%H:%M}", und=und, feed=feed, spot=round(S, 3),
                             straddle_mid=round(M, 4), straddle_nat=round(nat_str, 4), k=k, wing=w, ps=ps, cs=cs,
                             condor_nat=round(put_nat + call_nat, 4), condor_mid=round(cmid, 4),
                             put_nat=round(put_nat, 4), put_mid=round(put_mid, 4), call_nat=round(call_nat, 4),
                             call_mid=round(call_mid, 4),
-                            leg_spread_share=round(spread / cmid, 4) if cmid > 0 else None, n_quotes=len(Q)))
+                            leg_spread_share=round(spread / cmid, 4) if cmid > 0 else None, n_quotes=len(Q),
+                            natural_depth=depth, short_put_bid_size=sp[2], short_call_bid_size=sc_[2],
+                            long_put_ask_size=bp_[3], long_call_ask_size=bc[3], atm_call_sizes=f"{c[2]:g}/{c[3]:g}"))
     return out
 
 
