@@ -65,6 +65,10 @@ SLOTS = {14: dict(start=dt.time(13, 58), end=dt.time(14, 30), k=1.0, cut=1.4),
 # Floor rule (Connor, Nov 24): below this account equity one contract is far above the ~30% stake -> pause and ask.
 FLOOR = float(os.environ.get("CONDOR_FLOOR") or 180)
 STEP, WAIT_S, MAX_STEPS = 0.01, 45, 12
+# Dec 2: Alpaca's free (indicative) quotes show much wider spreads than the real market on calm days (natural $0.05
+# vs a real fill of $0.15, above the $0.14 mid). The thin-credit and bad-quote checks therefore use the MID credit,
+# and the order never steps more than MAX_GIVE below the mid (nor below the natural or MIN_NAT).
+MAX_GIVE = 0.05
 
 
 # ------------------------------------------------------------------ http
@@ -243,6 +247,7 @@ def credit_of(st):
 def work_order(e, qty):
     """Mid -> natural in $0.01 steps; returns (status, credit, steps)."""
     price, steps = max(e["mid"], e["natural"]), 0
+    e["mid0"] = e["mid"]
     while True:
         o = place(e["legs"], qty, price)
         t0 = time.time()
@@ -263,9 +268,10 @@ def work_order(e, qty):
             e["natural"] = round(q[L["short_put"]][0] + q[L["short_call"]][0] - q[L["long_put"]][1] - q[L["long_call"]][1], 2)
         except Exception:
             pass
-        nxt = round(max(e["natural"], price - STEP), 2)
-        if steps > MAX_STEPS or e["natural"] < MIN_NAT or nxt == price:
-            return "no fill at natural", None, steps
+        floor = max(e["natural"], e["mid0"] - MAX_GIVE, MIN_NAT)
+        nxt = round(max(floor, price - STEP), 2)
+        if steps > MAX_STEPS or nxt == price:
+            return "no fill (stopped $0.05 below the mid)", None, steps
         price = nxt
 
 
@@ -351,7 +357,7 @@ def main():
     row.update(credit_frac_natural=round(e["natural"] / WING, 3), credit_frac_mid=round(e["mid"] / WING, 3), feed=e["feed"])
     pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100 / len(slots)
     too_small = False
-    ml = (WING - e["natural"]) * 100                      # max loss per contract at the natural credit
+    ml = (WING - e["mid"]) * 100                          # max loss per contract at the mid credit (real fills ~ mid)
     bad_ml = not (0.40 * WING * 100 <= ml <= 0.98 * WING * 100)
     if pct > 0 and not bad_ml:
         cap = max(1, int(os.environ.get("CONDOR_MAX") or 5))
@@ -363,18 +369,18 @@ def main():
         sizing_note = (f"; stake {pct * 100:.0f}% of ${eq:,.0f} / ${ml:,.0f} max loss = {want} contract(s)"
                        + (f", CAPPED at {cap} (raise CONDOR_MAX to go higher)" if want > cap else ""))
     plan = (f"XSP {e['spot']:.2f}, implied move {e['move']:.2f}; sell {e['ps']:g}/{e['cs']:g}, buy {e['ps'] - WING:g}/"
-            f"{e['cs'] + WING:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(WING - e['natural']) * 100 * qty:,.0f}; "
+            f"{e['cs'] + WING:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(WING - e['mid']) * 100 * qty:,.0f} at mid; "
             f"SPY range so far {('%.2f' % rr) if rr is not None else 'n/a'}x its 20-day mean (skip >= {RANGE_CUT})" + sizing_note)
     acct = api("GET", "/v2/account")
     obp = float(acct.get("options_buying_power") or 0)
-    need = (WING - max(e["natural"], 0)) * 100 * qty
+    need = (WING - max(e["mid"] - MAX_GIVE, 0)) * 100 * qty
     if bad_ml:
         row["status"] = "skipped: max loss per contract looks wrong (bad quotes?)"
     elif too_small:
         row["status"] = f"skipped: account too small for a second slot ({pct * 100:.0f}% of the account < 1 contract)"
     elif rr is not None and rr >= RANGE_CUT:
         row["status"] = "skipped: high range day"
-    elif e["natural"] < MIN_NAT:
+    elif e["mid"] < MIN_NAT:
         row["status"] = "skipped: credit too small"
     elif obp < need:
         row["status"] = "skipped: not enough options buying power"
