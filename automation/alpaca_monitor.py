@@ -79,6 +79,10 @@ PAPER_MODE  = os.environ.get("ALPACA_PAPER", "true").lower() != "false"
 DATA_DIR    = Path("data")
 TRADE_STATE = DATA_DIR / "alpaca_state.json"
 POLL_INTERVAL_SECS = 60
+# Phase-2 partial sell (Connor, Dec 2, 2026): OFF. It sold ~2/3 of each winner at +2-4% the moment phase 2 triggered,
+# leaving winners at ~2.5% of the account while losers stayed ~9% each (paper week of Nov 30). Phase 2 now trails the
+# FULL position. Set PHASE2_PARTIAL_SELL=1 to restore the old behaviour.
+PHASE2_PARTIAL_SELL = os.environ.get("PHASE2_PARTIAL_SELL", "0").strip() in ("1", "true", "yes")
 
 
 # ── CLIENT ────────────────────────────────────────────────────────────────────
@@ -601,7 +605,7 @@ def upgrade_to_phase2(client, symbol: str, current_price: float,
     # If partial sell fails, we still proceed to trail placement on the
     # FULL quantity, since that's better than no coverage. Partial sell is
     # variance reduction; trail placement is core position protection.
-    sell_pct = compute_partial_sell_pct(alpha_score, weekly_vol)
+    sell_pct = compute_partial_sell_pct(alpha_score, weekly_vol) if PHASE2_PARTIAL_SELL else 0.0
     sell_qty = int(total_qty * sell_pct)
     partial_order_id = None
     partial_succeeded = False
@@ -613,6 +617,9 @@ def upgrade_to_phase2(client, symbol: str, current_price: float,
             trail_qty = free_qty(client.get_open_position(symbol))
         except Exception:
             trail_qty = 0
+    elif not PHASE2_PARTIAL_SELL:
+        log.info(f"  Step 3: Partial sell disabled (PHASE2_PARTIAL_SELL off) -- trailing the full {total_qty} shares")
+        trail_qty = total_qty
     elif sell_qty < 1 or (total_qty - sell_qty) < 1:
         log.info(f"  Step 3: Partial sell skipped -- split {total_qty}×{sell_pct:.2f} "
                  f"produces degenerate qty ({sell_qty}/{total_qty - sell_qty})")
