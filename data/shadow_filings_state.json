@@ -1,5 +1,5 @@
 {
- "since": "2026-12-01T11:40:28-05:00",
+ "since": "2026-12-02T06:14:00-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -4483,7 +4483,7 @@
    "event_type": "acquisition",
    "summary": "Completed $1.8B Birch Permian acquisition funded via $1.455B ABS securities issuance.",
    "entry_date": "2026-11-23",
-   "entry": 12.56
+   "entry": 12.28
   },
   {
    "book": "short_bad_news",
@@ -4583,7 +4583,7 @@
    "event_type": "debt_financing",
    "summary": "Company completed $396M CLO debt securitization backed by commercial loan portfolio.",
    "entry_date": "2026-11-24",
-   "entry": 8.435
+   "entry": 8.176
   },
   {
    "book": "short_bad_news",
@@ -5535,6 +5535,156 @@
    "decided": "2026-12-01T12:44:49.857945-05:00",
    "event_type": "contract_loss",
    "summary": "Company loses critical Bitcoin mining infrastructure; receives $460.7M contingent on relocation.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "PLTK",
+   "accession": "0001828016-26-000059",
+   "decided": "2026-12-02T06:15:48.766251-05:00",
+   "event_type": "restructuring",
+   "summary": "15% workforce reduction (~$15M cost) to optimize structure amid organic portfolio revenue challenges.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MITT",
+   "accession": "0001628280-26-076567",
+   "decided": "2026-12-02T06:15:53.217395-05:00",
+   "event_type": "strategic_review",
+   "summary": "Special stockholder meeting adjourned to December 17 to align merger vote timing with CHMI.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "XRN",
+   "accession": "0001628280-26-076537",
+   "decided": "2026-12-02T06:15:58.006164-05:00",
+   "event_type": "contract_win",
+   "summary": "Acquisition of 561-unit senior living portfolio in Nashville for $365M; closing December 7, 2026 pending conditions.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "XRN",
+   "accession": "0001628280-26-076537",
+   "decided": "2026-12-02T06:15:58.006164-05:00",
+   "event_type": "contract_win",
+   "summary": "Acquisition of 561-unit senior living portfolio in Nashville for $365M; closing December 7, 2026 pending conditions.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RYAM",
+   "accession": "0001140361-26-046395",
+   "decided": "2026-12-02T06:16:00.552377-05:00",
+   "event_type": "strategic_review",
+   "summary": "Board observer seats granted to top-ten shareholders during ongoing strategic review process.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HNRG",
+   "accession": "0001628280-26-076529",
+   "decided": "2026-12-02T06:16:03.258367-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company secures $75M senior secured revolving credit facility with tight financial covenants.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "PSNL",
+   "accession": "0001193125-26-483844",
+   "decided": "2026-12-02T06:16:07.546042-05:00",
+   "event_type": "acquisition",
+   "summary": "Acquisition by Tempus AI completed; shareholders receive $16.25/share cash plus stock consideration.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RILY",
+   "accession": "0001213900-26-125525",
+   "decided": "2026-12-02T06:16:10.401456-05:00",
+   "event_type": "acquisition",
+   "summary": "BRC acquiring Sangoma; pro forma financials filed; shareholder vote pending December 8.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "VGZ",
+   "accession": "0001104659-26-133398",
+   "decided": "2026-12-02T06:16:16.405460-05:00",
+   "event_type": "acquisition",
+   "summary": "Supreme Court grants interim order for Artemis Gold acquisition; shareholder vote January 19, 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "INN",
+   "accession": "0001104659-26-133360",
+   "decided": "2026-12-02T06:16:29.103713-05:00",
+   "event_type": "equity_financing",
+   "summary": "Announced 24M share offering; signaled $52M hotel acquisition and $500M+ pipeline; divesting assets",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DJT",
+   "accession": "0001437749-26-038576",
+   "decided": "2026-12-02T06:16:41.969959-05:00",
+   "event_type": "acquisition",
+   "summary": "TMTG merger with TAE Technologies shareholder vote supplement filed; stockholder meeting December 14, 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DLX",
+   "accession": "0001104659-26-133331",
+   "decided": "2026-12-02T06:16:44.156682-05:00",
+   "event_type": "divestiture",
+   "summary": "Company divesting Promotional Solutions business unit; closing expected by end of 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "UMAC",
+   "accession": "0001683168-26-009209",
+   "decided": "2026-12-02T06:16:47.362468-05:00",
+   "event_type": "routine",
+   "summary": "Investor day presentation on drone component manufacturer's growth strategy into defense/commercial/consumer segments.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ARTV",
+   "accession": "0001193125-26-483677",
+   "decided": "2026-12-02T06:16:56.426783-05:00",
+   "event_type": "exec_departure",
+   "summary": "CEO and two senior executives terminated; COO promoted to CEO; restructuring and program discontinuation.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HZO",
+   "accession": "0001193125-26-483675",
+   "decided": "2026-12-02T06:17:10.868426-05:00",
+   "event_type": "acquisition",
+   "summary": "Blackstone Infrastructure completes acquisition; company becomes indirect subsidiary at $53/share merger consideration.",
    "entry_date": null,
    "entry": null
   }
