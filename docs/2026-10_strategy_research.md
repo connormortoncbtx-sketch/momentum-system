@@ -3700,3 +3700,21 @@ Connor: at what size does the condor hit liquidity limits; can TWAP/VWAP-style e
 
 ## Pick-10 paper: phase-2 partial sell removed (Dec 2, 2026)
 Paper week of Nov 30: 3 names hit phase 2, none hit a floor, the basket still hovered around flat. Cause: the phase-2 partial sell sold ~2/3 of each winner at +1.8% / +2.2% / +4.0% at activation, leaving the winners at ~2.5% of the account each (AMPL later +10%) while the losers stayed ~9–10% each. Connor: remove it and let the paper account run. `automation/alpaca_monitor.py` PHASE2_PARTIAL_SELL now off by default (phase 2 trails the full position); env PHASE2_PARTIAL_SELL=1 restores it. Paper account only. Note: the full-ride vs partial-sell shadow ledger (`data/shadow_phase2_fullride.jsonl`) never recorded any events — the paper account itself is now the comparison (before/after Dec 2).
+
+## Dec 2, 2026 -- condor loss controls after the first live losing day (research/condor_loss_controls.py)
+Trigger: XSP fell ~0.2% in the last 10 minutes and closed ~0.8 below the 3pm condor's 741 short put (2pm condor fine).
+Pre-registered, 9 trials. Pass = higher two-slot growth at 15%/slot in BOTH dev 2018-23 and holdout 2024-26.
+- T1, 3pm at k=0.75 or 1.0 instead of 0.5: **FAIL.** Real quotes (SPY 15:00 condor, $2 wings, natural fills, after the
+  range cut): mean RoR k0.5 +6.9% / +10.1% (dev / holdout), k0.75 +5.6% / +9.2%, k1.0 +4.2% / +6.8%. Wider strikes
+  lose less often (win 70% -> 78%) but give up more credit than they save. The model agrees in the holdout.
+- T2, buy back at 15:45 if the price is through or within d (0 / 0.25 / 0.5) of a short strike: **FAIL** in the model at
+  every d and both exit costs. By 15:45 a threatened short is already expensive, and many of those days recover by the
+  close. Real-quote analogue (stop at 2x credit on the 15-minute marks): a wash at 3pm. At 2pm k=1 it was slightly
+  better in both periods (+3.4 vs +2.7, +7.5 vs +7.3). NOT pre-registered here, so it's only a candidate for the Feb-Mar tests.
+- T3, skip the 3pm when its short strike is within $1 of the 2pm short on the same side: **FAIL** (holdout worse).
+Model caveats: SPY 5-minute bars rescaled to XSP. The implied move comes from a VIX fit times the chain logger's 3-day
+intraday straddle profile, scaled x1.55 so that losing-day shares match the real-quote series. After that scaling, the
+day-by-day correlation with real RoR is 0.81-0.87, and the out-of-sample k checks match within 1 point. But the model's
+$1-wing credits look too high, so treat its absolute returns as unreliable and T2/T3 as directional only. A clean T2 test
+needs real 15:45 quotes; the chain logger now records them every day.
+Decision: no change. Dec 2 was an ordinary losing day.
