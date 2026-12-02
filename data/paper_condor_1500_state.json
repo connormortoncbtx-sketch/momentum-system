@@ -13333,7 +13333,8 @@
     }
    ],
    "equity_before": 106314.98,
-   "version": "p15: 15:00 k0.5 SPY $2 / QQQ 0.4% hold"
+   "version": "p15: 15:00 k0.5 SPY $2 / QQQ 0.4% hold",
+   "reconciled": true
   }
  }
 }
