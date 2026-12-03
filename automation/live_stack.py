@@ -85,13 +85,16 @@ CONDOR_MAXLOSS_SPY2, CONDOR_RISK = 170.0, 0.04   # SPY $2-wide condor, ~max loss
 CONDOR_ON = (os.environ.get("CONDOR_LIVE") or "").strip().lower() in ("yes", "probe", "dry")
 def condor_reserve(equity):
     """Cash kept for the condor: CONDOR_STAKE_PCT of equity (capped at CONDOR_MAX x $100 per slot), else $100 per
-    contract. At least $100 per slot that can trade (a second slot only trades once its share covers a contract)."""
+    contract, plus a $20-per-slot buffer. At least $100 per slot that can trade."""
     if not CONDOR_ON:
         return 0.0
     pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100
     n_slots = len([x for x in (os.environ.get("CONDOR_SLOTS") or "14").split(",") if x.strip() in ("14", "15")]) or 1
     cap = 100.0 * max(1, int(os.environ.get("CONDOR_MAX") or 5)) * n_slots       # per-slot ceiling x slots
-    return min(max(pct * equity, 100.0), cap) if pct > 0 else 100.0 * max(1, int(os.environ.get("CONDOR_CONTRACTS") or 1))
+    # + $20 per slot (Dec 3, Connor): the 3pm slot was skipped with ~$10 too little options buying power -- the 2pm
+    # credit / option fees don't count toward it the same day, so the bare 15%-per-slot reserve left no slack
+    buf = 20.0 * n_slots
+    return (min(max(pct * equity, 100.0), cap) + buf) if pct > 0 else 100.0 * max(1, int(os.environ.get("CONDOR_CONTRACTS") or 1)) + buf
 
 
 # ------------------------------------------------------------------ sleeve targets (fractions of the sleeve)
