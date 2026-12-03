@@ -9,7 +9,7 @@ Trade (the 2pm afternoon condor of docs/2026-10_strategy_research.md, small-acco
               loss is capped at width - credit (the "account goes negative" path of SPY options does not exist)
   entry       14:00-14:30 ET, same-day expiry (XSP has daily expiries), held to expiry (no stop: hold ~= stop in the
               backtest, and a cash-settled hold avoids paying the spread twice)
-  strikes     shorts 1 implied move out (ATM straddle mid at entry), long wings $1 further out
+  strikes     shorts at the listed strike nearest 1 implied move out (ATM straddle mid at entry; nearest since Dec 3), long wings $1 further out
   skip        on scheduled 2pm-ET Fed releases (FOMC decision and minutes days, automation/fed_calendar.py; Connor,
               Nov 28: rare days whose downside dwarfs the upside -- an insurance rule, weak backtest evidence)
               and on the last trading day of each month (Dec 1, research/condor_calendar_skip.py: worse on month-end
@@ -173,13 +173,16 @@ def price_condor(today):
     spot = k0 + par[k0]
     atm = min(near, key=lambda k: abs(k - spot))
     move = mid(C[("C", atm)]) + mid(C[("P", atm)])
-    ps = max(k for k in strikes if k <= spot - K_MOVE * move) if any(k <= spot - K_MOVE * move for k in strikes) else None
-    cs = min(k for k in strikes if k >= spot + K_MOVE * move) if any(k >= spot + K_MOVE * move for k in strikes) else None
+    # Dec 3 (Connor: whatever earns most long-run): short strikes = the listed strike NEAREST to spot -/+ k x move, as in
+    # the real-quote backtest (it was rounding outward, a ~$1 wider range that earned less on real 2018-26 prices)
+    tp, tc = spot - K_MOVE * move, spot + K_MOVE * move
+    ps = min((k for k in strikes if k < spot), key=lambda k: abs(k - tp), default=None)
+    cs = min((k for k in strikes if k > spot), key=lambda k: abs(k - tc), default=None)
     allk = sorted({k for (_, k) in C})
     if ps is None or cs is None or ("P", ps - WING) not in C or ("C", cs + WING) not in C:
         # wings must be listed exactly $1 out; widen the search to the full strike list
-        ps = max([k for k in allk if k <= spot - K_MOVE * move and ("P", k) in C and ("P", k - WING) in C], default=None)
-        cs = min([k for k in allk if k >= spot + K_MOVE * move and ("C", k) in C and ("C", k + WING) in C], default=None)
+        ps = min([k for k in allk if k < spot and ("P", k) in C and ("P", k - WING) in C], key=lambda k: abs(k - tp), default=None)
+        cs = min([k for k in allk if k > spot and ("C", k) in C and ("C", k + WING) in C], key=lambda k: abs(k - tc), default=None)
         if ps is None or cs is None:
             raise RuntimeError("no $1-wide wings listed around 1 implied move")
     legs = {"short_put": C[("P", ps)], "long_put": C[("P", ps - WING)],
