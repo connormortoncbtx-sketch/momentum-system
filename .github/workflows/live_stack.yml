@@ -6,7 +6,7 @@ name: Live Stack (REAL MONEY momentum v2, tiered)
 # at 09:15 CT (10:15 ET) with a backup cron; weekends crypto only (stock orders are skipped while the market is closed).
 on:
   schedule:
-    - cron: '25 15 * * 1-5'   # 11:25 EDT / 10:25 EST backup (idempotent: a second run only trades remaining gaps)
+    - cron: '25 15 * * 1-5'   # backup: trades only if the 09:15 run did not trade today (it queues behind that run's all-day chain logger)
     - cron: '20 15 * * 0,6'   # weekends: crypto sleeve
   workflow_dispatch:
 

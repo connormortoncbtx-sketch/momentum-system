@@ -355,6 +355,13 @@ def main():
     mode = (os.environ.get("LIVE_STACK_MODE") or "dry").strip().lower()
     live = mode == "live"
     today = dt.date.today()
+    st0 = json.loads(STATE.read_text()) if STATE.exists() else {}
+    if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and today.weekday() < 5
+            and st0.get("last_run") == today.isoformat() and st0.get("mode") == mode):
+        # Dec 3 (Connor): the backup cron waits behind the 09:15 run (same concurrency group, which holds the all-day
+        # chain logger) and so fired at ~14:45 CT, trading names that qualified during the day near the close.
+        # It is a backup: if the morning run already traded today, do nothing; new names wait for tomorrow's 09:15.
+        print("::notice::live stack: backup run -- the 09:15 run already traded today, nothing to do"); return
     tc = client()
     acct = tc.get_account()
     equity, mult = float(acct.equity), float(acct.multiplier)
