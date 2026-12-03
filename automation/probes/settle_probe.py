@@ -3,8 +3,12 @@ symbol, sign of the cash amount) -- NO amounts or quantities in the public log."
 import json, os, urllib.request, urllib.parse
 H = {"APCA-API-KEY-ID": os.environ["KL"], "APCA-API-SECRET-KEY": os.environ["SL"]}
 get = lambda p, **q: json.loads(urllib.request.urlopen(urllib.request.Request("https://api.alpaca.markets" + p + "?" + urllib.parse.urlencode(q), headers=H), timeout=30).read())
-acts = get("/v2/account/activities", after="2026-12-02T00:00:00Z", page_size=100,
-          activity_types="OPEXP,OPASN,OPEXC,OPTRD,OPCSH,OPCA,CSD,CSW,MISC,JNLC,DIV,INT,REORG,SC,SSO,SSP,CIL,FEE,FILL".replace(",FEE", "").replace(",FILL", ""))
+acts = []
+for t in ("OPEXP", "OPASN", "OPEXC", "OPTRD", "OPCSH", "OPCA", "MISC", "JNLC", "CSD", "CSW", "SC", "REORG"):
+    try:
+        acts += get(f"/v2/account/activities/{t}", after="2026-12-02T00:00:00Z")
+    except Exception as e:
+        print(f"{t}: {str(e)[:60]}")
 for a in acts:
     if a.get("activity_type") in ("FILL", "FEE"):
         continue
