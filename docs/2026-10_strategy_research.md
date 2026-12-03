@@ -3718,3 +3718,16 @@ day-by-day correlation with real RoR is 0.81-0.87, and the out-of-sample k check
 $1-wing credits look too high, so treat its absolute returns as unreliable and T2/T3 as directional only. A clean T2 test
 needs real 15:45 quotes; the chain logger now records them every day.
 Decision: no change. Dec 2 was an ordinary losing day.
+
+## Dec 3, 2026 -- short-strike rounding (research/condor_strike_rounding.py)
+Found while setting this up: the real-quote backtest rounds each short strike to the NEAREST dollar, but live_condor.py
+rounds OUTWARD (put down, call up), so live trades a range ~$1 wider than the one tested (model: 3pm 3.1 vs 2.1 wide,
+2pm 6.4 vs 5.4).
+Pre-registered: V1 nearest, V2 centred, V3 inward vs V0 outward (live); pass = better growth in both periods and no
+slot's mean RoR lower. 3 trials.
+- Model: **no variant passes.** Nearest and inward win the holdout but lose dev. Centred is identical to outward by
+  construction: the outward range's middle is always within $0.50 of the price, so a $1 shift can't improve it.
+- Real-quote proxy (outward ~= nearest at a larger k: about +0.5 implied moves at 3pm, +0.3 at 2pm): the tested nearest
+  rule did better in BOTH periods at both slots (3pm k0.5 +6.9/+10.1 vs k0.75 +5.6/+9.2; 2pm k1 +2.7/+7.3 vs k1.5 +1.4/+3.9).
+- Decision: Connor's call -- keep outward, or align live with the tested rule (nearest). The stake/Kelly figures come
+  from the nearest-rounding backtest.
