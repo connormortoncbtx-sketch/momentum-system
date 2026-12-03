@@ -283,13 +283,18 @@ def reconcile(today, notify):
     pend = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()] if LEDGER.exists() else []
     pend = [r for r in pend if r.get("status") == "filled" and r["date"] < today.isoformat() and r["date"] not in done]
     for r in pend:
-        acts = api("GET", "/v2/account/activities", after=f"{r['date']}T00:00:00Z", until=f"{r['date']}T23:59:59Z",
-                   page_size=100)
+        # Dec 3 fix: the generic activities query returned FILLs and OPEXP but NOT the cash settlement of an
+        # in-the-money expiry (OPASN + OPCSH, "assign ((strike)-(XSP_px))*100*qty"), so Dec 2 booked a loss as a win.
+        # Query each type explicitly; add the option fees (OCC clearing / index contract fee, no symbol).
+        acts, fees = [], 0.0
+        for t in ("FILL", "OPEXP", "OPASN", "OPEXC", "OPCSH"):
+            acts += api("GET", f"/v2/account/activities/{t}", date=r["date"])
+        for a in api("GET", "/v2/account/activities/FEE", date=r["date"]):
+            if any(w in str(a.get("description", "")) for w in ("OCC", "Index Contract")):
+                fees += float(a.get("net_amount") or 0)
         acts = [a for a in acts if UND in str(a.get("symbol", ""))]
-        fills = [a for a in acts if a.get("activity_type") == "FILL"]
-        other = [a for a in acts if a.get("activity_type") != "FILL"]
         credit = sum((1 if a.get("side", "").startswith("sell") else -1) * float(a["price"]) * float(a["qty"]) * 100 for a in fills)
-        settle = sum(float(a.get("net_amount") or 0) for a in other)
+        settle = sum(float(a.get("net_amount") or 0) for a in other) + fees
         q = max(1.0, sum(float(a.get("qty") or 0) for a in fills if str(a.get("side", "")).startswith("sell")) / 2)
         risk = WING * 100 * q - credit
         if not fills or risk <= 0:
@@ -313,7 +318,8 @@ def main():
     now = dt.datetime.now(ET)
     say = lambda m: notify_success("Live XSP condor", m)
     try:
-        reconcile(now.date(), say)
+        if os.environ.get("CONDOR_RECONCILE", "1") == "1":   # only one job reconciles (two raced on Dec 3 -> duplicate rows)
+            reconcile(now.date(), say)
     except Exception as ex:
         print(f"::warning::live condor reconcile failed: {str(ex)[:200]}")
     global K_MOVE, RANGE_CUT

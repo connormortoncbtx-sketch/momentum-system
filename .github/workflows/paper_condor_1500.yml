@@ -82,6 +82,7 @@ jobs:
           CONDOR_STAKE_PCT: ${{ vars.CONDOR_STAKE_PCT }}
           CONDOR_MAX: ${{ vars.CONDOR_MAX }}
           CONDOR_SLOTS: ${{ vars.CONDOR_SLOTS }}
+          CONDOR_RECONCILE: '0'   # the 14:00 job reconciles; two jobs raced on Dec 3
         run: python automation/live_condor.py
       - name: Commit ledger (ratios only)
         if: always()
