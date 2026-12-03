@@ -295,6 +295,42 @@ def plan_orders(tgt, cur, px, fractionable, band=None):
     return out, skipped
 
 
+
+def protect_reserve(orders, cash, reserve, cur, px, fractionable):
+    """Dec 3 (Connor): the condor's cash must be there every day. Projects the cash left after the planned orders
+    (sells add, buys spend; whole-share rounding can overshoot a target by up to 50%) and trims buys until at least
+    `reserve` stays in cash -- SGOV buys first (idle cash anyway), then whole-share buys (largest first), then the rest. Returns
+    (orders, trimmed_count). Crypto orders are left alone (none at present)."""
+    def val(o):
+        sym, side, kind, amt = o
+        if kind == "notional":
+            return amt
+        if kind == "all":
+            return abs(cur.get(sym, 0.0))
+        return amt * (px.get(sym) or 0.0)
+    proj = cash + sum(val(o) for o in orders if o[1] == "sell") - sum(val(o) for o in orders if o[1] == "buy")
+    if proj >= reserve:
+        return orders, 0
+    short, trimmed = reserve - proj, 0
+    buys = [o for o in orders if o[1] == "buy" and "/" not in o[0]]
+    rank = lambda o: (o[0] != CASH_ETF, o[2] != "qty", -val(o))
+    keep = {id(o): o for o in orders}
+    for o in sorted(buys, key=rank):
+        if short <= 0:
+            break
+        sym, side, kind, amt = o
+        if kind == "qty":
+            p = px.get(sym) or 0.0
+            cut = min(amt, math.ceil(short / p)) if p > 0 else amt
+            new = (sym, side, kind, amt - cut); short -= cut * p
+        else:
+            cut = min(amt, short)
+            new = (sym, side, kind, round(amt - cut, 2)); short -= cut
+        trimmed += 1
+        keep[id(o)] = new if new[3] > (0 if kind == "qty" else MIN_TRADE) else None
+    out = [keep[id(o)] for o in orders if keep[id(o)] is not None]
+    return out, trimmed
+
 # ------------------------------------------------------------------ broker
 def client():
     from alpaca.trading.client import TradingClient
@@ -405,6 +441,9 @@ def main():
         except Exception:
             frac[s] = False
     orders, skipped = plan_orders(tgt, cur, px, frac, band=C10_BAND if book == "contract10" else None)
+    if CONDOR_ON:
+        orders, n_trim = protect_reserve(orders, float(acct.cash), condor_reserve(equity), cur, px, frac)
+        print(f"::notice::condor cash check: {'buys trimmed (' + str(n_trim) + ') to keep the reserve in cash' if n_trim else 'reserve intact after the planned orders'}")
     preview = ""
     if book == "mix" and today < C10_START and market_open:      # the switch's dry run, sent to the phone only
         t10, _ = contract10_targets(eq_inv, w10)
