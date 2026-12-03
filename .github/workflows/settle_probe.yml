@@ -1,0 +1,15 @@
+name: Settlement probe (live account activity types; no amounts)
+on:
+  workflow_dispatch:
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          KL: ${{ secrets.ALPACA_LIVE_KEY }}
+          SL: ${{ secrets.ALPACA_LIVE_SECRET }}
+        run: python automation/probes/settle_probe.py
