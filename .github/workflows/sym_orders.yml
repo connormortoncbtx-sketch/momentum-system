@@ -1,0 +1,17 @@
+name: Symbol orders probe (times/status only)
+on:
+  workflow_dispatch:
+jobs:
+  o:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          KL: ${{ secrets.ALPACA_LIVE_KEY }}
+          SL: ${{ secrets.ALPACA_LIVE_SECRET }}
+          KP: ${{ secrets.ALPACA_API_KEY }}
+          SP: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python automation/probes/sym_orders.py
