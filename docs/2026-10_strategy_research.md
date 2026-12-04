@@ -3746,3 +3746,14 @@ slot's mean RoR lower. 3 trials.
   329). But Alpaca's feed is now a single aggregator (fiscal.ai) publishing in half-hourly batches -- nothing in the
   final 25 minutes on Dec 1-3. It can't flag an intraday shock in time, so news counts are not a usable skip input;
   price-based signals (the range rule, implied-move jumps in the chain log) are.
+
+## Dec 4, 2026 -- dynamic width: widen on "risky-looking" days (research/condor_dynamic_width.py)
+Pre-registered, 8 trials, real quotes ($2 wings, natural fills, range cuts applied). On days in the top third of a signal
+(threshold from dev), widen 2pm k1 -> 1.5 and 3pm k0.5 -> 0.75. Signals: one-way trend since the open; move in the last
+hour; range so far (below the skip cut); VIX vs its 20-day mean.
+- **No signal passes.** Widening always trims days that lose 10%+ of the account a little (e.g. 3pm 7.4% -> 6.5% of days
+  in the holdout), but costs growth in at least one period every time. 3pm "trend" and "range" widen helped the holdout
+  but hurt dev.
+- The flagged days do lose a bit more often (3pm on choppy days: 35% vs 27%), but they still average a positive return,
+  because the credit is bigger on those days.
+- Takeaway: to have fewer bad days, a smaller stake does it more cleanly than day-to-day widening.
