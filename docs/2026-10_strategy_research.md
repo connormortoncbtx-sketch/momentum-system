@@ -3731,3 +3731,18 @@ slot's mean RoR lower. 3 trials.
   rule did better in BOTH periods at both slots (3pm k0.5 +6.9/+10.1 vs k0.75 +5.6/+9.2; 2pm k1 +2.7/+7.3 vs k1.5 +1.4/+3.9).
 - Decision: Connor's call -- keep outward, or align live with the tested rule (nearest). The stake/Kelly figures come
   from the nearest-rounding backtest.
+
+## Dec 4, 2026 -- what hit Dec 2, mega-cap event days, and the news feed
+- **Dec 2 last 10 minutes** (1-minute bars, 2:50 CT -> close): semis SMH -1.05%, NVDA -0.95%, AVGO -0.67%, XLK -0.64%,
+  MSFT -0.54%, SPY -0.17%. Equal-weight RSP was -0.04%, and XLF/XLE/XLV were up. Volume in the last 5 minutes ran 8-20x
+  the minutes before. So: concentrated chip / mega-cap selling into the close (ahead of the Nvidia CEO's Senate testimony
+  the next day), with no headline in the feed.
+- **Mega-cap event-day skip (research/condor_megacap_events.py, pre-registered, 4 trials): FAIL.** Flags: one of 8
+  mega-caps reports after the close that day ("pre"), or reacts that day. Real-quote SPY condors after the range cuts:
+  on pre-report days the closing move is a bit bigger (25.5% vs 20.8% of days move >= 0.19% in the last 10 minutes),
+  but the condors EARNED MORE (3pm mean RoR +12.7% / +25.3% vs +6.4% / +8.4%, dev / holdout), because event days pay
+  bigger credits. Skipping never helped in both periods.
+- **News feed:** the chain logger captures every headline that exists (Dec 2 live total 329 = after-the-fact total
+  329). But Alpaca's feed is now a single aggregator (fiscal.ai) publishing in half-hourly batches -- nothing in the
+  final 25 minutes on Dec 1-3. It can't flag an intraday shock in time, so news counts are not a usable skip input;
+  price-based signals (the range rule, implied-move jumps in the chain log) are.
