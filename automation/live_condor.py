@@ -285,6 +285,7 @@ def reconcile(today, notify):
         done = {json.loads(l)["date"] for l in LEDGER.read_text().splitlines() if l.strip() and "ror" in json.loads(l)}
     pend = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()] if LEDGER.exists() else []
     pend = [r for r in pend if r.get("status") == "filled" and r["date"] < today.isoformat() and r["date"] not in done]
+    pend = list({r["date"]: r for r in pend}.values())          # one settlement per day (both slots settle together)
     for r in pend:
         # Dec 3 fix: the generic activities query returned FILLs and OPEXP but NOT the cash settlement of an
         # in-the-money expiry (OPASN + OPCSH, "assign ((strike)-(XSP_px))*100*qty"), so Dec 2 booked a loss as a win.
@@ -296,6 +297,8 @@ def reconcile(today, notify):
             if any(w in str(a.get("description", "")) for w in ("OCC", "Index Contract")):
                 fees += float(a.get("net_amount") or 0)
         acts = [a for a in acts if UND in str(a.get("symbol", ""))]
+        fills = [a for a in acts if a.get("activity_type") == "FILL"]
+        other = [a for a in acts if a.get("activity_type") != "FILL"]
         credit = sum((1 if a.get("side", "").startswith("sell") else -1) * float(a["price"]) * float(a["qty"]) * 100 for a in fills)
         settle = sum(float(a.get("net_amount") or 0) for a in other) + fees
         q = max(1.0, sum(float(a.get("qty") or 0) for a in fills if str(a.get("side", "")).startswith("sell")) / 2)
