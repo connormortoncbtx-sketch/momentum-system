@@ -43,6 +43,8 @@ def xsp_now(chain, guess):
 
 def main():
     now = dt.datetime.now(ET); today = now.date()
+    if now.time() < dt.time(14, 30):     # the 3pm workflow's early backup cron -- the 15:00 entry run starts the watch
+        print("::notice::xsp watch: before 14:30 ET -- leaving it to the 3pm run"); return
     legs, credit = legs_today(today)
     if not legs:
         print("::notice::xsp watch: no XSP position expiring today -- nothing to watch"); return
