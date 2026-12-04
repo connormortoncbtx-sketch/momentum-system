@@ -1,0 +1,15 @@
+name: Probe - close breadth Dec 2
+on:
+  workflow_dispatch:
+jobs:
+  n:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          K: ${{ secrets.ALPACA_API_KEY }}
+          S: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python automation/probes/close_breadth.py
