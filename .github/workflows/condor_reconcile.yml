@@ -25,6 +25,7 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL }}
           CONDOR_LIVE: dry   # reconcile only: dry mode never places orders
+          CONDOR_RECONCILE_ONLY: '1'
           CONDOR_CONTRACTS: ${{ vars.CONDOR_CONTRACTS }}
           CONDOR_STAKE_PCT: ${{ vars.CONDOR_STAKE_PCT }}
           CONDOR_MAX: ${{ vars.CONDOR_MAX }}

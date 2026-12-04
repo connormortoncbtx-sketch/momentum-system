@@ -337,6 +337,8 @@ def main():
         print(f"::warning::live condor reconcile failed: {str(ex)[:200]}")
     global K_MOVE, RANGE_CUT
     slots = [int(x) for x in (os.environ.get("CONDOR_SLOTS") or "14").replace(" ", "").split(",") if x in ("14", "15")] or [14]
+    if os.environ.get("CONDOR_RECONCILE_ONLY") == "1":
+        print("::notice::live condor: reconcile-only run"); return
     slot = next((h for h in slots if SLOTS[h]["start"] <= now.time() <= SLOTS[h]["end"]), None)
     if slot is None:
         print(f"::notice::live condor: outside the entry windows {slots} ({now:%H:%M} ET) -- reconcile only"); return
