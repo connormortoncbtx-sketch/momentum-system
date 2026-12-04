@@ -3757,3 +3757,17 @@ hour; range so far (below the skip cut); VIX vs its 20-day mean.
 - The flagged days do lose a bit more often (3pm on choppy days: 35% vs 27%), but they still average a positive return,
   because the credit is bigger on those days.
 - Takeaway: to have fewer bad days, a smaller stake does it more cleanly than day-to-day widening.
+
+## Dec 4, 2026 -- backtest net of fees (research/condor_net_of_fees.py)
+Live fees are ~$2.21 per XSP condor (index contract fee $0.50/contract is 90% of it). The real-quote backtest had none.
+Applied per condor; risk is approximated as 80% of the width; natural fills (live has been filling at the mid, about
+$3-6 better per condor, which roughly offsets the fee).
+- 3pm k0.5: mean RoR +7.0 / +10.1% gross -> +5.6 / +8.8% net ($2 wings) -> ~+4.2 / +7.4% net ($1-wing scenario).
+  Kelly stake ~0.23-0.33 for $1 wings. Robust after fees.
+- 2pm k1: +2.7 / +7.3% gross -> +1.3 / +5.9% net ($2) -> ~0.0 / +4.5% net ($1 wings). With $1 wings the 2pm edge in
+  2018-23 is gone after fees; it relies on the recent period.
+- Two-slot book at 15%/slot, $1 wings net: median week +2.9% (2018-23) / +8.4% (2024-26); losing weeks 41% / 32%;
+  weeks <= -20%: ~10%.
+- Implications (not adopted, for the review): the 2pm slot with $1 wings is marginal after fees; $2 wings halve the fee
+  drag once the account can carry them (~$1,000+); weighting more of the stake to the 3pm slot is a candidate test;
+  Kelly net of fees supports ~20% total over 30% until live data says otherwise.
