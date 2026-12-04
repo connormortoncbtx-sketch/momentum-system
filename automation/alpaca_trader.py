@@ -51,6 +51,7 @@
 import json
 import logging
 import os
+from zoneinfo import ZoneInfo
 import sys
 import datetime
 import pandas as pd
@@ -192,6 +193,18 @@ def session_window_ok(client, mode: str) -> bool:
         return True
 
     if mode == "exit" and not is_open:
+        # Dec 4 (Connor): a Thursday cron GitHub delayed ~14h ran at 04:00 CT Friday and queued the week's sells for
+        # the OPEN. Before today's session the scheduled 2:45pm CT run will exit on time -- so wait, don't queue.
+        try:
+            clk = client.get_clock()
+            nxt = clk.next_open.astimezone(ZoneInfo("America/New_York")).date()
+            now_et = clk.timestamp.astimezone(ZoneInfo("America/New_York")).date()
+        except Exception:
+            nxt = now_et = None
+        if nxt is not None and nxt == now_et:
+            log.info("EXIT ran before today's open -- leaving it to the scheduled pre-close run")
+            log_event("alpaca_trader", LogStatus.INFO, "Exit: pre-open run, waiting for the pre-close run")
+            return False
         msg = ("EXIT ran after the close -- submitting anyway; sells queue for "
                "next open. Check the dispatcher.")
         log.warning(msg)
