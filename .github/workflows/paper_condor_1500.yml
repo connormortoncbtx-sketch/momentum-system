@@ -98,3 +98,13 @@ jobs:
             [ $attempt -eq 5 ] && exit 1
             sleep $((RANDOM % 5 + 2))
           done
+
+  xsp-watch:
+    # Dec 4: after the 3pm entry, push real-time XSP + what the open position would pay to the phone until the close
+    needs: live
+    if: always()
+    uses: ./.github/workflows/xsp_watch.yml
+    secrets:
+      ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+      ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
+      NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL }}
