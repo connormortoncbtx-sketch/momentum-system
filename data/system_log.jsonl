@@ -3799,3 +3799,6 @@
 {"timestamp": "2026-12-04T10:00:34.777716+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-04T10:00:34.999464+00:00", "workflow": "alpaca_trader", "status": "warning", "message": "Exit: late run, queued for next open", "metrics": {"market_open": false}, "errors": []}
 {"timestamp": "2026-12-04T10:00:35.349520+00:00", "workflow": "alpaca_trader", "status": "success", "message": "Exit: all 7 closed (week +5.74%)", "metrics": {"closed": 7, "failed": 0, "cancelled_stops": 7, "week_open": 60561.14, "week_close": 64037.99, "week_return_pct": 5.74, "symbols_failed": []}, "errors": []}
+{"timestamp": "2026-12-04T10:26:46.267540+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-04T10:26:46.476257+00:00", "workflow": "alpaca_trader", "status": "warning", "message": "Exit: late run, queued for next open", "metrics": {"market_open": false}, "errors": []}
+{"timestamp": "2026-12-04T10:26:46.648859+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped exit: sells already working for all positions", "metrics": {}, "errors": []}
