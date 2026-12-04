@@ -1,5 +1,5 @@
 {
- "since": "2026-12-03T10:10:02-05:00",
+ "since": "2026-12-03T17:28:47-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -5012,8 +5012,8 @@
    "decided": "2026-12-02T17:59:51.201548-05:00",
    "event_type": "acquisition",
    "summary": "S-4 registration filed for proposed Berto-Ampera business combination; merger previously announced.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-03",
+   "entry": 10.5401
   },
   {
    "book": "short_bad_news",
@@ -5133,6 +5133,166 @@
    "decided": "2026-12-03T10:17:05.605981-05:00",
    "event_type": "exec_departure",
    "summary": "CFO Felicia DellaFortuna resigns effective January 15, 2027; no successor named yet.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "KULR",
+   "accession": "0001104659-26-134401",
+   "decided": "2026-12-03T21:14:50.471360-05:00",
+   "event_type": "litigation",
+   "summary": "Delaware Court hearing scheduled Feb 1, 2027 to validate corporate acts and outstanding shares.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NKTR",
+   "accession": "0001213900-26-126509",
+   "decided": "2026-12-03T21:14:55.536575-05:00",
+   "event_type": "exec_appointment",
+   "summary": "Executive restructuring: Jennifer Ruddock promoted from CBO to CFO/CBO; interim CFO exits; CMO expands role; CRO moves fractional.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "NRGV",
+   "accession": "0001828536-26-000128",
+   "decided": "2026-12-03T21:14:57.326577-05:00",
+   "event_type": "contract_win",
+   "summary": "Energy Vault achieved R2 grid interconnection milestone ahead of schedule on 200MW Australian BESS project.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "NRGV",
+   "accession": "0001828536-26-000128",
+   "decided": "2026-12-03T21:14:57.326577-05:00",
+   "event_type": "contract_win",
+   "summary": "Energy Vault achieved R2 grid interconnection milestone ahead of schedule on 200MW Australian BESS project.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FPI",
+   "accession": "0001104659-26-134391",
+   "decided": "2026-12-03T21:14:59.738161-05:00",
+   "event_type": "strategic_review",
+   "summary": "Farmland REIT initiates strategic alternatives review including potential company sale or asset dispositions.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CERS",
+   "accession": "0001193125-26-487160",
+   "decided": "2026-12-03T21:15:01.915247-05:00",
+   "event_type": "exec_departure",
+   "summary": "Chief Medical Officer retiring Dec 31, 2026; $484K severance with milestone conditions.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "JCAP",
+   "accession": "0001104659-26-134372",
+   "decided": "2026-12-03T21:15:06.519048-05:00",
+   "event_type": "dilution_other",
+   "summary": "Secondary offering of 6M shares at $18.48; company repurchases 1M shares; net dilution ~5M shares.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HRTG",
+   "accession": "0001193125-26-487045",
+   "decided": "2026-12-03T21:15:10.082843-05:00",
+   "event_type": "exec_departure",
+   "summary": "President of insurance subsidiary departing effective December 31, 2026 without cause.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RARE",
+   "accession": "0001193125-26-487035",
+   "decided": "2026-12-03T21:15:12.560435-05:00",
+   "event_type": "litigation",
+   "summary": "Settlement with Somerset Therapeutics resolves DOJOLVI generic patent litigation; generic launch delayed to 2033-2034.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TCI",
+   "accession": "0001628280-26-077125",
+   "decided": "2026-12-03T21:15:17.668267-05:00",
+   "event_type": "acquisition",
+   "summary": "Completed acquisition of 91.8% stake in IOR via stock exchange; 134,649 shares issued.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "JAGX",
+   "accession": "0001193125-26-486999",
+   "decided": "2026-12-03T21:15:23.029698-05:00",
+   "event_type": "dilution_other",
+   "summary": "Warrant repricing and automatic exercise mechanism creates massive shareholder dilution",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ANTX",
+   "accession": "0001193125-26-486959",
+   "decided": "2026-12-03T21:15:34.826501-05:00",
+   "event_type": "equity_financing",
+   "summary": "Clinical biotech raises $40M via equity offering with dilutive pre-funded warrants.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NPK",
+   "accession": "0001437749-26-038823",
+   "decided": "2026-12-03T21:15:36.957196-05:00",
+   "event_type": "exec_departure",
+   "summary": "Board member Joseph Stienessen resigned effective December 31, 2026; no disagreement cited.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "INN",
+   "accession": "0001104659-26-134318",
+   "decided": "2026-12-03T21:15:45.115993-05:00",
+   "event_type": "equity_financing",
+   "summary": "Common stock offering raised $173M net; 27.6M shares issued; proceeds for working capital, acquisitions, debt repayment.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HHS",
+   "accession": "0001628280-26-077017",
+   "decided": "2026-12-03T21:15:50.154990-05:00",
+   "event_type": "acquisition",
+   "summary": "Company acquired by Stran for $4.60/share cash; going private transaction.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FMBH",
+   "accession": "0001171843-26-007883",
+   "decided": "2026-12-03T21:15:52.774374-05:00",
+   "event_type": "acquisition",
+   "summary": "Missouri regulator approves First Mid's acquisition of Evergreen Bancshares; Fed approval still pending for Q1 2027 close.",
    "entry_date": null,
    "entry": null
   }
