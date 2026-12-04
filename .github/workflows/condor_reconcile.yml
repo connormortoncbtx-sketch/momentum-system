@@ -1,6 +1,8 @@
 name: Live condor - reconcile only (no orders)
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   live:
     runs-on: ubuntu-latest

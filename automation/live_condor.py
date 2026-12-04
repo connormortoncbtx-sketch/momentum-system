@@ -290,13 +290,20 @@ def reconcile(today, notify):
         # Dec 3 fix: the generic activities query returned FILLs and OPEXP but NOT the cash settlement of an
         # in-the-money expiry (OPASN + OPCSH, "assign ((strike)-(XSP_px))*100*qty"), so Dec 2 booked a loss as a win.
         # Query each type explicitly; add the option fees (OCC clearing / index contract fee, no symbol).
+        # Dec 4: Alpaca books the cash settlement on the NEXT day's date, so match activities by the option's expiry
+        # in its symbol (XSPyymmdd...) over a few days, not by activity date. Fees: OCC / index-contract fees on the
+        # trade date.
+        d0 = dt.date.fromisoformat(r["date"]); tag = UND + d0.strftime("%y%m%d")
         acts, fees = [], 0.0
         for t in ("FILL", "OPEXP", "OPASN", "OPEXC", "OPCSH"):
-            acts += api("GET", f"/v2/account/activities/{t}", date=r["date"])
+            acts += api("GET", f"/v2/account/activities/{t}", after=(d0 - dt.timedelta(days=1)).isoformat(),
+                        until=(d0 + dt.timedelta(days=5)).isoformat(), page_size=100)
         for a in api("GET", "/v2/account/activities/FEE", date=r["date"]):
             if any(w in str(a.get("description", "")) for w in ("OCC", "Index Contract")):
                 fees += float(a.get("net_amount") or 0)
-        acts = [a for a in acts if UND in str(a.get("symbol", ""))]
+        acts = [a for a in acts if str(a.get("symbol", "")).startswith(tag)]
+        if not any(a.get("activity_type") != "FILL" for a in acts):
+            continue                                            # not settled yet -- try again tomorrow
         fills = [a for a in acts if a.get("activity_type") == "FILL"]
         other = [a for a in acts if a.get("activity_type") != "FILL"]
         credit = sum((1 if a.get("side", "").startswith("sell") else -1) * float(a["price"]) * float(a["qty"]) * 100 for a in fills)
