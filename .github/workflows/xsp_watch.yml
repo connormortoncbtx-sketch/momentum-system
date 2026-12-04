@@ -1,0 +1,25 @@
+name: XSP live watch (real-time XSP + position value to the phone)
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      ALPACA_LIVE_KEY: {required: true}
+      ALPACA_LIVE_SECRET: {required: true}
+      NTFY_CHANNEL: {required: true}
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    concurrency:
+      group: xsp-watch
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests
+      - env:
+          ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+          ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
+          NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL }}
+        run: python automation/xsp_watch.py
