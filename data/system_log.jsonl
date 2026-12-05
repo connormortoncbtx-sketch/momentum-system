@@ -3810,3 +3810,4 @@
 {"timestamp": "2026-12-05T02:05:34.587182+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-05T02:41:16.194934+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-05T03:00:24.427643+00:00", "workflow": "health_check", "status": "warning", "message": "Weekly health check complete", "metrics": {"entries_reviewed": 123, "workflows_covered": 26, "errors_in_period": 0, "warnings_in_period": 3, "result": "issues_found"}, "errors": []}
+{"timestamp": "2026-12-05T03:43:07.547639+00:00", "workflow": "health_check", "status": "info", "message": "Skipped: already ran 0.7h ago", "metrics": {}, "errors": []}
