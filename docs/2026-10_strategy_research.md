@@ -3827,3 +3827,16 @@ beat 0.5 in the holdout on growth without more days losing >= 10%. Real quotes, 
 - Not pre-registered as the pick, so not adopted: a 2:1 tilt (s = 0.67) beat 50/50 on growth in BOTH periods (both
   wing cases) but with more 10%+ loss days (13.6 vs 12.1% dev, 11.9 vs 9.8% holdout, $2 wings). A growth-vs-bumpiness
   trade-off, not a free gain. Candidate for the Feb-Mar review on live data.
+
+## Dec 5, 2026 -- the live skip rules in the backtest (research/condor_live_skips.py)
+Measurement of the live skips (Fed decision days, Fed minutes days = decision + 21, last trading day of the month),
+real quotes, net of fees, 30% total. 203 of 1,551 days skipped.
+- With all live skips, $1-wing scenario: 50/50 -> average week (compounded) +2.19% (2018-23) / +6.63% (2024-26);
+  2:1 tilt -> +2.69% / +6.74%. Without skips: +0.68 / +6.27 and +1.36 / +6.49. Skips also cut days losing >= 10%
+  (e.g. 50/50 12.4 -> 9.1% and 10.0 -> 7.8%).
+- By rule (50/50, mean account return per day vs +1.33% / +2.30% on non-skip days, $2 wings):
+  month-end -1.97% / -5.18% (bad in BOTH periods -- the skip earns its keep);
+  Fed decision -1.86% / +3.78% (bad in 2018-23, good in 2024-26 -- mixed);
+  Fed minutes +1.55% / +3.79% (GOOD in both periods -- the minutes skip gives up profitable days).
+- Candidate for the Feb-Mar review: drop the Fed-minutes skip (set a priori, not from data; the data says those days
+  are better than average in both periods).
