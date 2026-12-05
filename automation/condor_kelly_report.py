@@ -7,10 +7,12 @@ From data/live_condor_ledger.jsonl (ratios only):
   * entries: fill credit vs the logged natural and mid credit (fill quality, in cents and % of the width)
 Then the growth-optimal ("Kelly") stake:
   live      f* = argmax mean log(1 + f * ror) on the live days; bootstrap (2,000 resamples) for its uncertainty
-  backtest  prior 0.37 (2pm condor 2018-23) .. 0.50 (2018-26); PRIOR = 0.37 (the conservative one)
+  backtest  PRIOR = 0.32: growth-optimal TOTAL stake for the two-slot book, net of fees, real quotes 2018-26 (Dec 4;
+            0.20 on 2018-23 alone, 0.46 on 2024-26). Was 0.37 (2pm condor alone, before fees).
   blended   w * live_median + (1 - w) * PRIOR, w = n / (n + 60)  -- live data takes over as trades accumulate
   CEILING   the blended value using the live 20th-percentile instead of the median (the "don't go above" number)
-  SUGGESTED stake = 0.75 x CEILING, never above CONDOR_STAKE_PCT + 5 points per review (step limit), never below 10%
+  SUGGESTED stake = 0.75 x CEILING, no other bounds (Dec 5, Connor: report what's correct, not capped). A change of
+            more than 5 points from the current stake is FLAGGED for a data check before acting, not blocked.
 Notes: Kelly from few trades is noisy and is dominated by the rare full-loss days -- the blend and the 20th percentile
 are deliberately conservative. The suggestion is reported only; the stake changes only when Connor edits
 CONDOR_STAKE_PCT. Output: phone summary + data/condor_kelly.json (ratios only, public repo).
@@ -58,12 +60,12 @@ def main():
         w = n / (n + PRIOR_N)
         blended = w * med + (1 - w) * PRIOR
         ceiling = w * lo + (1 - w) * PRIOR
-        suggest = float(np.clip(0.75 * ceiling, 0.10, cur + 0.05))
+        suggest = float(0.75 * ceiling)
         res.update(kelly_live=k_live, kelly_boot_p20=float(lo), kelly_boot_median=float(med), kelly_boot_p80=float(hi),
                    live_weight=w, kelly_blended=float(blended), ceiling=float(ceiling), suggested_stake=suggest)
     else:
         res.update(note="fewer than 5 settled days -- using the backtest prior only", ceiling=PRIOR,
-                   suggested_stake=min(0.75 * PRIOR, cur + 0.05))
+                   suggested_stake=0.75 * PRIOR)
     OUT.write_text(json.dumps(res, indent=1))
     pc = lambda v: f"{v * 100:.0f}%" if isinstance(v, float) else "n/a"
     lines = [f"Settled days: {n}" + (f" | win rate {pc(res['win_rate'])}, mean {res['mean_ror'] * 100:+.1f}% of risk, "
@@ -77,6 +79,9 @@ def main():
                      f"(live weight {res['live_weight'] * 100:.0f}%)")
     lines.append(f"CEILING (don't exceed): {pc(res['ceiling'])} | suggested stake: {pc(res['suggested_stake'])} | "
                  f"current CONDOR_STAKE_PCT: {pc(cur)}")
+    if abs(res["suggested_stake"] - cur) > 0.05:
+        lines.append(f"FLAG: suggestion differs from the current stake by {abs(res['suggested_stake'] - cur) * 100:.0f} points -- "
+                     f"check the settled results look right before changing it")
     msg = "\n".join(lines)
     print(msg)
     print("::notice::condor stake report: " + msg.replace("\n", " || "))
