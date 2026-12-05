@@ -1,0 +1,14 @@
+{
+ "n_settled_days": 4,
+ "prior": 0.37,
+ "win_rate": 0.75,
+ "mean_ror": 0.08057500000000001,
+ "worst_ror": -0.3553,
+ "full_loss_days": 0,
+ "n_fills": 7,
+ "fill_vs_natural_c": 4.428571428571428,
+ "fill_vs_mid_c": -1.4285714285714286,
+ "note": "fewer than 5 settled days -- using the backtest prior only",
+ "ceiling": 0.37,
+ "suggested_stake": 0.27749999999999997
+}
