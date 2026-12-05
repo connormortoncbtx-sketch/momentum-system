@@ -1,2 +1,2 @@
 shadow,type,n_weeks,champion_mean,champion_ci_low,champion_ci_high,shadow_mean,shadow_ci_low,shadow_ci_high,delta_mean,delta_ci_low,delta_ci_high,win_rate,p_value_paired
-shadow_hold_through_rerank_v1,hold_through_rerank,28,-0.00887,-0.03242,0.01564,-0.00681,-0.026,0.01298,0.00057,-0.00325,0.00491,0.304,0.7917
+shadow_hold_through_rerank_v1,hold_through_rerank,29,-0.00552,-0.02808,0.01885,-0.00373,-0.02241,0.0164,0.00102,-0.00286,0.005,0.333,0.6313
