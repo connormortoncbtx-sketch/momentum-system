@@ -3817,3 +3817,13 @@ Review: February-March 2027, with C1-C7.
   were still profitable (+1.4%/day dev, +2.3% holdout, two-slot book at 15%/slot, net of fees). Skipping them cut
   days losing >=10% (10.5 -> 6.7%, 9.4 -> 6.0%) but also cut growth by more than half in both periods. Sizing 1.5x/0.75x
   by the ratio: roughly flat in dev with more big-loss days, worse in the holdout.
+
+## Dec 5, 2026 -- stake split between the two slots (research/condor_slot_split.py)
+Pre-registered: total 30%, share to the 3pm-ET slot s in {0, .25, .33, .5 (live), .67, .75, 1}; pick on dev, must
+beat 0.5 in the holdout on growth without more days losing >= 10%. Real quotes, net of fees ($2 wings; $1-wing scenario).
+- **FAIL.** Dev picks s = 1.0 (all to the 3pm slot; the 2pm slot was weak in 2018-23). In the holdout, all-3pm earns
+  LESS than 50/50 and has far more days losing >= 10% (15.8% vs 9.8% of days, $2 wings). The 2pm slot's job is
+  diversification: the two slots' bad days only partly overlap.
+- Not pre-registered as the pick, so not adopted: a 2:1 tilt (s = 0.67) beat 50/50 on growth in BOTH periods (both
+  wing cases) but with more 10%+ loss days (13.6 vs 12.1% dev, 11.9 vs 9.8% holdout, $2 wings). A growth-vs-bumpiness
+  trade-off, not a free gain. Candidate for the Feb-Mar review on live data.
