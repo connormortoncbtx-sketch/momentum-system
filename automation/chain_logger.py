@@ -152,6 +152,91 @@ def snapshot(now, day=None):
     return rows, notes
 
 
+STRIKE_UNDS = ("SPY", "XSP")
+STRIKE_AT = ("14:00", "15:00", "15:45", "15:55")   # ET; 15:55 is an extra mark for this file only
+STRIKE_FIELDS = ["date", "time", "und", "feed", "type", "strike", "bid", "ask", "bid_size", "ask_size", "iv", "delta",
+                 "gamma", "day_volume", "last"]
+
+
+def strike_rows(und, now, day):
+    """Dec 4 (dealer-gamma / pinning tests, pre-registered D1-D2): every 0DTE contract within 3% of the price, with
+    greeks, IV and the day's volume (0DTE open interest is mostly opened intraday, so volume matters)."""
+    for feed in ("opra", "indicative"):
+        out, tok = [], None
+        try:
+            while True:
+                q = dict(feed=feed, limit=1000, expiration_date=day.isoformat())
+                if tok:
+                    q["page_token"] = tok
+                js = get(DATA, f"/v1beta1/options/snapshots/{und}", **q)
+                for sym, s in (js.get("snapshots") or {}).items():
+                    tail = sym[-15:]
+                    lq, g, db, lt = (s.get("latestQuote") or {}), (s.get("greeks") or {}), (s.get("dailyBar") or {}), (s.get("latestTrade") or {})
+                    out.append(dict(date=day.isoformat(), time=f"{now:%H:%M}", und=und, feed=feed, type=tail[6],
+                                    strike=int(tail[7:]) / 1000, bid=lq.get("bp"), ask=lq.get("ap"), bid_size=lq.get("bs"),
+                                    ask_size=lq.get("as"), iv=s.get("impliedVolatility"), delta=g.get("delta"),
+                                    gamma=g.get("gamma"), day_volume=db.get("v"), last=lt.get("p")))
+                tok = js.get("next_page_token")
+                if not tok:
+                    break
+            if out:
+                mids = {(r["type"], r["strike"]): (float(r["bid"] or 0) + float(r["ask"] or 0)) / 2 for r in out}
+                ks = sorted({k for (t, k) in mids if ("C", k) in mids and ("P", k) in mids})
+                if ks:
+                    k0 = min(ks, key=lambda k: abs(mids[("C", k)] - mids[("P", k)]))
+                    spot = k0 + mids[("C", k0)] - mids[("P", k0)]
+                    out = [r for r in out if abs(r["strike"] / spot - 1) <= 0.03]
+                return out
+        except Exception as e:
+            print(f"strikes {und} {feed}: {str(e)[:120]}")
+    return []
+
+
+def save_strikes(now, day):
+    rows = []
+    for und in STRIKE_UNDS:
+        rows += strike_rows(und, now, day)
+    if rows and "--once" not in sys.argv:
+        f = OUT / f"strikes_{day.isoformat()}.csv.gz"
+        old = gzip.open(f, "rt").read() if f.exists() else ""
+        buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=STRIKE_FIELDS)
+        if not old:
+            w.writeheader()
+        w.writerows(rows)
+        OUT.mkdir(parents=True, exist_ok=True)
+        with gzip.open(f, "wt") as fh:
+            fh.write(old + buf.getvalue())
+    return len(rows)
+
+
+VIX_SERIES = ("VIX1D", "VIX9D", "VIX", "VIX3M")
+
+
+def save_vix_term():
+    """Dec 4 (pre-registered D8): Cboe's published daily closes for the VIX term structure, appended once a day."""
+    import urllib.request as ur
+    f = ROOT / "data" / "vix_term.csv"
+    have = set(l.split(",")[0] for l in f.read_text().splitlines()[1:]) if f.exists() else set()
+    vals = {}
+    for s in VIX_SERIES:
+        try:
+            txt = ur.urlopen(f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv", timeout=30).read().decode()
+            for line in txt.strip().splitlines()[1:]:
+                parts = line.split(",")
+                d = dt.datetime.strptime(parts[0], "%m/%d/%Y").date().isoformat()
+                vals.setdefault(d, {})[s] = parts[-1]
+        except Exception as e:
+            print(f"vix term {s}: {str(e)[:100]}")
+    new = [d for d in sorted(vals) if d not in have and len(vals[d]) == len(VIX_SERIES)]
+    if new:
+        with open(f, "a") as fh:
+            if not have:
+                fh.write("date," + ",".join(VIX_SERIES) + "\n")
+            for d in new:
+                fh.write(d + "," + ",".join(vals[d][s] for s in VIX_SERIES) + "\n")
+    return len(new)
+
+
 def save(rows, day):
     if not rows:
         return
@@ -266,6 +351,7 @@ def main():
                 day += dt.timedelta(days=1)
         rows, notes = snapshot(now, day)
         oi = save_oi(day)
+        notes.append(f"strike rows {save_strikes(now, day)}")
         try:
             t1 = dt.datetime.now(ET)
             nc = news_counts(t1 - dt.timedelta(hours=24), t1)
@@ -285,7 +371,8 @@ def main():
     marks = [dt.datetime.combine(now.date(), dt.time(h, m), ET) for h in range(10, 16) for m in (0, 15, 30, 45)]
     marks = [m for m in marks if FIRST <= m.time() <= LAST]
     shadow = [dt.datetime.combine(now.date(), t, ET) for t in SHADOW_AT]
-    events = sorted([(m, "snap") for m in marks] + [(s, "shadow") for s in shadow])
+    extra = [dt.datetime.combine(now.date(), dt.time(15, 55), ET)]
+    events = sorted([(m, "snap") for m in marks] + [(s, "shadow") for s in shadow] + [(e, "strikes") for e in extra])
     done, total = 0, 0
     oi = save_oi(now.date())
     print(f"open interest: {len(oi)} contracts", flush=True)
@@ -300,7 +387,12 @@ def main():
             continue
         if not market_open():                                   # early close (e.g. the day after Thanksgiving)
             print(f"{when:%H:%M} market closed -- stopping"); break
+        if kind == "strikes":
+            print(f"{when:%H:%M} strikes: {save_strikes(dt.datetime.now(ET), now.date())} rows", flush=True); continue
         t = dt.datetime.now(ET)
+        if f"{when:%H:%M}" in STRIKE_AT:
+            notes_s = save_strikes(t, now.date())
+            print(f"{when:%H:%M} strikes: {notes_s} rows", flush=True)
         rows, notes = snapshot(t)
         save(rows, now.date())
         try:
@@ -311,6 +403,10 @@ def main():
             notes.append(f"news error: {str(e)[:80]}")
         done += 1; total += len(rows)
         print(f"{when:%H:%M} " + "; ".join(notes), flush=True)
+    try:
+        print(f"vix term structure: {save_vix_term()} new days")
+    except Exception as e:
+        print(f"vix term: {str(e)[:120]}")
     print(f"::notice::chain logger {now.date()}: {done} snapshots, {total} rows")
 
 

@@ -1,0 +1,18 @@
+name: One-off - VIX term structure history (Cboe public CSVs)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          python -c "import sys; sys.path.insert(0,'.'); from automation.chain_logger import save_vix_term; print('::notice::new days', save_vix_term())"
+          head -2 data/vix_term.csv; tail -2 data/vix_term.csv; wc -l data/vix_term.csv
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add data/vix_term.csv && git commit -m "data: VIX term structure history (Cboe)" && git pull --rebase && git push || true
