@@ -1,5 +1,5 @@
 {
- "since": "2026-12-04T16:07:00-05:00",
+ "since": "2026-12-04T17:28:59-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -5114,6 +5114,106 @@
    "decided": "2026-12-04T16:10:11.438651-05:00",
    "event_type": "debt_financing",
    "summary": "Debt refinancing: repaid $228.1M prior facilities with new Credit Agreement; removed currency conversion option.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NTHI",
+   "accession": "0001829126-26-013169",
+   "decided": "2026-12-05T04:26:46.502472-05:00",
+   "event_type": "regulatory_approval",
+   "summary": "Israeli Ministry of Health approves clinical studies of NEO100 and NEO212 for CNS cancers.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HNRG",
+   "accession": "0001628280-26-077511",
+   "decided": "2026-12-05T04:26:48.654935-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company authorized $75M at-the-market equity offering; potential significant dilution to shareholders.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "WAFD",
+   "accession": "0001140361-26-047052",
+   "decided": "2026-12-05T04:26:52.575826-05:00",
+   "event_type": "acquisition",
+   "summary": "EverBank merger proceeding with shareholder litigation over proxy disclosures; supplemental disclosures filed.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HURA",
+   "accession": "0001193125-26-488503",
+   "decided": "2026-12-05T04:26:54.640296-05:00",
+   "event_type": "debt_financing",
+   "summary": "Additional $1.5M draw on existing $50M revolving credit facility; affiliate lender.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "XRAY",
+   "accession": "0001140361-26-047041",
+   "decided": "2026-12-05T04:26:56.543483-05:00",
+   "event_type": "exec_departure",
+   "summary": "VP & Chief Accounting Officer Kevin Czerney resigned; CFO assumes interim CAO duties.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NCMI",
+   "accession": "0001193125-26-488378",
+   "decided": "2026-12-05T04:27:07.797248-05:00",
+   "event_type": "executive_appointment",
+   "summary": "CFO and CLO retention agreements totaling $814K vesting November 2027; signals retention concerns.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "PHAT",
+   "accession": "0001193125-26-488369",
+   "decided": "2026-12-05T04:27:09.793883-05:00",
+   "event_type": "exec_appointment",
+   "summary": "CFO assumes principal accounting officer duties; controller Robert Breedlove departs December 4.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "REF",
+   "accession": "0001628280-26-077447",
+   "decided": "2026-12-05T04:27:11.987137-05:00",
+   "event_type": "routine",
+   "summary": "Secondary offering of 7.2M shares at $18/share by existing shareholder; company receives no proceeds.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "WBTN",
+   "accession": "0001997859-26-000106",
+   "decided": "2026-12-05T04:27:14.355296-05:00",
+   "event_type": "litigation",
+   "summary": "Stockholder derivative settlement preliminarily approved; final hearing scheduled February 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SWRD",
+   "accession": "0001663577-26-000379",
+   "decided": "2026-12-05T04:27:16.870269-05:00",
+   "event_type": "dilution_other",
+   "summary": "Proposed conversion of 71.25M Series A Preferred shares to common stock plus dividend payment in stock.",
    "entry_date": null,
    "entry": null
   }
