@@ -3771,3 +3771,20 @@ $3-6 better per condor, which roughly offsets the fee).
 - Implications (not adopted, for the review): the 2pm slot with $1 wings is marginal after fees; $2 wings halve the fee
   drag once the account can carry them (~$1,000+); weighting more of the stake to the 3pm slot is a candidate test;
   Kelly net of fees supports ~20% total over 30% until live data says otherwise.
+
+## Growth path (Dec 4, 2026) -- what unlocks as the account grows
+Rough planning thresholds, not tested; each step is checked against live data (and pre-registered where it is a
+strategy change) before it is switched on.
+| Account size | Unlocks / changes | Why |
+|---|---|---|
+| start | XSP, $1 wings, 2pm + 3pm slots, 30% stake, 1 contract per slot | smallest setup that works in a cash account |
+| ~$1,000 | $2 wings; raise CONDOR_MAX | halves the fee drag (fee is per contract); the 2pm slot needs it most; chain logger is collecting $2-wing quotes |
+| ~$1,300+ | CONDOR_MAX starts to bind -- raise it as the account grows | safety cap on contracts per slot |
+| ~$2,000 | recheck account rules | below $2,000 Alpaca treats cash accounts as limited margin (unsettled funds usable); above it settlement timing may matter |
+| Feb-Mar review | third slot (noon/1pm), stake split between slots, 2x stop on the 2pm, $2 wings | pre-registered tests on live data |
+| ~$5,000-6,000 | XSP -> SPX | same index, 10x size; fees per dollar ~1/5 of XSP's |
+| ~$20,000-25,000 | paid OPRA feed (~$99/month) | better quotes and fills; worth it once the cost is under ~0.5%/month |
+| ~$50,000-100,000 | multiple contracts per slot; compare brokers (Tradier $0.35/contract index fee vs Alpaca $0.50); tax planning (SPX/XSP are Section 1256: 60/40 long/short-term) | size and cost |
+| ~$250,000+ | expect returns per dollar to shrink; diversify (QQQ/NDX, Eurex index options -- future projects) | capacity: big orders fill worse, one daily S&P bet stops being enough |
+$1M horizon: ~7 years from the starting size at a sustained 2%/week net with no deposits, ~14 at 1%/week; deposits
+shorten it. 2%/week over years is unproven, and the rate should be expected to fall with size.
