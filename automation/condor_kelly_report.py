@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 LEDGER = ROOT / "data" / "live_condor_ledger.jsonl"
 OUT = ROOT / "data" / "condor_kelly.json"
-PRIOR, PRIOR_N = 0.37, 60
+PRIOR, PRIOR_N = 0.32, 60   # PRIOR: net-of-fees two-slot optimum 2018-26 (see docstring)
 FS = np.linspace(0.01, 1.0, 100)
 
 
