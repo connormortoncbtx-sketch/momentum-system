@@ -3846,3 +3846,17 @@
 {"timestamp": "2026-12-05T06:33:45.873644+00:00", "workflow": "collect_intraday", "status": "info", "message": "Starting intraday collection", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-05T06:33:45.875510+00:00", "workflow": "collect_intraday", "status": "info", "message": "Skipped: 2026-11-27.csv already exists", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-05T09:27:22.311922+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 16 judged-eligible, new long 0, new short 10, open trades 521, diversified-book NAV 83.67", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-05T10:14:51.506966+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Pipeline invoked (from=01, only=None, force=False)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-05T10:14:51.510419+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Starting Stage 01: Universe builder", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-05T10:29:13.958294+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Stage 01: Universe builder complete", "metrics": {"stage": "01", "elapsed_sec": 862.4}, "errors": []}
+{"timestamp": "2026-12-05T10:29:13.958955+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Starting Stage 02: Regime classifier", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-05T10:29:14.823384+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Stage 02: Regime classifier complete", "metrics": {"stage": "02", "elapsed_sec": 0.9}, "errors": []}
+{"timestamp": "2026-12-05T10:29:14.823973+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Starting Stage 03: Signal engine", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-05T11:06:14.745240+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Stage 03: Signal engine complete", "metrics": {"stage": "03", "elapsed_sec": 2219.9}, "errors": []}
+{"timestamp": "2026-12-05T11:06:14.745992+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Starting Stage 04: Scoring model", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-05T11:09:43.968610+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Stage 04: Scoring model complete", "metrics": {"stage": "04", "elapsed_sec": 209.2}, "errors": []}
+{"timestamp": "2026-12-05T11:09:43.969286+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Starting Stage 05: LLM synthesis", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-05T11:11:24.489345+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Stage 05: LLM synthesis complete", "metrics": {"stage": "05", "elapsed_sec": 100.5}, "errors": []}
+{"timestamp": "2026-12-05T11:11:24.489884+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Starting Stage 06: Report generator", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-05T11:11:24.731904+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Stage 06: Report generator complete", "metrics": {"stage": "06", "elapsed_sec": 0.2}, "errors": []}
+{"timestamp": "2026-12-05T11:11:24.732508+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Pipeline complete (56.6 min)", "metrics": {"elapsed_min": 56.6, "stages_run": 6}, "errors": []}
