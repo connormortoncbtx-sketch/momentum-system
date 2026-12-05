@@ -3813,3 +3813,7 @@ pass as weak evidence.
   Jun 2024, holdout Jul 2024 - Oct 2026 (VIX1D starts 2023). 2 trials (D8 skip, D3 sizing).
 Data being collected for D1-D6: data/chain_log/strikes_*.csv.gz (from Dec 7), oi_*.csv.gz, chain log, vix_term.csv.
 Review: February-March 2027, with C1-C7.
+- **D8 / D3 results (research/condor_vix1d.py), Dec 4: both FAIL.** Days with a high prior-close VIX1D/VIX (top third)
+  were still profitable (+1.4%/day dev, +2.3% holdout, two-slot book at 15%/slot, net of fees). Skipping them cut
+  days losing >=10% (10.5 -> 6.7%, 9.4 -> 6.0%) but also cut growth by more than half in both periods. Sizing 1.5x/0.75x
+  by the ratio: roughly flat in dev with more big-loss days, worse in the holdout.
