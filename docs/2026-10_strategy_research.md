@@ -3788,3 +3788,28 @@ strategy change) before it is switched on.
 | ~$250,000+ | expect returns per dollar to shrink; diversify (QQQ/NDX, Eurex index options -- future projects) | capacity: big orders fill worse, one daily S&P bet stops being enough |
 $1M horizon: ~7 years from the starting size at a sustained 2%/week net with no deposits, ~14 at 1%/week; deposits
 shorten it. 2%/week over years is unproven, and the rate should be expected to fall with size.
+
+## Dec 4, 2026 -- PRE-REGISTRATION: bad-day tests D1-D8 (written before any of these results were seen)
+Common rules: live baseline (2pm k1 cut 1.4, 3pm k0.5 cut 1.5, $1 wings, nearest strikes, 15% per slot), outcomes net of
+~$2.21 fees per condor. PASS = better two-slot growth AND no more days losing >= 10% of the account, in BOTH the dev and
+holdout periods. Thresholds are fixed on dev only. Running trial count before these: ~35; these add 11. Treat a single
+pass as weak evidence.
+- D1 Dealer gamma (live data, from Dec 7): estimate net dealer gamma near the price at 2pm/3pm ET from the per-strike
+  snapshots (SPY + XSP 0DTE: gamma x (open interest + day volume) x sign, assuming customers net short calls / long
+  puts -- the standard GEX convention). Rule: skip the slot when the estimate is in its most negative third. 1 trial.
+- D2 Open-interest pin (live): centre the condor on the highest OI+volume strike within 0.5 implied moves of the
+  price instead of the price itself. 1 trial.
+- D3 Size by edge: stake 1.5x on days flagged by D8's ratio top third and 0.75x on its bottom third (pre-registered
+  direction: high VIX1D/VIX = options rich = more edge). 1 trial. (The event-day upsizing idea is NOT tested on
+  2018-26 data: it came from looking at both periods. Forward test only.)
+- D4 Implied vs realized at entry (live): skip when realized range so far / implied move at entry is in its top
+  third. 1 trial per slot (2).
+- D5 Implied-move drift (live): skip when the straddle at entry is >= 25% above the same-time 5-day average for that
+  time of day. 1 trial.
+- D6 Trend tilt (live, strike-level data needed): shift both shorts 0.15 implied moves toward the day's direction
+  (prior close -> entry) when |move| is in the top third. 1 trial.
+- D7 Closing-imbalance exit: blocked on data (closing imbalance feeds are paid). Not scheduled.
+- D8 VIX1D (now): ratio = prior-close VIX1D / VIX. Skip both slots when the ratio is in its top third. Dev Apr 2023 -
+  Jun 2024, holdout Jul 2024 - Oct 2026 (VIX1D starts 2023). 2 trials (D8 skip, D3 sizing).
+Data being collected for D1-D6: data/chain_log/strikes_*.csv.gz (from Dec 7), oi_*.csv.gz, chain log, vix_term.csv.
+Review: February-March 2027, with C1-C7.
