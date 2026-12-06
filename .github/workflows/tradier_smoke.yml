@@ -1,6 +1,10 @@
 name: Tradier sandbox smoke test (paper; XSP condor plumbing)
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full (market hours) or preview (no orders)'
+        default: full
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -11,6 +15,7 @@ jobs:
         with: {python-version: '3.11'}
       - env:
           TRADIER_ENV: sandbox
+          SMOKE_MODE: ${{ inputs.mode }}
           TRADIER_SANDBOX_TOKEN: ${{ secrets.TRADIER_SANDBOX_TOKEN }}
           TRADIER_ACCOUNT: ${{ secrets.TRADIER_SANDBOX_ACCOUNT }}
         run: python automation/probes/tradier_smoke.py

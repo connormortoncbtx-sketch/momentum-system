@@ -32,6 +32,8 @@ mid = mids[("P", ps)] + mids[("C", cs)] - mids[("P", ps - 1)] - mids[("C", cs + 
 say(f"spot~{spot:.2f} move {move:.2f} -> {ps}/{cs} $1 wings; natural {nat:.2f} mid {mid:.2f} (sandbox data is delayed)")
 pv = t.multileg("XSP", legs, max(mid, 0.05), preview=True)
 say(f"preview: {({k: pv.get(k) for k in ('status', 'result', 'strategy', 'cost', 'fees', 'margin_change', 'commission') if k in pv})}")
+if os.environ.get("SMOKE_MODE") == "preview":
+    say("preview-only mode (market closed): stopping before any order is placed"); sys.exit(0)
 o = t.multileg("XSP", legs, 0.95, tag="smoke-nofill")
 oid = o.get("id"); time.sleep(3)
 say(f"far-limit order: placed {o.get('status')} -> {t.order(oid).get('status')}")
