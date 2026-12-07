@@ -53,3 +53,13 @@ jobs:
             [ $attempt -eq 5 ] && exit 1
             sleep $((RANDOM % 5 + 2))
           done
+      - name: Keep the day's files if the commit failed (recoverable for 7 days)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chain-log-${{ github.run_id }}
+          path: |
+            data/chain_log/
+            data/vix_term.csv
+            data/shadow_premium_*
+          retention-days: 7

@@ -1,0 +1,4 @@
+# Dec 7: append-only logs are written by several jobs at once; a rebase conflict on data/system_log.jsonl made the
+# chain logger lose a whole day of data. Union merge keeps both sides' appended lines instead of conflicting.
+data/*.jsonl merge=union
+data/vix_term.csv merge=union
