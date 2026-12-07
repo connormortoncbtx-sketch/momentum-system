@@ -3840,3 +3840,6 @@ real quotes, net of fees, 30% total. 203 of 1,551 days skipped.
   Fed minutes +1.55% / +3.79% (GOOD in both periods -- the minutes skip gives up profitable days).
 - Candidate for the Feb-Mar review: drop the Fed-minutes skip (set a priori, not from data; the data says those days
   are better than average in both periods).
+- (Dec 7, Connor: "circle back") Revisit a learned skip model (NN/GBM) once the per-strike data (positioning, greeks,
+  volume; from Dec 7) covers ~1 year, and only if a simple rule on that data (D1/D2) shows a real signal first.
+  The Nov 15 neural-net skip failed for lack of data (~3,000 days), not by design.
