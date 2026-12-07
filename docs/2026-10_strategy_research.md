@@ -3843,3 +3843,16 @@ real quotes, net of fees, 30% total. 203 of 1,551 days skipped.
 - (Dec 7, Connor: "circle back") Revisit a learned skip model (NN/GBM) once the per-strike data (positioning, greeks,
   volume; from Dec 7) covers ~1 year, and only if a simple rule on that data (D1/D2) shows a real signal first.
   The Nov 15 neural-net skip failed for lack of data (~3,000 days), not by design.
+
+## Dec 7, 2026 -- wing width as a share of the price (research/condor_wing_pct.py)
+The live CONDOR_WING_PCT = 0.15% was set to reproduce today's $1 XSP wing (a capital-driven choice), NOT optimized.
+Measurement on real quotes (SPY $2/$5/$10 wings binned by wing / price, after the range cuts, net of fees):
+- Narrower wings earn more per dollar at risk, after fees, in both slots and both periods. 3pm-ET slot, mean return
+  on risk: 0.35-0.5% wings +6.0% (2018-23); 0.2-0.35% wings +9.9% (2024-26) vs ~+1-2% for 1.5-5% wings. The 2pm-ET
+  slot is noisier but leans the same way (best bin 0.35-0.5%: +2.3% / +9.2%).
+- The data has NOTHING below ~0.2% (SPY's narrowest $2 wing was ~0.27% at SPY ~700), so the live 0.15% is an
+  extrapolation, with roughly double the fee drag of 0.27% (2.8% vs 1.4% of the amount at risk).
+- Caveat: wing % is confounded with time (narrow % bins come from later, higher-priced years).
+- Implication: ~0.25-0.35% (= $2 XSP wings today) is the best-supported width. It's held back only by capital: one $2
+  condor risks ~$160, so 15% per slot covers it from an account of ~$1,100. Then set CONDOR_WING_PCT ~0.27
+  (Feb-Mar review / $1,000 checkpoint).
