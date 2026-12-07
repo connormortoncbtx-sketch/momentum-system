@@ -3875,3 +3875,17 @@ Connor: the Nov 15 neural-net skip failed for lack of data -- get more. research
 - PASS: M or M+H beats H on growth at 15%/slot AND on days losing >= 10% of the account, in all four cells (2pm and
   3pm entries x 2022-23 and 2024-26). 2 trials. If it fails, the learned-skip idea is closed until the strike-level
   data (D1/D2) shows a signal.
+- N1 deviation (Dec 7, before any result): the 5-minute bar files have no volume column, so the volume input is
+  dropped. Everything else as registered.
+- **N1 result (Dec 7): FAIL by the pre-registered bar (3 of 4 cells), but the strongest skip signal so far.**
+  Trained on 74,821 non-SPY instrument-days. The model predicts the size of SPY's move into the close OUT OF SAMPLE
+  (it never saw SPY): rank correlation 0.23 / 0.25 (2pm-ET entry, 2022-23 / 2024-26) and 0.31 / 0.38 (3pm), above the
+  range-only line (validation 0.16 vs 0.10, 0.21 vs 0.13).
+  Condors, M+H (skip if the model's top-10% OR the range rule) vs H (range rule alone), growth at 15% / days losing
+  >= 10% of the account:
+  3pm-ET slot: 2022-23 1248 vs 709 / 5.9 vs 9.6%; 2024-26 1064 vs 1017 / 4.4 vs 6.8% -> better on both, both periods.
+  2pm-ET slot: 2022-23 180 vs 62 / 5.1 vs 7.8% (better); 2024-26 239 vs 436 / 4.9 vs 5.7% -> fewer big losses but much
+  less growth: the extra days it skipped averaged +4.9% (profitable) -- the cell that fails.
+  The SPY prediction distribution sits higher than the non-SPY cut-off, so M skipped 15-25% of SPY days, not 10%.
+- Not adopted (strict bar failed). The 3pm-slot result is a candidate for a pre-registered FORWARD test: run the model
+  live as a shadow flag on the 3pm-ET slot and judge at the Feb-Mar review.
