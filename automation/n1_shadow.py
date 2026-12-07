@@ -10,7 +10,7 @@ fallback), unadjusted -- the model uses only ratios, so adjustment doesn't matte
 import datetime as dt, json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from automation.live_condor import ET, stock_bars
+from automation.live_condor import ET, api, DATA_API
 from automation.n1_model import load, predict, features
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +28,28 @@ def vix_ratio(day):
 
 
 def session_bars(day):
-    raw = stock_bars("SPY", "5Min", dt.datetime.combine(day - dt.timedelta(days=45), dt.time(9, 30), ET).isoformat())
+    raw, start = [], dt.datetime.combine(day - dt.timedelta(days=45), dt.time(9, 30), ET).isoformat()
+    end = dt.datetime.combine(day, dt.time(16, 0), ET).isoformat()
+    for live in (True, False):
+        for feed in ("sip", "iex"):
+            try:
+                raw, tok = [], None
+                while True:                                   # paginate: the endpoint pages even under `limit`
+                    q = dict(symbols="SPY", timeframe="5Min", start=start, end=end, limit=10000, adjustment="raw", feed=feed)
+                    if tok:
+                        q["page_token"] = tok
+                    js = api("GET", "/v2/stocks/bars", base=DATA_API, live=live, **q)
+                    raw += js.get("bars", {}).get("SPY", [])
+                    tok = js.get("next_page_token")
+                    if not tok:
+                        break
+                if len(raw) > 500:
+                    break
+            except Exception as e:
+                print(f"bars {feed}: {str(e)[:80]}")
+        if len(raw) > 500:
+            break
+    print(f"bars: {len(raw)}")
     by = {}
     for b in raw:
         t = dt.datetime.fromisoformat(b["t"].replace("Z", "+00:00")).astimezone(ET)
