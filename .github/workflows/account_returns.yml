@@ -13,5 +13,6 @@ jobs:
       - env:
           KL: ${{ secrets.ALPACA_LIVE_KEY }}
           SL: ${{ secrets.ALPACA_LIVE_SECRET }}
+          PERIOD: all
           NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL }}
         run: python automation/probes/account_returns.py

@@ -12,14 +12,14 @@ def prev_td(d):
     while d.weekday() >= 5 or d in NYSE_HOLIDAYS:
         d -= dt.timedelta(days=1)
     return d
-h = get("/v2/account/portfolio/history", period="1M", timeframe="1D")
+h = get("/v2/account/portfolio/history", period=os.environ.get("PERIOD", "1M"), timeframe="1D")
 ser = {}
 for t, e in zip(h["timestamp"], h["equity"]):
     if e:
         ser[prev_td(dt.datetime.fromtimestamp(t + 3600, dt.timezone.utc).date())] = float(e)   # close of that trading day
 today = dt.date.today()
 ser[today] = float(get("/v2/account")["equity"])
-acts = get("/v2/account/activities", activity_types="CSD,CSW,JNLC", after=(today - dt.timedelta(days=30)).isoformat() + "T00:00:00Z")
+acts = get("/v2/account/activities", activity_types="CSD,CSW,JNLC", page_size=100)
 flow = {}
 for a in acts:
     d = dt.date.fromisoformat((a.get("date") or a.get("transaction_time", ""))[:10])
@@ -32,6 +32,12 @@ for a, b in zip(days[:-1], days[1:]):
     lines.append((b, r, ser[b], f))
 for b, r, e, f in lines[-8:]:
     print(f"::notice::{b}: deposit-adjusted return {r * 100:+.2f}%")
+cum, cum_c = 1.0, 1.0
+for b, r, *_ in lines:
+    cum *= 1 + r
+    if b >= dt.date(2026, 11, 30):
+        cum_c *= 1 + r
+print(f"::notice::since {lines[0][0] if lines else '?'}: {(cum - 1) * 100:+.2f}% | since the condor started (Nov 30): {(cum_c - 1) * 100:+.2f}% (deposit-adjusted; today uses live equity)")
 two = 1.0
 for b, r, *_ in lines[-2:]:
     two *= 1 + r
