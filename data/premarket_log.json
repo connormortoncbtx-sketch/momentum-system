@@ -490,6 +490,145 @@
           "pm_volume": 0
         }
       }
+    },
+    {
+      "check_num": 5,
+      "check_name": "8:00",
+      "timestamp": "14:01:51",
+      "prices": {
+        "NTSK": {
+          "premarket_price": 36.21,
+          "prior_close": 36.91,
+          "gap_pct": -0.019,
+          "pm_volume": 0
+        },
+        "TENB": {
+          "premarket_price": 56.9,
+          "prior_close": 56.11,
+          "gap_pct": 0.0141,
+          "pm_volume": 0
+        },
+        "CDNA": {
+          "premarket_price": 85.3,
+          "prior_close": 83.24,
+          "gap_pct": 0.0247,
+          "pm_volume": 0
+        },
+        "AMN": {
+          "premarket_price": 36.02,
+          "prior_close": 36.11,
+          "gap_pct": -0.0025,
+          "pm_volume": 0
+        },
+        "IOVA": {
+          "premarket_price": 7.13,
+          "prior_close": 7.16,
+          "gap_pct": -0.0042,
+          "pm_volume": 0
+        },
+        "IBRX": {
+          "premarket_price": 5.27,
+          "prior_close": 5.38,
+          "gap_pct": -0.0204,
+          "pm_volume": 0
+        },
+        "EVMN": {
+          "premarket_price": 9.12,
+          "prior_close": 8.48,
+          "gap_pct": 0.0755,
+          "pm_volume": 0
+        },
+        "TXG": {
+          "premarket_price": 59.65,
+          "prior_close": 60.79,
+          "gap_pct": -0.0188,
+          "pm_volume": 0
+        },
+        "PCVX": {
+          "premarket_price": 51.93,
+          "prior_close": 52.45,
+          "gap_pct": -0.0099,
+          "pm_volume": 0
+        },
+        "EMBC": {
+          "premarket_price": 8.16,
+          "prior_close": 7.7,
+          "gap_pct": 0.0591,
+          "pm_volume": 0
+        },
+        "XERS": {
+          "premarket_price": 18.88,
+          "prior_close": 18.94,
+          "gap_pct": -0.0032,
+          "pm_volume": 0
+        },
+        "DNA": {
+          "premarket_price": 7.34,
+          "prior_close": 7.27,
+          "gap_pct": 0.0096,
+          "pm_volume": 0
+        },
+        "ADMA": {
+          "premarket_price": 12.91,
+          "prior_close": 12.97,
+          "gap_pct": -0.0046,
+          "pm_volume": 0
+        },
+        "ZVRA": {
+          "premarket_price": 10.02,
+          "prior_close": 9.85,
+          "gap_pct": 0.0172,
+          "pm_volume": 0
+        },
+        "ARCT": {
+          "premarket_price": 9.32,
+          "prior_close": 9.37,
+          "gap_pct": -0.0053,
+          "pm_volume": 0
+        },
+        "ZTS": {
+          "premarket_price": 82.1,
+          "prior_close": 81.5,
+          "gap_pct": 0.0074,
+          "pm_volume": 0
+        },
+        "RPD": {
+          "premarket_price": 18.76,
+          "prior_close": 18.61,
+          "gap_pct": 0.0081,
+          "pm_volume": 0
+        },
+        "BFLY": {
+          "premarket_price": 6.1,
+          "prior_close": 6.13,
+          "gap_pct": -0.0049,
+          "pm_volume": 0
+        },
+        "SDGR": {
+          "premarket_price": 24.95,
+          "prior_close": 25.47,
+          "gap_pct": -0.0204,
+          "pm_volume": 0
+        },
+        "CRVS": {
+          "premarket_price": 12.64,
+          "prior_close": 12.4,
+          "gap_pct": 0.0194,
+          "pm_volume": 0
+        },
+        "GENB": {
+          "premarket_price": 13.04,
+          "prior_close": 13.25,
+          "gap_pct": -0.0158,
+          "pm_volume": 0
+        },
+        "AMPL": {
+          "premarket_price": 19.68,
+          "prior_close": 19.53,
+          "gap_pct": 0.0077,
+          "pm_volume": 0
+        }
+      }
     }
   ]
 }
