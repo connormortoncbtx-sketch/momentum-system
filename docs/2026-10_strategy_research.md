@@ -3856,3 +3856,22 @@ Measurement on real quotes (SPY $2/$5/$10 wings binned by wing / price, after th
 - Implication: ~0.25-0.35% (= $2 XSP wings today) is the best-supported width. It's held back only by capital: one $2
   condor risks ~$160, so 15% per slot covers it from an account of ~$1,100. Then set CONDOR_WING_PCT ~0.27
   (Feb-Mar review / $1,000 checkpoint).
+
+## Dec 7, 2026 -- PRE-REGISTRATION: pooled late-move model (N1), written before any result
+Connor: the Nov 15 neural-net skip failed for lack of data -- get more. research/condor_pooled_nn.py.
+- Data: 5-minute bars, 61 instruments other than SPY (13 ETFs: DIA IWM QQQ XLB XLE XLF XLI XLK XLP XLRE XLU XLV XLY; 48
+  large stocks), 2017-Oct 2026. SPY is never used for training.
+- Target (per instrument-day, entry 14:00 and 15:00 ET): log of |close - price at entry| / that instrument's trailing
+  20-day mean of the same quantity -- "how abnormal is the move into the close". This needs no option data.
+- Inputs (known at entry): the day's 5-minute path open -> entry (returns, high-low ranges, volume vs its 20-day
+  same-time average, all scaled by the 20-day mean daily range), the overnight gap, range so far / 20-day range, prior
+  VIX close / its 20-day mean, weekday.
+- Model: small 1D CNN + MLP, regression. Train 2017-2021, early stopping on 2022-2023 (still non-SPY). Baseline to
+  beat inside the model: a linear fit on range-so-far alone.
+- Test on SPY real-quote condors (natural fills, net of fees, $2 wings) in 2022-23 and 2024-26 (after the training
+  window; 2017-21 excluded because other instruments share those market days):
+  M = skip the slot when the model's prediction is in its top 10% (cut-off from the 2022-23 non-SPY predictions);
+  M+H = skip if M or the live range rule fires. Compare with H (live range rule alone).
+- PASS: M or M+H beats H on growth at 15%/slot AND on days losing >= 10% of the account, in all four cells (2pm and
+  3pm entries x 2022-23 and 2024-26). 2 trials. If it fails, the learned-skip idea is closed until the strike-level
+  data (D1/D2) shows a signal.
