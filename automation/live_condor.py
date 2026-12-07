@@ -32,6 +32,7 @@ amounts, strikes, quantities or positions. Ledger: data/live_condor_ledger.jsonl
 Keys: ALPACA_LIVE_KEY / ALPACA_LIVE_SECRET (trading + quotes), ALPACA_API_KEY / ALPACA_SECRET_KEY (data fallback).
 """
 import datetime as dt
+import math
 import json
 import logging
 import os
@@ -52,7 +53,16 @@ ET = ZoneInfo("America/New_York")
 LEDGER = ROOT / "data" / "live_condor_ledger.jsonl"
 TRADE, DATA_API = "https://api.alpaca.markets", "https://data.alpaca.markets"
 UND, PROXY = "XSP", "SPY"
-K_MOVE, WING = 1.0, 1.0
+K_MOVE, WING = 1.0, 1.0       # WING: fallback for ledger rows written before Dec 7 (all $1)
+# Dec 7 (Connor: get ahead of index drift): wing width is a SHARE OF THE PRICE, not a fixed $1. 0.15% of XSP rounded
+# to a whole strike = $1 at today's ~730 and $2 once XSP passes ~1,000 -- so fee drag and the condor's shape stay
+# roughly constant as the index rises over the years. Same rule serves SPX later.
+WING_PCT = float(os.environ.get("CONDOR_WING_PCT") or 0.15) / 100
+
+
+def wing_for(spot, inc=1.0):
+    """WING_PCT of the price, rounded to the listed strike interval (XSP $1; SPX $5 later)."""
+    return max(inc, float(math.floor(spot * WING_PCT / inc + 0.5)) * inc)
 ENTRY_FROM, ENTRY_TO = dt.time(13, 58), dt.time(14, 30)
 RANGE_CUT, MIN_NAT = 1.4, 0.05
 # Entry slots (Nov 30, Connor: split the stake across 2pm and 3pm). CONDOR_SLOTS = "14" (default) or "14,15".
@@ -179,20 +189,22 @@ def price_condor(today):
     ps = min((k for k in strikes if k < spot), key=lambda k: abs(k - tp), default=None)
     cs = min((k for k in strikes if k > spot), key=lambda k: abs(k - tc), default=None)
     allk = sorted({k for (_, k) in C})
-    if ps is None or cs is None or ("P", ps - WING) not in C or ("C", cs + WING) not in C:
-        # wings must be listed exactly $1 out; widen the search to the full strike list
-        ps = min([k for k in allk if k < spot and ("P", k) in C and ("P", k - WING) in C], key=lambda k: abs(k - tp), default=None)
-        cs = min([k for k in allk if k > spot and ("C", k) in C and ("C", k + WING) in C], key=lambda k: abs(k - tc), default=None)
+    gaps = [b - a for a, b in zip(strikes, strikes[1:]) if b > a]
+    W = wing_for(spot, min(gaps) if gaps else 1.0)
+    if ps is None or cs is None or ("P", ps - W) not in C or ("C", cs + W) not in C:
+        # wings must be listed exactly W out; widen the search to the full strike list
+        ps = min([k for k in allk if k < spot and ("P", k) in C and ("P", k - W) in C], key=lambda k: abs(k - tp), default=None)
+        cs = min([k for k in allk if k > spot and ("C", k) in C and ("C", k + W) in C], key=lambda k: abs(k - tc), default=None)
         if ps is None or cs is None:
-            raise RuntimeError("no $1-wide wings listed around 1 implied move")
-    legs = {"short_put": C[("P", ps)], "long_put": C[("P", ps - WING)],
-            "short_call": C[("C", cs)], "long_call": C[("C", cs + WING)]}
+            raise RuntimeError(f"no ${W:g}-wide wings listed around 1 implied move")
+    legs = {"short_put": C[("P", ps)], "long_put": C[("P", ps - W)],
+            "short_call": C[("C", cs)], "long_call": C[("C", cs + W)]}
     lq, feed2 = option_quotes(list(legs.values()))
     b = lambda n: lq[legs[n]][0]; a = lambda n: lq[legs[n]][1]
     natural = b("short_put") + b("short_call") - a("long_put") - a("long_call")
     midc = sum((1 if n.startswith("short") else -1) * (lq[legs[n]][0] + lq[legs[n]][1]) / 2 for n in legs)
     return dict(spot=round(spot, 2), move=round(move, 3), ps=ps, cs=cs, legs=legs, natural=round(natural, 2),
-                mid=round(midc, 2), feed=feed2)
+                mid=round(midc, 2), feed=feed2, wing=W)
 
 
 # ------------------------------------------------------------------ orders
@@ -309,7 +321,7 @@ def reconcile(today, notify):
         credit = sum((1 if a.get("side", "").startswith("sell") else -1) * float(a["price"]) * float(a["qty"]) * 100 for a in fills)
         settle = sum(float(a.get("net_amount") or 0) for a in other) + fees
         q = max(1.0, sum(float(a.get("qty") or 0) for a in fills if str(a.get("side", "")).startswith("sell")) / 2)
-        risk = WING * 100 * q - credit
+        risk = float(r.get("wing") or WING) * 100 * q - credit
         if not fills or risk <= 0:
             continue
         ror = round((credit + settle) / risk, 4)
@@ -375,11 +387,12 @@ def main():
     except Exception as ex:
         row["status"] = f"error: {str(ex)[:160]}"
         _finish(row); notify_alert("Live XSP condor", f"{mode}: could not price today's condor: {ex}"); return
-    row.update(credit_frac_natural=round(e["natural"] / WING, 3), credit_frac_mid=round(e["mid"] / WING, 3), feed=e["feed"])
+    W = e["wing"]; row["wing"] = W
+    row.update(credit_frac_natural=round(e["natural"] / W, 3), credit_frac_mid=round(e["mid"] / W, 3), feed=e["feed"])
     pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100 / len(slots)
     too_small = False
-    ml = (WING - e["mid"]) * 100                          # max loss per contract at the mid credit (real fills ~ mid)
-    bad_ml = not (0.40 * WING * 100 <= ml <= 0.98 * WING * 100)
+    ml = (W - e["mid"]) * 100                          # max loss per contract at the mid credit (real fills ~ mid)
+    bad_ml = not (0.40 * W * 100 <= ml <= 0.98 * W * 100)
     if pct > 0 and not bad_ml:
         cap = max(1, int(os.environ.get("CONDOR_MAX") or 5))
         want = int(pct * eq // ml)
@@ -389,19 +402,19 @@ def main():
         qty = min(want, cap)
         sizing_note = (f"; stake {pct * 100:.0f}% of ${eq:,.0f} / ${ml:,.0f} max loss = {want} contract(s)"
                        + (f", CAPPED at {cap} (raise CONDOR_MAX to go higher)" if want > cap else ""))
-    plan = (f"XSP {e['spot']:.2f}, implied move {e['move']:.2f}; sell {e['ps']:g}/{e['cs']:g}, buy {e['ps'] - WING:g}/"
-            f"{e['cs'] + WING:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(WING - e['mid']) * 100 * qty:,.0f} at mid; "
+    plan = (f"XSP {e['spot']:.2f}, implied move {e['move']:.2f}; sell {e['ps']:g}/{e['cs']:g}, buy {e['ps'] - W:g}/"
+            f"{e['cs'] + W:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(W - e['mid']) * 100 * qty:,.0f} at mid; "
             f"SPY range so far {('%.2f' % rr) if rr is not None else 'n/a'}x its 20-day mean (skip >= {RANGE_CUT})" + sizing_note)
     acct = api("GET", "/v2/account")
     obp = float(acct.get("options_buying_power") or 0)
-    need = (WING - max(e["mid"] - MAX_GIVE, 0)) * 100 * qty
+    need = (W - max(e["mid"] - MAX_GIVE, 0)) * 100 * qty
     if bad_ml:
         row["status"] = "skipped: max loss per contract looks wrong (bad quotes?)"
     elif too_small:
         row["status"] = f"skipped: account too small for a second slot ({pct * 100:.0f}% of the account < 1 contract)"
     elif rr is not None and rr >= RANGE_CUT:
         row["status"] = "skipped: high range day"
-    elif e["mid"] < MIN_NAT:
+    elif e["mid"] < MIN_NAT * W:
         row["status"] = "skipped: credit too small"
     elif obp < need:
         row["status"] = "skipped: not enough options buying power"
@@ -417,7 +430,7 @@ def main():
     else:
         try:
             status, credit, steps = work_order(e, qty)
-            row.update(status=status, steps=steps, credit_frac=round(credit / WING, 3) if credit else None)
+            row.update(status=status, steps=steps, credit_frac=round(credit / W, 3) if credit else None)
             if credit is not None and credit <= 0:
                 notify_alert("Live XSP condor", f"filled at a DEBIT ({credit}) -- check the account now")
             plan += f"\nRESULT: {status}" + (f" at credit {credit:.2f} after {steps} steps" if credit else "")
