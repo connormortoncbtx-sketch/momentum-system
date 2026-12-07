@@ -1,0 +1,25 @@
+name: One-off - N1 shadow backfill (no trading effect)
+on:
+  workflow_dispatch:
+    inputs:
+      days: {description: 'space-separated YYYY-MM-DD', default: '2026-11-30 2026-12-01 2026-12-02 2026-12-03 2026-12-04 2026-12-07'}
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q numpy
+      - env:
+          ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+          ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python automation/n1_shadow.py ${{ inputs.days }}
+      - run: |
+          git config user.name momentum-bot; git config user.email momentum-bot@users.noreply.github.com
+          git add data/n1_shadow.jsonl && git commit -qm "n1 shadow backfill" && (git pull --rebase && git push) || true

@@ -99,6 +99,41 @@ jobs:
             sleep $((RANDOM % 5 + 2))
           done
 
+  n1-shadow:
+    # Dec 7: SHADOW ONLY -- logs what the N1 late-move model would say about today's condor slots (no trading effect)
+    needs: live
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q numpy
+      - env:
+          ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+          ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python automation/n1_shadow.py
+      - name: Commit shadow log
+        run: |
+          git config user.name  "momentum-bot"
+          git config user.email "momentum-bot@users.noreply.github.com"
+          [ -e data/n1_shadow.jsonl ] && git add data/n1_shadow.jsonl
+          git diff --cached --quiet && exit 0
+          git commit -q -m "n1 shadow: $(date +%Y-%m-%d)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then break; fi
+            git rebase --abort 2>/dev/null || true
+            [ $attempt -eq 5 ] && exit 1
+            sleep $((RANDOM % 5 + 2))
+          done
+
   xsp-watch:
     # Dec 4: after the 3pm entry, push real-time XSP + what the open position would pay to the phone until the close
     needs: live

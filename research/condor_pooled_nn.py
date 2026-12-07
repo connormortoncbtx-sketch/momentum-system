@@ -112,6 +112,11 @@ def main():
         ic_nn = pd.Series(pv).corr(pd.Series(va["y"]), method="spearman"); ic_lin = pd.Series(lin_v).corr(pd.Series(va["y"]), method="spearman")
         print(f"   validation rank-corr with the real late move: model {ic_nn:.3f} vs range-only line {ic_lin:.3f}")
         thr = np.quantile(pv, 0.90)
+        os.makedirs(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", "n1"), exist_ok=True)
+        np.savez(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", "n1", f"n1_{et[:2]}.npz"),
+                 thr=thr, n=ENTRIES[et], **{k.replace(".", "_"): v.numpy() for k, v in net.state_dict().items()})
+        np.save(f"/tmp/n1_check_{et[:2]}.npy", np.c_[pv[:50], va["S"][:50]])
+        np.save(f"/tmp/n1_checkX_{et[:2]}.npy", va["X"][:50])
         spy = data["SPY"][et]
         with torch.no_grad():
             ps = net(torch.tensor(spy["X"]), torch.tensor(spy["S"])).numpy()
