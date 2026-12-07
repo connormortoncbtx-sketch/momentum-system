@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0d10">
+<title>Momentum Alpha</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#0b0d10; --card:#14181d; --line:#232a32; --text:#e8ecf1; --mute:#8a96a3; --up:#3ccf91; --down:#ff6b6b; --accent:#6aa8ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Segoe UI,sans-serif;
+         padding:max(16px,env(safe-area-inset-top)) 14px 40px; max-width:880px; margin-inline:auto; }
+  h1 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin:0 0 6px; font-weight:600; }
+  .big { font-size:38px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .sub { color:var(--mute); font-size:13px; }
+  .up { color:var(--up); } .down { color:var(--down); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:12px; }
+  .pills { display:flex; gap:6px; margin:12px 0 8px; flex-wrap:wrap; }
+  .pill { background:transparent; border:1px solid var(--line); color:var(--mute); border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600; }
+  .pill.on { background:var(--text); color:var(--bg); border-color:var(--text); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .kpi .l { color:var(--mute); font-size:12px; } .kpi .v { font-size:20px; font-weight:650; font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14px; }
+  td,th { padding:7px 4px; border-bottom:1px solid var(--line); text-align:right; } td:first-child,th:first-child { text-align:left; }
+  th { color:var(--mute); font-weight:500; font-size:12px; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .chart { position:relative; height:240px; }
+  #login { max-width:340px; margin:20vh auto; }
+  input[type=password] { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:16px; }
+  button.go { width:100%; margin-top:10px; padding:12px; border-radius:10px; border:0; background:var(--accent); color:#06121f; font-weight:700; font-size:16px; }
+  label.rem { display:block; margin-top:10px; color:var(--mute); font-size:13px; }
+  .bar { height:8px; border-radius:4px; overflow:hidden; display:flex; background:var(--line); margin:8px 0 6px; }
+  .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--mute); }
+  .err { color:var(--down); margin-top:10px; font-size:13px; }
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <h1>Momentum Alpha</h1>
+  <input id="pw" type="password" placeholder="Passphrase" autocomplete="current-password">
+  <label class="rem"><input id="remember" type="checkbox" checked> Remember on this device</label>
+  <button class="go" id="go">Open</button>
+  <div class="err" id="lerr"></div>
+</div>
+
+<div id="app" hidden>
+  <div class="row"><h1>Live account</h1><span class="tag" id="mkt">—</span></div>
+  <div class="big" id="eq">—</div>
+  <div class="sub" id="today">—</div>
+
+  <div class="pills" id="periods"></div>
+  <div class="pills" id="modes"></div>
+  <div class="card"><div class="chart"><canvas id="ch"></canvas></div><div class="sub" id="chnote" style="margin-top:6px"></div></div>
+
+  <div class="card"><h1>Returns (deposit-adjusted)</h1><div class="grid" id="kpis"></div></div>
+
+  <div class="card" id="condorCard"><h1>Today's condor</h1><div id="condor" class="sub">No XSP position open.</div></div>
+
+  <div class="card"><h1>Condor record (live)</h1><div class="grid" id="crec"></div><div class="chart" style="height:120px;margin-top:10px"><canvas id="rch"></canvas></div></div>
+
+  <div class="card"><h1>Allocation</h1><div class="bar" id="allocbar"></div><div class="sub" id="alloctxt"></div></div>
+
+  <div class="card"><h1>Positions</h1><table id="pos"></table></div>
+
+  <div class="sub" style="margin-top:14px" id="asof"></div>
+  <div class="sub" style="margin-top:6px"><a href="#" id="logout" style="color:var(--mute)">Sign out on this device</a></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (x, d = 2) => (x < 0 ? "−$" : "$") + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
+const cls = (x) => (x > 0 ? "up" : x < 0 ? "down" : "");
+let D = null, chart = null, rchart = null, period = "1D", mode = "value", timer = null;
+
+function pass() { return sessionStorage.getItem("pw") || localStorage.getItem("pw"); }
+async function load() {
+  const r = await fetch("/api/data", { headers: { Authorization: "Bearer " + pass() }, cache: "no-store" });
+  if (r.status === 401) { localStorage.removeItem("pw"); sessionStorage.removeItem("pw"); showLogin("Wrong passphrase."); return; }
+  const js = await r.json();
+  if (js.error) { $("asof").textContent = "Data error: " + js.error; return; }
+  D = js; render();
+  clearTimeout(timer); if (!document.hidden) timer = setTimeout(load, D.market_open ? 60000 : 600000);
+}
+function showLogin(msg) { $("app").hidden = true; $("login").hidden = false; $("lerr").textContent = msg || ""; }
+$("go").onclick = () => {
+  const v = $("pw").value; if (!v) return;
+  sessionStorage.setItem("pw", v); if ($("remember").checked) localStorage.setItem("pw", v);
+  $("login").hidden = true; $("app").hidden = false; load();
+};
+$("pw").addEventListener("keydown", (e) => e.key === "Enter" && $("go").click());
+$("logout").onclick = (e) => { e.preventDefault(); localStorage.removeItem("pw"); sessionStorage.removeItem("pw"); location.reload(); };
+
+const PERIODS = ["1D", "1W", "1M", "3M", "YTD", "ALL"];
+PERIODS.forEach((p) => { const b = document.createElement("button"); b.className = "pill"; b.textContent = p; b.onclick = () => { period = p; render(); }; $("periods").appendChild(b); });
+[["value", "Value"], ["return", "Return vs SPY"]].forEach(([m, l]) => { const b = document.createElement("button"); b.className = "pill"; b.dataset.m = m; b.textContent = l; b.onclick = () => { mode = m; render(); }; $("modes").appendChild(b); });
+
+function windowOf(days, p) {           // trading days in the period (daily series)
+  if (p === "ALL") return days;
+  const last = days[days.length - 1].d;
+  const y = last.slice(0, 4);
+  const cut = { "1M": 21, "3M": 63 }[p];
+  if (cut) return days.slice(-cut - 1);
+  if (p === "YTD") { const i = days.findIndex((x) => x.d >= y + "-01-01"); return days.slice(Math.max(0, i - 1)); }
+  return days;
+}
+function ret(days, from) {            // compounded deposit-adjusted return since index `from`
+  const a = days[from], b = days[days.length - 1];
+  return a && b ? b.idx / a.idx - 1 : null;
+}
+
+function render() {
+  if (!D) return;
+  document.querySelectorAll("#periods .pill").forEach((b) => b.classList.toggle("on", b.textContent === period));
+  document.querySelectorAll("#modes .pill").forEach((b) => b.classList.toggle("on", b.dataset.m === mode));
+  const a = D.account, days = D.daily;
+  $("eq").textContent = money(a.equity);
+  const lastClose = days.length > 1 ? days[days.length - 2] : null;
+  const todayR = days.length > 1 ? days[days.length - 1].r : 0;
+  const todayD = lastClose ? a.equity - lastClose.equity - (days[days.length - 1].flow || 0) : 0;
+  $("today").innerHTML = `<span class="${cls(todayD)}">${money(todayD)} (${pct(todayR)})</span> today` +
+    (lastClose ? ` <span class="sub">vs ${lastClose.d} close</span>` : "");
+  $("mkt").textContent = D.market_open ? "Market open" : "Market closed";
+
+  // ---- chart
+  let labels = [], vals = [], spyv = null, note = "";
+  if (period === "1D" || period === "1W") {
+    const pts = D.intraday;
+    const sessions = [...new Set(pts.map((p) => p.d))];
+    const keep = period === "1D" ? sessions.slice(-1) : sessions.slice(-5);
+    const sel = pts.filter((p) => keep.includes(p.d));
+    labels = sel.map((p) => (period === "1D" ? p.t : p.d.slice(5) + " " + p.t));
+    vals = sel.map((p) => p.equity);
+    note = period === "1D" ? `Session ${keep[0] || ""} (trading hours, Eastern time)` : "Last 5 sessions, trading hours only";
+    if (mode === "return" && vals.length) { const b0 = vals[0]; vals = vals.map((v) => v / b0 - 1); note += " · intraday change (not deposit-adjusted)"; }
+  } else {
+    const w = windowOf(days, period);
+    labels = w.map((p) => p.d.slice(5));
+    if (mode === "value") { vals = w.map((p) => p.equity); note = "Account value at each close (includes deposits)"; }
+    else {
+      const b0 = w[0].idx; vals = w.map((p) => p.idx / b0 - 1);
+      const s0 = D.spy[w[0].d]; spyv = w.map((p) => (s0 && D.spy[p.d] ? D.spy[p.d] / s0 - 1 : null));
+      note = "Deposit-adjusted return vs SPY (dividends included)";
+    }
+  }
+  $("chnote").textContent = note;
+  const isPct = mode === "return";
+  const up = vals.length && vals[vals.length - 1] >= vals[0];
+  const ds = [{ data: vals, borderColor: up ? "#3ccf91" : "#ff6b6b", borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false, label: "Account" }];
+  if (spyv) ds.push({ data: spyv, borderColor: "#8a96a3", borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0, tension: 0.15, label: "SPY" });
+  const fmt = (v) => (isPct ? pct(v, 1) : money(v, 0));
+  if (chart) chart.destroy();
+  chart = new Chart($("ch"), { type: "line", data: { labels, datasets: ds },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+      plugins: { legend: { display: !!spyv, labels: { color: "#8a96a3", boxWidth: 12 } },
+                 tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${fmt(c.parsed.y)}` } } },
+      scales: { x: { ticks: { color: "#8a96a3", maxTicksLimit: 6, maxRotation: 0 }, grid: { display: false } },
+                y: { ticks: { color: "#8a96a3", callback: fmt }, grid: { color: "#232a32" } } } } });
+
+  // ---- KPIs (deposit-adjusted, trading-day based)
+  const n = days.length - 1;
+  const lastIdxBefore = (pred) => { for (let i = n; i >= 0; i--) if (pred(days[i].d)) return i; return 0; };
+  const todayStr = days[n].d;
+  const dow = new Date(todayStr + "T12:00:00Z").getUTCDay();
+  const monday = new Date(todayStr + "T12:00:00Z"); monday.setUTCDate(monday.getUTCDate() - ((dow + 6) % 7));
+  const wk = lastIdxBefore((d) => d < monday.toISOString().slice(0, 10));
+  const mo = lastIdxBefore((d) => d < todayStr.slice(0, 7) + "-01");
+  const yr = lastIdxBefore((d) => d < todayStr.slice(0, 4) + "-01-01");
+  const spyR = (i) => (D.spy[days[i].d] && D.spy[todayStr] ? D.spy[todayStr] / D.spy[days[i].d] - 1 : null);
+  const dep = Object.values(D.flows).reduce((s, v) => s + v, 0);
+  const k = [
+    ["This week", ret(days, wk), spyR(wk)], ["This month", ret(days, mo), spyR(mo)], ["Year to date", ret(days, yr), spyR(yr)],
+    ["Since start", ret(days, 0), spyR(0)],
+  ];
+  $("kpis").innerHTML = k.map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v ${cls(v)}">${v == null ? "—" : pct(v)}</div>` +
+    `<div class="sub">SPY ${s == null ? "—" : pct(s)}</div></div>`).join("") +
+    `<div class="kpi"><div class="l">Net deposits</div><div class="v">${money(dep, 0)}</div></div>` +
+    `<div class="kpi"><div class="l">Fees paid</div><div class="v down">${money(D.fees_total)}</div></div>`;
+
+  // ---- today's condor
+  const c = D.condor_today;
+  if (c) {
+    const legs = c.legs.slice().sort((a, b) => a.k - b.k).map((l) => `${l.q > 0 ? "+" : "−"}${Math.abs(l.q)} ${l.k}${l.t}`).join(" · ");
+    $("condor").innerHTML =
+      `<div class="row"><div class="kpi"><div class="l">XSP now (live)</div><div class="v">${c.xsp != null ? c.xsp.toFixed(2) : "—"}</div></div>` +
+      `<div class="kpi" style="text-align:right"><div class="l">If it settled here</div><div class="v ${cls(c.pnl_now)}">${c.pnl_now != null ? money(c.pnl_now, 0) : "—"}</div></div></div>` +
+      `<div class="sub" style="margin-top:8px">Best ${money(c.best, 0)} at ${c.best_lo.toFixed(2)}–${c.best_hi.toFixed(2)} · breakeven ${c.breakevens.map((b) => b.toFixed(2)).join(" / ")} · worst ${money(c.worst, 0)}</div>` +
+      `<div class="sub">Credit ${money(c.credit, 0)} · app mark ${money(c.mark, 0)} (time value; ignore until the close)</div>` +
+      `<div class="sub" style="margin-top:4px">${legs}</div>`;
+  } else $("condor").textContent = "No XSP position open.";
+
+  // ---- condor record
+  const rr = D.condor_record;
+  if (rr.length) {
+    const wins = rr.filter((r) => r.ror > 0).length, mean = rr.reduce((s, r) => s + r.ror, 0) / rr.length, worst = Math.min(...rr.map((r) => r.ror));
+    $("crec").innerHTML = [["Settled days", rr.length], ["Win rate", Math.round((wins / rr.length) * 100) + "%"],
+      ["Mean / risk", pct(mean, 1)], ["Worst", pct(worst, 0)],
+      ["Suggested stake", D.kelly?.suggested_stake != null ? Math.round(D.kelly.suggested_stake * 100) + "%" : "—"]]
+      .map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("");
+    if (rchart) rchart.destroy();
+    const last = rr.slice(-30);
+    rchart = new Chart($("rch"), { type: "bar", data: { labels: last.map((r) => r.d.slice(5)),
+      datasets: [{ data: last.map((r) => r.ror * 100), backgroundColor: last.map((r) => (r.ror >= 0 ? "#3ccf91" : "#ff6b6b")) }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
+        scales: { x: { ticks: { color: "#8a96a3", maxRotation: 0, autoSkip: true } , grid: { display: false } },
+                  y: { ticks: { color: "#8a96a3", callback: (v) => v + "%" }, grid: { color: "#232a32" } } } } });
+  }
+
+  // ---- allocation
+  const opt = D.positions.filter((p) => p.cls === "us_option").reduce((s, p) => s + p.mv, 0);
+  const sgov = D.positions.filter((p) => p.symbol === "SGOV").reduce((s, p) => s + p.mv, 0);
+  const stocks = D.positions.filter((p) => p.cls !== "us_option" && p.symbol !== "SGOV").reduce((s, p) => s + p.mv, 0);
+  const parts = [["Cash", a.cash, "#6aa8ff"], ["SGOV", sgov, "#8a96a3"], ["Contract-10 stocks", stocks, "#c18cff"], ["Options (mark)", opt, "#ffb454"]];
+  const tot = parts.reduce((s, p) => s + Math.max(0, p[1]), 0) || 1;
+  $("allocbar").innerHTML = parts.map(([, v, col]) => `<div style="width:${(Math.max(0, v) / tot) * 100}%;background:${col}"></div>`).join("");
+  $("alloctxt").innerHTML = parts.map(([l, v, col]) => `<span style="color:${col}">■</span> ${l} ${money(v, 0)}`).join(" &nbsp; ") +
+    `<br>Options buying power ${money(a.options_bp, 0)}`;
+
+  // ---- positions
+  const P = D.positions.slice().sort((x, y) => Math.abs(y.mv) - Math.abs(x.mv));
+  $("pos").innerHTML = `<tr><th>Symbol</th><th>Qty</th><th>Value</th><th>P/L</th></tr>` +
+    P.map((p) => `<tr><td>${p.symbol}</td><td>${+p.qty.toFixed(4)}</td><td>${money(p.mv)}</td><td class="${cls(p.upl)}">${money(p.upl)}${p.cls === "us_option" ? "" : ` (${pct(p.uplpc, 1)})`}</td></tr>`).join("");
+
+  $("asof").textContent = "Updated " + new Date(D.as_of).toLocaleTimeString() + (D.market_open ? " · refreshes every minute" : " · refreshes every 10 minutes");
+}
+
+// only poll while the page is visible (saves Netlify function credits); refresh on return
+document.addEventListener("visibilitychange", () => { if (!document.hidden && pass()) load(); else clearTimeout(timer); });
+if (pass()) { $("app").hidden = false; load(); } else showLogin();
+</script>
+</body>
+</html>
