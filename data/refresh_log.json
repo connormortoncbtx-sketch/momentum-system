@@ -1,38 +1,6 @@
 [
   {
     "run_label": "manual_refresh",
-    "timestamp": "2026-09-28T02:50:40.913684",
-    "regime": "trending_mixed",
-    "top_5": [
-      {
-        "symbol": "TMO",
-        "alpha_score": 0.015719000000000004,
-        "alpha_rank": 75
-      },
-      {
-        "symbol": "HOMB",
-        "alpha_score": 0.034564000000000004,
-        "alpha_rank": 3
-      },
-      {
-        "symbol": "EPD",
-        "alpha_score": 0.015152999999999998,
-        "alpha_rank": 89
-      },
-      {
-        "symbol": "EBC",
-        "alpha_score": 0.014691999999999998,
-        "alpha_rank": 114
-      },
-      {
-        "symbol": "KO",
-        "alpha_score": 0.015313000000000002,
-        "alpha_rank": 82
-      }
-    ]
-  },
-  {
-    "run_label": "manual_refresh",
     "timestamp": "2026-09-28T06:42:26.078788",
     "regime": "trending_mixed",
     "top_5": [
@@ -635,6 +603,38 @@
       {
         "symbol": "XERS",
         "alpha_score": 0.8921739999999999,
+        "alpha_rank": 14
+      }
+    ]
+  },
+  {
+    "run_label": "sunday_night",
+    "timestamp": "2026-12-08T00:34:53.650717",
+    "regime": "risk_off_mild",
+    "top_5": [
+      {
+        "symbol": "EVMN",
+        "alpha_score": 1.0,
+        "alpha_rank": 1
+      },
+      {
+        "symbol": "TENB",
+        "alpha_score": 1.0,
+        "alpha_rank": 1
+      },
+      {
+        "symbol": "DNA",
+        "alpha_score": 0.9681359999999999,
+        "alpha_rank": 15
+      },
+      {
+        "symbol": "EMBC",
+        "alpha_score": 0.9737739999999999,
+        "alpha_rank": 13
+      },
+      {
+        "symbol": "XERS",
+        "alpha_score": 0.9731239999999999,
         "alpha_rank": 14
       }
     ]
