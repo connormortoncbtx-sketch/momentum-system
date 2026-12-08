@@ -16,3 +16,4 @@
 {"date": "2026-12-07", "mode": "yes", "slot": 14, "range_ratio": 0.556, "wing": 1.0, "credit_frac_natural": 0.19, "credit_frac_mid": 0.21, "feed": "live-key/indicative", "status": "filled", "steps": 0, "credit_frac": 0.25}
 {"date": "2026-12-07", "mode": "yes", "slot": 15, "range_ratio": 0.556, "wing": 1.0, "credit_frac_natural": 0.4, "credit_frac_mid": 0.47, "feed": "live-key/indicative", "status": "filled", "steps": 0, "credit_frac": 0.5}
 {"date": "2026-12-07", "ror": -0.2, "events": ["OPASN", "OPCSH", "OPEXC", "OPEXP"]}
+{"date": "2026-12-08", "mode": "yes", "slot": 14, "range_ratio": 0.542, "wing": 1.0, "credit_frac_natural": 0.23, "credit_frac_mid": 0.29, "feed": "live-key/indicative", "status": "filled", "steps": 0, "credit_frac": 0.3}
