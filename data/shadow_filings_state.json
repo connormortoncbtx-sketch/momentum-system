@@ -1,5 +1,5 @@
 {
- "since": "2026-12-08T07:01:25-05:00",
+ "since": "2026-12-08T17:29:11-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -143,86 +143,6 @@
   },
   {
    "book": "short_bad_news",
-   "symbol": "ANDE",
-   "accession": "0000821026-26-000155",
-   "decided": "2026-11-06T14:40:07.512697-05:00",
-   "event_type": "acquisition",
-   "summary": "Acquisition of Harvestone Low Carbon Partners for $915M, expanding ethanol capacity by 40%.",
-   "entry_date": "2026-11-09",
-   "entry": 54.99
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "DCH",
-   "accession": "0001062231-26-000152",
-   "decided": "2026-11-06T14:40:13.053791-05:00",
-   "event_type": "prelim_results_bad",
-   "summary": "Q3 2026 net loss of $45.3M; guidance raised for sales but EBITDA guidance cut slightly.",
-   "entry_date": "2026-11-09",
-   "entry": 4.55
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "AMR",
-   "accession": "0001704715-26-000041",
-   "decided": "2026-11-06T14:40:18.030833-05:00",
-   "event_type": "routine",
-   "summary": "Q3 2026 earnings announcement with investor presentation; routine quarterly reporting.",
-   "entry_date": "2026-11-09",
-   "entry": 148.99
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "DTIL",
-   "accession": "0001628280-26-071304",
-   "decided": "2026-11-06T14:40:20.432491-05:00",
-   "event_type": "equity_financing",
-   "summary": "Clinical-stage gene editing company raises $125M via equity offering with pre-funded warrants for R&D.",
-   "entry_date": "2026-11-09",
-   "entry": 10.715
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "SLVM",
-   "accession": "0001193125-26-450635",
-   "decided": "2026-11-06T14:40:25.029671-05:00",
-   "event_type": "divestiture",
-   "summary": "Company selling Europe business to Midas Atlantic/Najafi for 20% future distributions; closes Q1 2027.",
-   "entry_date": "2026-11-09",
-   "entry": 39.59
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "CNNE",
-   "accession": "0001704720-26-000170",
-   "decided": "2026-11-06T14:40:31.077634-05:00",
-   "event_type": "exec_departure",
-   "summary": "Two directors departing; board reduced to 10 members; director equity awards accelerated vesting.",
-   "entry_date": "2026-11-09",
-   "entry": 17.77
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "ZD",
-   "accession": "0001084048-26-000048",
-   "decided": "2026-11-06T14:40:34.045654-05:00",
-   "event_type": "routine",
-   "summary": "Q3 2026 preliminary earnings announcement with earnings call and presentation slides.",
-   "entry_date": "2026-11-09",
-   "entry": 48.81
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "GSBD",
-   "accession": "0001193125-26-450313",
-   "decided": "2026-11-06T14:40:38.931121-05:00",
-   "event_type": "routine",
-   "summary": "Q3 2026 earnings report with declining NAV, increased portfolio stress, dividend maintained.",
-   "entry_date": "2026-11-09",
-   "entry": 8.59
-  },
-  {
-   "book": "short_bad_news",
    "symbol": "RLYB",
    "accession": "0001193125-26-452115",
    "decided": "2026-11-07T02:29:06.673005-05:00",
@@ -233,56 +153,6 @@
   },
   {
    "book": "short_bad_news",
-   "symbol": "HURA",
-   "accession": "0001193125-26-452007",
-   "decided": "2026-11-07T02:29:09.149051-05:00",
-   "event_type": "debt_financing",
-   "summary": "Company drew $1.5M from existing $50M revolving credit facility; related-party lender.",
-   "entry_date": "2026-11-09",
-   "entry": 1.7
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "GOGO",
-   "accession": "0001193125-26-451967",
-   "decided": "2026-11-07T02:29:14.188784-05:00",
-   "event_type": "debt_financing",
-   "summary": "Debt refinancing extends $544M term loan maturity to 2030; substantial mandatory prepayments required.",
-   "entry_date": "2026-11-09",
-   "entry": 3.88
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "BCIC",
-   "accession": "0001193125-26-451956",
-   "decided": "2026-11-07T02:29:16.251679-05:00",
-   "event_type": "strategic_review",
-   "summary": "Company delays Q3 2026 earnings release to finalize unspecified strategic initiative terms.",
-   "entry_date": "2026-11-09",
-   "entry": 6.113
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "ZBIO",
-   "accession": "0001104659-26-123885",
-   "decided": "2026-11-07T02:29:20.918786-05:00",
-   "event_type": "equity_financing",
-   "summary": "Filed new $200M at-the-market offering prospectus supplement; $153.2M already sold under prior program.",
-   "entry_date": "2026-11-09",
-   "entry": 28.75
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "NBBK",
-   "accession": "0001104659-26-123880",
-   "decided": "2026-11-07T02:29:26.040512-05:00",
-   "event_type": "debt_financing",
-   "summary": "Company raised $100M subordinated notes, 7.5% fixed, floating after 2031, for capital and liquidity.",
-   "entry_date": "2026-11-09",
-   "entry": 22.28
-  },
-  {
-   "book": "short_bad_news",
    "symbol": "BWMN",
    "accession": "0001140361-26-042465",
    "decided": "2026-11-07T02:29:39.691015-05:00",
@@ -290,16 +160,6 @@
    "summary": "Company acquired by Bernhard Capital Partners affiliate for $43/share; merger closes, delisting follows.",
    "entry_date": null,
    "entry": null
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "PSIX",
-   "accession": "0001193125-26-451805",
-   "decided": "2026-11-07T02:29:43.308437-05:00",
-   "event_type": "exec_departure",
-   "summary": "CFO Xun Li resigns effective November 27, 2026 to pursue other opportunity.",
-   "entry_date": "2026-11-09",
-   "entry": 38.27
   },
   {
    "book": "short_bad_news",
@@ -4564,8 +4424,8 @@
    "decided": "2026-12-07T21:31:49.376313-05:00",
    "event_type": "restructuring",
    "summary": "One-for-ten reverse stock split effective December 7, 2026; previously announced.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 3.9
   },
   {
    "book": "short_bad_news",
@@ -4574,8 +4434,8 @@
    "decided": "2026-12-07T21:31:51.479162-05:00",
    "event_type": "exec_departure",
    "summary": "CEO Matt Goldberg departing; Board appoints interim CEO Alex Dichter effective January 4, 2027.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 7.68
   },
   {
    "book": "short_bad_news",
@@ -4584,8 +4444,8 @@
    "decided": "2026-12-07T21:31:57.293114-05:00",
    "event_type": "equity_financing",
    "summary": "Company completed $18.7M IPO at $6.50/share; full over-allotment exercised.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 8.1
   },
   {
    "book": "short_bad_news",
@@ -4594,8 +4454,8 @@
    "decided": "2026-12-07T21:32:02.427887-05:00",
    "event_type": "debt_financing",
    "summary": "Exchange offer to refinance $200M debt; new notes at 8.00% due 2031, higher rates signal stress.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 2.93
   },
   {
    "book": "short_bad_news",
@@ -4604,8 +4464,8 @@
    "decided": "2026-12-07T21:32:07.417776-05:00",
    "event_type": "exec_appointment",
    "summary": "Experienced infrastructure exec Carlos Aguilar appointed COO; $6.25M comp package including equity awards.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 2.195
   },
   {
    "book": "short_bad_news",
@@ -4614,8 +4474,8 @@
    "decided": "2026-12-07T21:32:10.098957-05:00",
    "event_type": "strategic_review",
    "summary": "Shareholder letter outlining turnaround strategy, debt reduction focus, deferred refinancing plans until 2027.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 19.52
   },
   {
    "book": "short_bad_news",
@@ -4624,8 +4484,8 @@
    "decided": "2026-12-07T21:32:17.019121-05:00",
    "event_type": "exec_departure",
    "summary": "CFO and Latin America president departing; vesting acceleration and severance paid",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 5.04
   },
   {
    "book": "short_bad_news",
@@ -4634,8 +4494,8 @@
    "decided": "2026-12-07T21:32:37.663389-05:00",
    "event_type": "buyback_dividend",
    "summary": "Pakistani subsidiary approved share buyback of ~4.5% issued capital through PSX.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 4.26
   },
   {
    "book": "short_bad_news",
@@ -4644,8 +4504,8 @@
    "decided": "2026-12-07T21:32:44.892432-05:00",
    "event_type": "divestiture",
    "summary": "Company selling 103.8M shares of subsidiary Hapi Metaverse to related party EnerSyn Global via debt elimination.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 2.92
   },
   {
    "book": "short_bad_news",
@@ -4654,8 +4514,8 @@
    "decided": "2026-12-07T21:32:47.377740-05:00",
    "event_type": "divestiture",
    "summary": "Sale of C-band spectrum licenses to Verizon for $1.5B; regulatory approval pending",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 34.13
   },
   {
    "book": "short_bad_news",
@@ -4664,8 +4524,8 @@
    "decided": "2026-12-07T21:32:52.470307-05:00",
    "event_type": "exec_departure",
    "summary": "Two directors retiring from board for personal/professional reasons; no disagreements noted.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 1.675
   },
   {
    "book": "short_bad_news",
@@ -4674,8 +4534,8 @@
    "decided": "2026-12-07T21:32:57.981251-05:00",
    "event_type": "exec_departure",
    "summary": "CEO Emil Kakkis retired; CFO Howard Horn appointed interim CEO with leadership search underway.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 19.21
   },
   {
    "book": "short_bad_news",
@@ -4684,8 +4544,8 @@
    "decided": "2026-12-07T21:33:06.566245-05:00",
    "event_type": "strategic_review",
    "summary": "Company liquidates all Bitcoin, eliminates debt, holds $72M cash; prioritizes data center investments over crypto.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 2.0
   },
   {
    "book": "short_bad_news",
@@ -4694,8 +4554,8 @@
    "decided": "2026-12-07T21:33:12.422490-05:00",
    "event_type": "debt_financing",
    "summary": "Company secures $150M bridge financing to refinance existing debt; matures March 2027.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 8.3
   },
   {
    "book": "short_bad_news",
@@ -4704,8 +4564,8 @@
    "decided": "2026-12-07T21:33:17.549472-05:00",
    "event_type": "routine",
    "summary": "SOL treasury increased 4,918 tokens to 2.6M; 45th consecutive CHAD dividend payment made.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 2.05
   },
   {
    "book": "short_bad_news",
@@ -4714,8 +4574,8 @@
    "decided": "2026-12-07T21:33:21.369916-05:00",
    "event_type": "acquisition",
    "summary": "Completed acquisition of PSB Holdings; issuing ~1.4M shares; assuming $13.9M debt",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 136.5
   },
   {
    "book": "short_bad_news",
@@ -4724,8 +4584,8 @@
    "decided": "2026-12-07T21:33:23.820022-05:00",
    "event_type": "exec_departure",
    "summary": "Chief Medical Officer departing for Eli Lilly; promotions and new hires announced.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 11.47
   },
   {
    "book": "short_bad_news",
@@ -4734,8 +4594,8 @@
    "decided": "2026-12-07T21:33:26.354690-05:00",
    "event_type": "acquisition",
    "summary": "Stockholders approved Serapha Bio merger; reverse 1-for-30 split effective December 18, 2026.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 2.72
   },
   {
    "book": "short_bad_news",
@@ -4744,8 +4604,8 @@
    "decided": "2026-12-07T21:33:29.251652-05:00",
    "event_type": "acquisition",
    "summary": "Company acquiring $2B Eagle Ford shale assets from SM Energy; financing via bridge and RBL facilities.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 12.58
   },
   {
    "book": "short_bad_news",
@@ -4754,8 +4614,8 @@
    "decided": "2026-12-07T21:33:35.154254-05:00",
    "event_type": "exec_departure",
    "summary": "Chairman William Turner of Great Southern Bank passed away; succession plan TBD.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-08",
+   "entry": 73.78
   },
   {
    "book": "short_bad_news",
@@ -4764,14 +4624,234 @@
    "decided": "2026-12-08T07:02:10.218720-05:00",
    "event_type": "equity_financing",
    "summary": "Company withdraws $475M common stock offering citing adverse market conditions.",
+   "entry_date": "2026-12-08",
+   "entry": 12.58
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "XRN",
+   "accession": "0001628280-26-077966",
+   "decided": "2026-12-08T18:45:48.894363-05:00",
+   "event_type": "acquisition",
+   "summary": "Closed $365M senior living portfolio acquisition; raised $200M revolving credit and $130M term loan.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TTI",
+   "accession": "0000844965-26-000074",
+   "decided": "2026-12-08T18:45:51.129930-05:00",
+   "event_type": "exec_departure",
+   "summary": "Senior VP Energy Services Operations resigned; CEO and CFO temporarily assuming duties.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "PAR",
+   "accession": "0000708821-26-000119",
+   "decided": "2026-12-08T18:45:58.888898-05:00",
+   "event_type": "exec_departure",
+   "summary": "Chief Legal Officer retiring; successor from Stem Inc. appointed with extended transition period.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MAMA",
+   "accession": "0001493152-26-055865",
+   "decided": "2026-12-08T18:46:01.893353-05:00",
+   "event_type": "prelim_results_bad",
+   "summary": "Q3 revenue up 14% but gross margin declined sharply; COO retiring; management expects Q4 recovery.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CXDO",
+   "accession": "0001654954-26-010438",
+   "decided": "2026-12-08T18:46:06.354536-05:00",
+   "event_type": "exec_departure",
+   "summary": "Founder/long-term director Steven Mihaylo resigns from board after 18 years; retirement motivated.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ALXO",
+   "accession": "0001193125-26-491031",
+   "decided": "2026-12-08T18:46:11.503402-05:00",
+   "event_type": "equity_financing",
+   "summary": "Oncology company raises $65M via equity offering with heavy dilution; pre-funded warrants suggest capital urgency.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "OPRT",
+   "accession": "0001538716-26-000126",
+   "decided": "2026-12-08T18:46:16.101875-05:00",
+   "event_type": "dilution_other",
+   "summary": "Company expanded inducement equity plan by 850k shares for new employee recruitment.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "LCID",
+   "accession": "0001628280-26-077925",
+   "decided": "2026-12-08T18:46:25.185744-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company draws $750M from PIF-backed term loan; total debt reaches $2.88B, raising leverage concerns.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "UMAC",
+   "accession": "0001683168-26-009356",
+   "decided": "2026-12-08T18:46:29.601555-05:00",
+   "event_type": "routine",
+   "summary": "Investor presentation updated with Q3 2026 financials and 2027 guidance; drone component manufacturer targeting $108M revenue.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NRIX",
+   "accession": "0001549595-26-000058",
+   "decided": "2026-12-08T18:46:37.349047-05:00",
+   "event_type": "contract_loss",
+   "summary": "Sanofi terminates STAT6 collaboration; rights revert to company, requiring independent funding.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TMQ",
+   "accession": "0001279569-26-001133",
+   "decided": "2026-12-08T18:46:41.959783-05:00",
+   "event_type": "partnership",
+   "summary": "Company welcomes NANA-AIDEA joint venture forming to govern Ambler Access Project in Alaska.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "AEI",
+   "accession": "0001493152-26-055784",
+   "decided": "2026-12-08T18:46:44.613391-05:00",
+   "event_type": "strategic_review",
+   "summary": "Subsidiary proposes $4.6M investment in ESYN equity via debt release; material related-party transaction pending execution.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "QUBT",
+   "accession": "0001213900-26-127473",
+   "decided": "2026-12-08T18:46:54.318426-05:00",
+   "event_type": "contract_win",
+   "summary": "QCi wins $31M undefinitized defense contract with PacSci for THAAD program support.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "QUBT",
+   "accession": "0001213900-26-127473",
+   "decided": "2026-12-08T18:46:54.318426-05:00",
+   "event_type": "contract_win",
+   "summary": "QCi wins $31M undefinitized defense contract with PacSci for THAAD program support.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "KULR",
+   "accession": "0001104659-26-135415",
+   "decided": "2026-12-08T18:47:01.120360-05:00",
+   "event_type": "restructuring",
+   "summary": "Leadership realignment eliminates CTO role, promotes VP Engineering to SVP overseeing operations and IT.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SWRD",
+   "accession": "0001663577-26-000381",
+   "decided": "2026-12-08T18:47:03.556713-05:00",
+   "event_type": "contract_loss",
+   "summary": "Company withdraws from PIXL multifamily acquisition due to unfavorable market conditions and financing rates.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "GOSS",
+   "accession": "0001728117-26-000132",
+   "decided": "2026-12-08T18:47:06.053424-05:00",
+   "event_type": "equity_financing",
+   "summary": "Second closing of $125M private placement; pre-funded and FDA approval warrants issued.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "HNRG",
+   "accession": "0001628280-26-077808",
+   "decided": "2026-12-08T18:47:11.668173-05:00",
+   "event_type": "contract_win",
+   "summary": "Board approves $800M Turtle Creek 460MW gas plant; FID reached with engineering contract signed.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "HNRG",
+   "accession": "0001628280-26-077808",
+   "decided": "2026-12-08T18:47:11.668173-05:00",
+   "event_type": "contract_win",
+   "summary": "Board approves $800M Turtle Creek 460MW gas plant; FID reached with engineering contract signed.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "COLL",
+   "accession": "0001104659-26-135409",
+   "decided": "2026-12-08T18:47:14.916178-05:00",
+   "event_type": "debt_financing",
+   "summary": "Issued $230M convertible senior notes due 2032 at 2.5% with dilutive equity conversion feature.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "CHRN",
+   "accession": "0001493152-26-055766",
+   "decided": "2026-12-08T18:47:17.427261-05:00",
+   "event_type": "contract_win",
+   "summary": "18-month GPU compute contract extension with 72% price increase; sustained customer commitment.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "CHRN",
+   "accession": "0001493152-26-055766",
+   "decided": "2026-12-08T18:47:17.427261-05:00",
+   "event_type": "contract_win",
+   "summary": "18-month GPU compute contract extension with 72% price increase; sustained customer commitment.",
    "entry_date": null,
    "entry": null
   }
  ],
  "div": {
-  "nav": 83.0944520022159,
+  "nav": 82.12175517254954,
   "closed": [],
-  "last_date": "2026-12-07",
+  "last_date": "2026-12-08",
   "history": {
    "2026-10-15": 100.3592,
    "2026-10-16": 98.6604,
@@ -4809,7 +4889,8 @@
    "2026-12-02": 84.7909,
    "2026-12-03": 85.0085,
    "2026-12-04": 83.6697,
-   "2026-12-07": 83.0945
+   "2026-12-07": 83.0945,
+   "2026-12-08": 82.1218
   }
  }
 }
