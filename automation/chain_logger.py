@@ -113,11 +113,13 @@ def rows_for(und, now, Q, feed):
     out = []
     for k in K_GRID:
         lo, hi = S - k * M, S + k * M
-        puts = [x for x in ks if x <= lo and ("P", x) in Q]
-        calls = [x for x in ks if x >= hi and ("C", x) in Q]
+        # Dec 7: nearest listed strike (below / above the price) to price -/+ k x move -- the live rule since Dec 3
+        # (was rounding outward, so the logged k-grid no longer matched the live trades)
+        puts = [x for x in ks if x < S and ("P", x) in Q]
+        calls = [x for x in ks if x > S and ("C", x) in Q]
         if not puts or not calls:
             continue
-        ps, cs = max(puts), min(calls)
+        ps, cs = min(puts, key=lambda x: abs(x - lo)), min(calls, key=lambda x: abs(x - hi))
         for w in WINGS:
             lp, lc = ("P", ps - w), ("C", cs + w)
             if lp not in Q or lc not in Q:

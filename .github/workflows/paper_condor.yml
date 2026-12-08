@@ -83,12 +83,17 @@ jobs:
           CONDOR_MAX: ${{ vars.CONDOR_MAX }}
           CONDOR_SLOTS: ${{ vars.CONDOR_SLOTS }}
         run: python automation/live_condor.py
+      - name: Counterfactual tracker (ratios only; no trading effect)
+        if: always()
+        continue-on-error: true
+        run: python automation/counterfactual.py && python automation/counterfactual.py --report
       - name: Commit ledger (ratios only)
         if: always()
         run: |
           git config user.name  "momentum-bot"
           git config user.email "momentum-bot@users.noreply.github.com"
           [ -e data/live_condor_ledger.jsonl ] && git add data/live_condor_ledger.jsonl
+          [ -e data/counterfactual_ledger.jsonl ] && git add data/counterfactual_ledger.jsonl
           git diff --cached --quiet && exit 0
           git commit -q -m "live condor: $(date +%Y-%m-%d) ledger"
           for attempt in 1 2 3 4 5; do
