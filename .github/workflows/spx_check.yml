@@ -1,0 +1,9 @@
+name: One-off - check Cboe SPX close CSV
+on: {workflow_dispatch: {}}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -c "import sys; sys.path.insert(0,'.'); from automation.counterfactual import spx_closes; c=spx_closes(); k=sorted(c)[-3:]; print('::notice::SPX closes', len(c), [(x, c[x]) for x in k])"
