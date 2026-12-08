@@ -3875,3 +3875,4 @@
 {"timestamp": "2026-12-07T23:28:09.391276+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Skipped: manual_refresh already ran today (2026-12-07)", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-08T00:15:00.589203+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Starting weekend refresh (sunday_night)", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-08T00:34:53.654384+00:00", "workflow": "weekend_refresh", "status": "success", "message": "Refresh complete (sunday_night)", "metrics": {"run_label": "sunday_night", "symbols": 2518, "regime": "risk_off_mild", "top_pick": "EVMN", "top_score": 1.0}, "errors": []}
+{"timestamp": "2026-12-08T02:33:40.908533+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 44 judged-eligible, new long 0, new short 20, open trades 475, diversified-book NAV 83.09", "metrics": {}, "errors": []}
