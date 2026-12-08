@@ -164,6 +164,91 @@
           "pm_volume": 0
         }
       }
+    },
+    {
+      "check_num": 3,
+      "check_name": "7:00",
+      "timestamp": "13:01:38",
+      "prices": {
+        "NTSK": {
+          "premarket_price": 34.73,
+          "prior_close": 34.96,
+          "gap_pct": -0.0066,
+          "pm_volume": 0
+        },
+        "RPD": {
+          "premarket_price": 17.53,
+          "prior_close": 17.48,
+          "gap_pct": 0.0029,
+          "pm_volume": 0
+        },
+        "SDGR": {
+          "premarket_price": 23.66,
+          "prior_close": 24.51,
+          "gap_pct": -0.0347,
+          "pm_volume": 0
+        },
+        "EMBC": {
+          "premarket_price": 8.61,
+          "prior_close": 7.78,
+          "gap_pct": 0.107,
+          "pm_volume": 0
+        },
+        "PBYI": {
+          "premarket_price": 7.85,
+          "prior_close": 7.69,
+          "gap_pct": 0.0208,
+          "pm_volume": 0
+        },
+        "BFLY": {
+          "premarket_price": 5.83,
+          "prior_close": 5.92,
+          "gap_pct": -0.0158,
+          "pm_volume": 0
+        },
+        "TWST": {
+          "premarket_price": 109.0,
+          "prior_close": 108.77,
+          "gap_pct": 0.0021,
+          "pm_volume": 0
+        },
+        "IOVA": {
+          "premarket_price": 6.97,
+          "prior_close": 6.88,
+          "gap_pct": 0.0131,
+          "pm_volume": 0
+        },
+        "DNA": {
+          "premarket_price": 7.05,
+          "prior_close": 7.0,
+          "gap_pct": 0.0071,
+          "pm_volume": 0
+        },
+        "IBRX": {
+          "premarket_price": 5.17,
+          "prior_close": 5.09,
+          "gap_pct": 0.0157,
+          "pm_volume": 0
+        },
+        "GENB": {
+          "premarket_price": 12.76,
+          "prior_close": 12.68,
+          "gap_pct": 0.0064,
+          "pm_volume": 0
+        },
+        "ZTS": {
+          "premarket_price": 82.4,
+          "prior_close": 83.32,
+          "gap_pct": -0.011,
+          "pm_volume": 0
+        },
+        "LQDA": {
+          "premarket_price": 59.38,
+          "prior_close": 62.9,
+          "gap_pct": -0.056,
+          "pm_volume": 0
+        }
+      }
     }
   ]
 }
