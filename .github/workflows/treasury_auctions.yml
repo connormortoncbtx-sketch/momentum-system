@@ -1,0 +1,15 @@
+name: One-off - Treasury auction dates (public API)
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python automation/probes/treasury_auctions.py
+      - run: |
+          git config user.name momentum-bot; git config user.email momentum-bot@users.noreply.github.com
+          git add data/events/treasury_auctions.csv && git commit -qm "data: Treasury auction dates" && (git pull --rebase && git push) || true
