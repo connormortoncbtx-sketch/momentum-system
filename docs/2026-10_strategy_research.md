@@ -3889,3 +3889,12 @@ Connor: the Nov 15 neural-net skip failed for lack of data -- get more. research
   The SPY prediction distribution sits higher than the non-SPY cut-off, so M skipped 15-25% of SPY days, not 10%.
 - Not adopted (strict bar failed). The 3pm-slot result is a candidate for a pre-registered FORWARD test: run the model
   live as a shadow flag on the 3pm-ET slot and judge at the Feb-Mar review.
+
+## Dec 8, 2026 -- tiers by rule (automation/tiers.py)
+Connor: handle hot runs and dry spells by rule. Live from Dec 9:
+- Contract cap per slot = max(CONDOR_MAX var, ceil(equity / $250)) -- grows with the account (was a fixed 2).
+- Wing width 0.15% -> 0.27% of the price ($1 -> $2 XSP wings) once the account has closed above $1,100 on 10 straight
+  trading days; back to 0.15% only below $880 (80%). Tier read from the ledger's wing_tier; CONDOR_WING_PCT overrides.
+- One-time phone notes when the account has held above $2,000 / $5,000 / $20,000 for 10 trading days (Tradier,
+  SPX, paid data) -- those steps stay manual.
+- The stock book's condor-reserve cap scales the same way.

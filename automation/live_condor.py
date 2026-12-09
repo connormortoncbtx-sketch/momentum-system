@@ -57,11 +57,12 @@ K_MOVE, WING = 1.0, 1.0       # WING: fallback for ledger rows written before De
 # Dec 7 (Connor: get ahead of index drift): wing width is a SHARE OF THE PRICE, not a fixed $1. 0.15% of XSP rounded
 # to a whole strike = $1 at today's ~730 and $2 once XSP passes ~1,000 -- so fee drag and the condor's shape stay
 # roughly constant as the index rises over the years. Same rule serves SPX later.
-WING_PCT = float(os.environ.get("CONDOR_WING_PCT") or 0.15) / 100
+WING_PCT = float(os.environ.get("CONDOR_WING_PCT") or 0.15) / 100   # overwritten per run by the tier rule
 
 
 def wing_for(spot, inc=1.0):
-    """WING_PCT of the price, rounded to the listed strike interval (XSP $1; SPX $5 later)."""
+    """WING_PCT of the price, rounded to the listed strike interval (XSP $1; SPX $5 later). WING_PCT is set per run by
+    automation/tiers.py (0.15% -> 0.27% once the account holds above the tier-2 level)."""
     return max(inc, float(math.floor(spot * WING_PCT / inc + 0.5)) * inc)
 ENTRY_FROM, ENTRY_TO = dt.time(13, 58), dt.time(14, 30)
 RANGE_CUT, MIN_NAT = 1.4, 0.05
@@ -373,6 +374,15 @@ def main():
     if now.date().isoformat() > LAST_KNOWN:
         notify_alert("Live XSP condor", "Fed calendar in automation/fed_calendar.py has run out -- extend it")
     eq = float(api("GET", "/v2/account").get("equity") or 0)
+    # Dec 8: tiers by rule (automation/tiers.py) -- wing width and the contract cap follow the account size
+    global WING_PCT
+    from automation import tiers
+    try:
+        closes = tiers.daily_closes(lambda m, p, **q: api(m, p, **q))
+    except Exception:
+        closes = []
+    tier, wpct, tier_note = tiers.wing_tier(eq, closes, tiers.current_tier(str(LEDGER)))
+    WING_PCT = wpct / 100
     if eq < FLOOR:
         row["status"] = "paused: account below the floor"
         _finish(row)
@@ -387,21 +397,23 @@ def main():
     except Exception as ex:
         row["status"] = f"error: {str(ex)[:160]}"
         _finish(row); notify_alert("Live XSP condor", f"{mode}: could not price today's condor: {ex}"); return
-    W = e["wing"]; row["wing"] = W
+    W = e["wing"]; row["wing"] = W; row["wing_tier"] = tier
+    if tier_note:
+        notify_success("Live XSP condor", f"Tier change: {tier_note}")
     row.update(credit_frac_natural=round(e["natural"] / W, 3), credit_frac_mid=round(e["mid"] / W, 3), feed=e["feed"])
     pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100 / len(slots)
     too_small = False
     ml = (W - e["mid"]) * 100                          # max loss per contract at the mid credit (real fills ~ mid)
     bad_ml = not (0.40 * W * 100 <= ml <= 0.98 * W * 100)
     if pct > 0 and not bad_ml:
-        cap = max(1, int(os.environ.get("CONDOR_MAX") or 5))
+        cap = tiers.contract_cap(eq)
         want = int(pct * eq // ml)
         if want < 1 and slot != slots[0]:
             too_small = True
         want = max(1, want)
         qty = min(want, cap)
         sizing_note = (f"; stake {pct * 100:.0f}% of ${eq:,.0f} / ${ml:,.0f} max loss = {want} contract(s)"
-                       + (f", CAPPED at {cap} (raise CONDOR_MAX to go higher)" if want > cap else ""))
+                       + (f", CAPPED at {cap} (the cap grows with the account: equity / $250)" if want > cap else ""))
     plan = (f"XSP {e['spot']:.2f}, implied move {e['move']:.2f}; sell {e['ps']:g}/{e['cs']:g}, buy {e['ps'] - W:g}/"
             f"{e['cs'] + W:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(W - e['mid']) * 100 * qty:,.0f} at mid; "
             f"SPY range so far {('%.2f' % rr) if rr is not None else 'n/a'}x its 20-day mean (skip >= {RANGE_CUT})" + sizing_note)

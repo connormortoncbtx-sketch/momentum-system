@@ -90,7 +90,9 @@ def condor_reserve(equity):
         return 0.0
     pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100
     n_slots = len([x for x in (os.environ.get("CONDOR_SLOTS") or "14").split(",") if x.strip() in ("14", "15")]) or 1
-    cap = 100.0 * max(1, int(os.environ.get("CONDOR_MAX") or 5)) * n_slots       # per-slot ceiling x slots
+    from automation import tiers                                                  # Dec 8: cap grows with equity
+    wing_d = 2.0 if equity >= tiers.TIER2_EQUITY else 1.0                         # rough: $2 wings from tier 2
+    cap = 100.0 * wing_d * tiers.contract_cap(equity) * n_slots                   # per-slot ceiling x slots
     # + $20 per slot (Dec 3, Connor): the 3pm slot was skipped with ~$10 too little options buying power -- the 2pm
     # credit / option fees don't count toward it the same day, so the bare 15%-per-slot reserve left no slack
     buf = 20.0 * n_slots
@@ -401,6 +403,15 @@ def main():
     tc = client()
     acct = tc.get_account()
     equity, mult = float(acct.equity), float(acct.multiplier)
+    try:                                                      # Dec 8: one-time phone notes at sustained size levels
+        import urllib.request as _ur
+        from automation import tiers as _tiers
+        _h = json.loads(_ur.urlopen(_ur.Request("https://api.alpaca.markets/v2/account/portfolio/history?period=1M&timeframe=1D",
+                        headers={"APCA-API-KEY-ID": os.environ["ALPACA_LIVE_KEY"], "APCA-API-SECRET-KEY": os.environ["ALPACA_LIVE_SECRET"]}), timeout=30).read())
+        for _note in _tiers.milestone_notes([float(x) for x in (_h.get("equity") or []) if x][-11:]):
+            notify_success("Momentum Alpha milestone", _note)
+    except Exception as _e:
+        print(f"milestone check: {str(_e)[:100]}")
     st = json.loads(STATE.read_text()) if STATE.exists() else {"tier": None}
     tier = decide_tier(equity, mult, st.get("tier"))
     start = today - dt.timedelta(days=420)
