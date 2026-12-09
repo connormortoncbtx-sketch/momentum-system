@@ -1,6 +1,7 @@
 """Treasury coupon auction dates 2017-2026 (TreasuryDirect public API). Notes/bonds/TIPS/FRNs results post at 1:00 pm
 ET -- inside the condor window. Writes data/events/treasury_auctions.csv (public data)."""
-import csv, json, urllib.request
+import csv, json, os, urllib.request
+os.makedirs("data/events", exist_ok=True)
 rows, seen = [], set()
 for t in ("Note", "Bond", "TIPS", "FRN"):
     url = f"https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type={t}&dateFieldName=auctionDate&startDate=2017-01-01&endDate=2026-12-31&pagesize=2000"
