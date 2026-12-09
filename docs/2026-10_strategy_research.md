@@ -3898,3 +3898,20 @@ Connor: handle hot runs and dry spells by rule. Live from Dec 9:
 - One-time phone notes when the account has held above $2,000 / $5,000 / $20,000 for 10 trading days (Tradier,
   SPX, paid data) -- those steps stay manual.
 - The stock book's condor-reserve cap scales the same way.
+
+## Dec 9, 2026 -- anatomy of the losing days (research/condor_loss_anatomy.py)
+Alpaca's news archive has nothing before 2026 (now a batched aggregator), so: price fingerprints from our own 5-minute
+data + scheduled events (Treasury Fiscal Data API auctions, FOMC / minutes / Beige Book, mega-cap earnings, expiries,
+month/quarter end). Real-quote SPY condors 2018-Oct 2026 after the range cuts; losing days compared with winning days.
+- Scheduled events: only month-end (lift 2.2x / 1.9x, already skipped live), quarter-end (a subset) and Fed decision
+  days at the 2pm-ET slot (1.7x, p=0.05, already skipped) are more common on losing days. 1pm Treasury auctions,
+  long-bond auctions, Fed minutes, Beige Book, mega-cap earnings and monthly expiries are NOT (several are better than
+  average days). Big losses had a scheduled event 58% / 54% of the time vs 52% / 52% of all days -- the excess is
+  the month-end/Fed days already skipped. => The predictable part of the losses is already handled.
+- Fingerprints: big losses are BROAD market moves (median breadth 1.0 -- all ten sectors the same way; 111 of 126
+  big losses at 2pm-ET, 103 of 167 at 3pm-ET). Single-sector / mega-cap-led losses like Dec 2 are rare (2 + 2).
+  Sudden one-bar jumps are rare (0 / 11). At the 3pm-ET slot, 49 of 167 big losses (29%) came mostly in the last
+  10 minutes (closing flows). => Losses are mostly steady whole-market drifts into the close, not headline spikes.
+- Implication: scheduled-event skips are exhausted (beyond month-end / Fed already in place). What's left is
+  unscheduled whole-market drift and closing flows -- news archives could label them but not predict them. The one
+  lead: closing-imbalance data (paid) for the 29% closing-rush losses at the 3pm-ET slot (D7).
