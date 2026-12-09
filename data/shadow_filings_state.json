@@ -1,5 +1,5 @@
 {
- "since": "2026-12-08T17:29:11-05:00",
+ "since": "2026-12-09T08:04:18-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -4844,6 +4844,66 @@
    "decided": "2026-12-08T18:47:17.427261-05:00",
    "event_type": "contract_win",
    "summary": "18-month GPU compute contract extension with 72% price increase; sustained customer commitment.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "LSAK",
+   "accession": "0001062993-26-006450",
+   "decided": "2026-12-09T08:07:45.015434-05:00",
+   "event_type": "debt_financing",
+   "summary": "Debt refinancing amendment enabling Bank Zero acquisition; ZAR450M RCF increase, improved liquidity terms.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "WLFC",
+   "accession": "0001018164-26-000096",
+   "decided": "2026-12-09T08:07:51.778082-05:00",
+   "event_type": "contract_win",
+   "summary": "Engine lessor purchases 60 additional CFM LEAP spare engines, expanding total commitment to 130 units.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "WLFC",
+   "accession": "0001018164-26-000096",
+   "decided": "2026-12-09T08:07:51.778082-05:00",
+   "event_type": "contract_win",
+   "summary": "Engine lessor purchases 60 additional CFM LEAP spare engines, expanding total commitment to 130 units.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CYPH",
+   "accession": "0001104659-26-135755",
+   "decided": "2026-12-09T08:07:54.587311-05:00",
+   "event_type": "dilution_other",
+   "summary": "1:10 reverse stock split effective Dec 11 to broaden investor eligibility; compliance move.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "JILL",
+   "accession": "0001193125-26-491533",
+   "decided": "2026-12-09T08:07:59.830094-05:00",
+   "event_type": "prelim_results_bad",
+   "summary": "Q3 revenue flat, margins compressed, profitability declined; guidance cut signaled.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FVCB",
+   "accession": "0001675644-26-000093",
+   "decided": "2026-12-09T08:08:06.698489-05:00",
+   "event_type": "routine",
+   "summary": "Routine investor presentation filed; no material announcements or events disclosed.",
    "entry_date": null,
    "entry": null
   }
