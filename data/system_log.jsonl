@@ -3912,3 +3912,4 @@
 {"timestamp": "2026-12-09T20:01:52.928639+00:00", "workflow": "alpaca_monitor", "status": "info", "message": "Starting monitor (duration=69min, mode=PAPER)", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-09T20:02:53.454585+00:00", "workflow": "alpaca_monitor", "status": "success", "message": "Adopted existing trail and marked phase=2 for TXG", "metrics": {"symbol": "TXG", "trail_order_id": "ada4ec0a-8a2f-4505-8ce5-7bfcea012b13"}, "errors": []}
 {"timestamp": "2026-12-09T21:10:54.413767+00:00", "workflow": "alpaca_monitor", "status": "success", "message": "Session: 1 upgrades, 0 stops placed", "metrics": {"polls": 69, "upgrades": 1, "stops_placed": 0, "poll_errors": 0}, "errors": []}
+{"timestamp": "2026-12-10T03:34:14.167277+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 20 judged-eligible, new long 0, new short 9, open trades 464, diversified-book NAV 82.56", "metrics": {}, "errors": []}
