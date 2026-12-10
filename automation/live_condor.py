@@ -376,7 +376,8 @@ def main():
                                                             " (month-end rebalancing flows into the close)"))
         print(f"::notice::live condor: skipped ({ev} day)"); return
     if now.date().isoformat() > LAST_KNOWN:
-        notify_alert(TITLE, "Fed calendar in automation/fed_calendar.py has run out -- extend it")
+        if not os.environ.get("CONDOR_LEDGER"):   # maintenance alert: main account only, never the friend's phone
+            notify_alert(TITLE, "Fed calendar in automation/fed_calendar.py has run out -- extend it")
     eq = float(api("GET", "/v2/account").get("equity") or 0)
     # Dec 8: tiers by rule (automation/tiers.py) -- wing width and the contract cap follow the account size
     global WING_PCT
