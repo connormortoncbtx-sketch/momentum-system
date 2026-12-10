@@ -3915,3 +3915,15 @@ month/quarter end). Real-quote SPY condors 2018-Oct 2026 after the range cuts; l
 - Implication: scheduled-event skips are exhausted (beyond month-end / Fed already in place). What's left is
   unscheduled whole-market drift and closing flows -- news archives could label them but not predict them. The one
   lead: closing-imbalance data (paid) for the 29% closing-rush losses at the 3pm-ET slot (D7).
+
+## P1 — Pairs trading (Dec 9 2026) — REJECTED
+Script: research/pairs_trading.py. 48 large caps (research-data intraday_liquid, adjusted), daily closes 2017-01..2026-10.
+Method A: Gatev-Goetzmann-Rouwenhorst distance method (12m formation, 6m trading, 2-sigma open, cross-zero close,
+one-day execution wait, 6 overlapping portfolios). Method B: 16 named textbook pairs (KO/PEP, V/MA, XOM/CVX, GS/MS, ...),
+60-day z-score, |z|>2 in, |z|<0.5 out, 30-day stop. Costs 5 bp/leg/side + 0.5%/yr borrow. Dev 2018-22, holdout 2023-26.
+- GGR, all 4 variants: -2.0% to +1.4%/yr, Sharpe -0.40 to +0.34, both periods. GROSS of all costs 2018-26: +0.26%/yr, Sharpe 0.08.
+- Named pairs equal-weight: -0.4% (dev), -2.1% (holdout); gross ~0. KO/PEP -2.7% / -8.1%. Individual pairs flip sign dev->holdout
+  (XOM/CVX +5.7 -> -6.7, ABT/TMO +6.0 -> -11.6, ORCL/MSFT +9.9 -> -5.8): noise, not edge.
+- Consistent with the literature: the GGR excess return (1962-2002) decayed after the late 1990s; among liquid large caps it is gone.
+- Also impractical now: shorting needs a margin account with >= $2,000 equity.
+Not pursued further. A Lowe's leg (HD/LOW) was not in the data; no reason to expect a different result.
