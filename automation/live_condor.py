@@ -50,7 +50,11 @@ sys.path.insert(0, str(ROOT))
 log = logging.getLogger("live_condor")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s", datefmt="%H:%M:%S")
 ET = ZoneInfo("America/New_York")
-LEDGER = ROOT / "data" / "live_condor_ledger.jsonl"
+# Dec 9 (Connor): the same rules can run for a second, separate Alpaca account (a friend's) from this repo. Each account
+# gets its own ledger (CONDOR_LEDGER), its own keys/ntfy channel (mapped in the workflow) and its own title, so stake,
+# tiers and reconcile never mix. Ledgers stay ratios-only like the main one.
+LEDGER = ROOT / (os.environ.get("CONDOR_LEDGER") or "data/live_condor_ledger.jsonl")
+TITLE = os.environ.get("CONDOR_TITLE") or "Live XSP condor"
 TRADE, DATA_API = "https://api.alpaca.markets", "https://data.alpaca.markets"
 UND, PROXY = "XSP", "SPY"
 K_MOVE, WING = 1.0, 1.0       # WING: fallback for ledger rows written before Dec 7 (all $1)
@@ -342,7 +346,7 @@ def main():
     mode = mode if mode in ("yes", "probe") else "dry"
     qty = max(1, int(os.environ.get("CONDOR_CONTRACTS") or 1))
     now = dt.datetime.now(ET)
-    say = lambda m: notify_success("Live XSP condor", m)
+    say = lambda m: notify_success(TITLE, m)
     try:
         if os.environ.get("CONDOR_RECONCILE", "1") == "1":   # only one job reconciles (two raced on Dec 3 -> duplicate rows)
             reconcile(now.date(), say)
@@ -367,12 +371,12 @@ def main():
     ev = fed_event(now.date())
     if ev:
         row["status"] = f"skipped: {ev} day"
-        _finish(row); notify_success("Live XSP condor", f"{mode.upper()} {row['date']} {slot}:00 ET: skipped -- {ev} day"
+        _finish(row); notify_success(TITLE, f"{mode.upper()} {row['date']} {slot}:00 ET: skipped -- {ev} day"
                                                          + (" (2pm ET Fed release)" if ev.startswith("Fed") else
                                                             " (month-end rebalancing flows into the close)"))
         print(f"::notice::live condor: skipped ({ev} day)"); return
     if now.date().isoformat() > LAST_KNOWN:
-        notify_alert("Live XSP condor", "Fed calendar in automation/fed_calendar.py has run out -- extend it")
+        notify_alert(TITLE, "Fed calendar in automation/fed_calendar.py has run out -- extend it")
     eq = float(api("GET", "/v2/account").get("equity") or 0)
     # Dec 8: tiers by rule (automation/tiers.py) -- wing width and the contract cap follow the account size
     global WING_PCT
@@ -386,7 +390,7 @@ def main():
     if eq < FLOOR:
         row["status"] = "paused: account below the floor"
         _finish(row)
-        notify_alert("Live XSP condor", f"PAUSED {row['date']}: account ${eq:,.2f} is below the ${FLOOR:,.0f} floor -- "
+        notify_alert(TITLE, f"PAUSED {row['date']}: account ${eq:,.2f} is below the ${FLOOR:,.0f} floor -- "
                      "no condor until it is back above (add funds, or decide to stop). Nothing was traded.")
         print("::notice::live condor: paused -- account below the floor rule"); return
     rr = range_ratio(now.date())
@@ -396,10 +400,10 @@ def main():
         e = price_condor(now.date())
     except Exception as ex:
         row["status"] = f"error: {str(ex)[:160]}"
-        _finish(row); notify_alert("Live XSP condor", f"{mode}: could not price today's condor: {ex}"); return
+        _finish(row); notify_alert(TITLE, f"{mode}: could not price today's condor: {ex}"); return
     W = e["wing"]; row["wing"] = W; row["wing_tier"] = tier
     if tier_note:
-        notify_success("Live XSP condor", f"Tier change: {tier_note}")
+        notify_success(TITLE, f"Tier change: {tier_note}")
     row.update(credit_frac_natural=round(e["natural"] / W, 3), credit_frac_mid=round(e["mid"] / W, 3), feed=e["feed"])
     pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100 / len(slots)
     too_small = False
@@ -444,13 +448,13 @@ def main():
             status, credit, steps = work_order(e, qty)
             row.update(status=status, steps=steps, credit_frac=round(credit / W, 3) if credit else None)
             if credit is not None and credit <= 0:
-                notify_alert("Live XSP condor", f"filled at a DEBIT ({credit}) -- check the account now")
+                notify_alert(TITLE, f"filled at a DEBIT ({credit}) -- check the account now")
             plan += f"\nRESULT: {status}" + (f" at credit {credit:.2f} after {steps} steps" if credit else "")
         except RuntimeError as ex:
             row["status"] = f"error: {str(ex)[:160]}"
     _finish(row)
     msg = f"{mode.upper()} {row['date']} {slot}:00 ET: {row['status']}\n{plan}\noptions buying power covers it: {obp >= need}"
-    (notify_alert if row["status"].startswith(("error", "probe: order REJECTED")) else notify_success)("Live XSP condor", msg)
+    (notify_alert if row["status"].startswith(("error", "probe: order REJECTED")) else notify_success)(TITLE, msg)
     print(f"::notice::live condor ({mode}): {row['status']}; credit/width natural {row.get('credit_frac_natural')}, "
           f"range ratio {row.get('range_ratio')}")
 

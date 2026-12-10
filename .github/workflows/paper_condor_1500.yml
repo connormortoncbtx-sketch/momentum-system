@@ -99,6 +99,54 @@ jobs:
             sleep $((RANDOM % 5 + 2))
           done
 
+
+  # Dec 9 (Connor): the same live condor for a friend's SEPARATE Alpaca account (his keys, his ntfy channel, his ledger).
+  # Runs after the main account's job finishes (natural 2-5 min stagger, so the two orders never compete). Inactive
+  # until the secrets ALPACA_FRIEND_KEY / ALPACA_FRIEND_SECRET exist; places orders only when the repo VARIABLE
+  # CONDOR_LIVE_FRIEND is "yes" (anything else = dry run). Same stake / slots / skips / tiers as the main account.
+  live-friend:
+    needs: live
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: live-condor-friend-1500
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Friend's XSP condor (15:00 ET slot)
+        env:
+          ALPACA_LIVE_KEY: ${{ secrets.ALPACA_FRIEND_KEY }}
+          ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_FRIEND_SECRET }}
+          NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL_FRIEND }}
+          CONDOR_LIVE: ${{ vars.CONDOR_LIVE_FRIEND }}
+          CONDOR_STAKE_PCT: ${{ vars.CONDOR_STAKE_PCT }}
+          CONDOR_MAX: ${{ vars.CONDOR_MAX }}
+          CONDOR_SLOTS: ${{ vars.CONDOR_SLOTS }}
+          CONDOR_LEDGER: data/live_condor_ledger_friend.jsonl
+          CONDOR_TITLE: XSP condor
+          CONDOR_RECONCILE: '0'
+        run: python automation/live_condor.py
+      - name: Commit ledger (ratios only)
+        if: always()
+        run: |
+          git config user.name  "momentum-bot"
+          git config user.email "momentum-bot@users.noreply.github.com"
+          [ -e data/live_condor_ledger_friend.jsonl ] && git add data/live_condor_ledger_friend.jsonl
+          git diff --cached --quiet && exit 0
+          git commit -q -m "friend condor: $(date +%Y-%m-%d) ledger"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then break; fi
+            git rebase --abort 2>/dev/null || true
+            [ $attempt -eq 5 ] && exit 1
+            sleep $((RANDOM % 5 + 2))
+          done
+
   n1-shadow:
     # Dec 7: SHADOW ONLY -- logs what the N1 late-move model would say about today's condor slots (no trading effect)
     needs: live
