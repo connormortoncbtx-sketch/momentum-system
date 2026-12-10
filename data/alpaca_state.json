@@ -35,23 +35,6 @@
       "hard_stop_price": 48.85,
       "entry_price_actual": 54.28
     },
-    "CDNA": {
-      "shares": 75,
-      "entry_price_est": 83.24,
-      "hard_stop_pct": 7.0,
-      "activation_pct": 6.6,
-      "trail_pct": 4.9,
-      "alpha_score": 1.0,
-      "weekly_vol": 9.77,
-      "composite_rank": 3,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 84.875,
-      "order_id": "8560906e-f972-42ea-9d72-2dbb417f89ce",
-      "hard_stop_order_id": "b8d5adfc-301d-41cb-b35b-900cf6efed56",
-      "hard_stop_price": 79.1,
-      "entry_price_actual": 85.05
-    },
     "AMN": {
       "shares": 174,
       "entry_price_est": 36.11,
@@ -119,27 +102,6 @@
       "hard_stop_order_id": "dbf2060f-e047-4c49-b03f-a93fddf52535",
       "hard_stop_price": 8.19,
       "entry_price_actual": 9.1
-    },
-    "TXG": {
-      "shares": 105,
-      "entry_price_est": 59.55,
-      "hard_stop_pct": 7.0,
-      "activation_pct": 5.9,
-      "trail_pct": 4.9,
-      "alpha_score": 0.9998109999999999,
-      "weekly_vol": 9.87,
-      "composite_rank": 9,
-      "is_fallback": false,
-      "phase": 2,
-      "high_water_mark": 63.085,
-      "order_id": "ad997501-c895-428d-ba50-8591ba74325e",
-      "hard_stop_order_id": null,
-      "hard_stop_price": null,
-      "entry_price_actual": 59.64,
-      "trail_order_id": "ada4ec0a-8a2f-4505-8ce5-7bfcea012b13",
-      "trail_qty": 105,
-      "upgrade_in_progress": false,
-      "reconciled_at": "2026-12-09T20:02:53.454009"
     },
     "PCVX": {
       "shares": 120,
