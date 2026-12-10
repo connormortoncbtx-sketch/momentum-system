@@ -131,6 +131,7 @@ jobs:
           CONDOR_STAKE_PCT: ${{ vars.CONDOR_STAKE_PCT }}
           CONDOR_MAX: ${{ vars.CONDOR_MAX }}
           CONDOR_SLOTS: ${{ vars.CONDOR_SLOTS }}
+          CONDOR_FLOOR: ${{ vars.CONDOR_FLOOR_FRIEND }}
           CONDOR_LEDGER: data/live_condor_ledger_friend.jsonl
           CONDOR_TITLE: XSP condor
           CONDOR_RECONCILE: '1'
