@@ -22,3 +22,4 @@
 {"date": "2026-12-09", "mode": "yes", "slot": 14, "status": "skipped: Fed decision day"}
 {"date": "2026-12-09", "mode": "yes", "slot": 15, "status": "skipped: Fed decision day"}
 {"date": "2026-12-10", "mode": "yes", "slot": 14, "range_ratio": 1.753, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.22, "credit_frac_mid": 0.28, "feed": "live-key/indicative", "status": "skipped: high range day"}
+{"date": "2026-12-10", "mode": "yes", "slot": 15, "range_ratio": 1.753, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.43, "credit_frac_mid": 0.47, "feed": "live-key/indicative", "status": "skipped: high range day"}
