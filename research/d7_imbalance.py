@@ -33,7 +33,7 @@ def days():
 
 def window(d):
     a = dt.datetime.combine(d, dt.time(15, 50), ET).astimezone(UTC)
-    return a, a + dt.timedelta(seconds=20)
+    return a, a + dt.timedelta(seconds=6)   # first message per symbol at/after 15:50:00; both venues publish every second
 
 
 def client():
@@ -48,6 +48,15 @@ def estimate():
         for ds_ in DATASETS:
             tot += c.metadata.get_cost(dataset=ds_, symbols=SYMS, schema="imbalance", start=a.isoformat(), end=z.isoformat())
     est = tot / len(sample) * len(ds)
+    # schema check on one recent day (structure only -- no values printed)
+    a, z = window(ds[-1]); n = 0
+    for ds_ in DATASETS:
+        df = c.timeseries.get_range(dataset=ds_, symbols=SYMS, schema="imbalance", start=a.isoformat(), end=z.isoformat()).to_df()
+        n += len(df)
+        print(f"schema {ds_}: rows {len(df)}, symbols {df.symbol.nunique() if len(df) else 0}, cols {list(df.columns)}")
+        for col in ("side", "auction_type"):
+            if col in df: print(f"  {col} values: {sorted(df[col].astype(str).unique())[:10]}")
+    print(f"schema check: {n} rows, feature finite: {np.isfinite(feature(pd.concat([]) if False else df))}")
     print(f"::notice::D7 cost estimate: ${est:,.2f} for {len(ds)} days ({len(sample)}-day sample ${tot:.4f})")
     return est
 
