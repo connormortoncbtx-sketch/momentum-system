@@ -1,5 +1,5 @@
 {
- "since": "2026-12-10T09:45:44-05:00",
+ "since": "2026-12-10T17:31:05-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -160,16 +160,6 @@
    "summary": "Company acquired by Bernhard Capital Partners affiliate for $43/share; merger closes, delisting follows.",
    "entry_date": null,
    "entry": null
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "IRHO",
-   "accession": "0001213900-26-118137",
-   "decided": "2026-11-11T02:57:31.217374-05:00",
-   "event_type": "acquisition",
-   "summary": "SPAC merger with Electra Vehicles progressing; $5M bridge financing raised, S-4 amended.",
-   "entry_date": "2026-11-11",
-   "entry": 10.08
   },
   {
    "book": "short_bad_news",
@@ -499,7 +489,7 @@
    "event_type": "divestiture",
    "summary": "Sale of early-stage HbF assets for $7M contingent on merger completion with Slate.",
    "entry_date": "2026-11-13",
-   "entry": 3.77
+   "entry": 0.3087
   },
   {
    "book": "short_bad_news",
@@ -2670,7 +2660,7 @@
    "event_type": "acquisition",
    "summary": "Special cash dividend (~$275.7M/$3.61/share) announced in connection with Slate Medicines merger.",
    "entry_date": "2026-11-30",
-   "entry": 3.83
+   "entry": 0.3136
   },
   {
    "book": "short_bad_news",
@@ -3021,7 +3011,7 @@
    "event_type": "acquisition",
    "summary": "Cypherpunk acquired 15 MW Tennessee data center for $7.95M to vertically integrate Zcash mining operations.",
    "entry_date": "2026-12-02",
-   "entry": 1.75
+   "entry": 17.5
   },
   {
    "book": "short_bad_news",
@@ -3272,7 +3262,7 @@
    "event_type": "restructuring",
    "summary": "South African carbon black plant closure contemplated; 54 jobs at risk; formal labor consultations begin.",
    "entry_date": "2026-12-03",
-   "entry": 2.83
+   "entry": 2.806
   },
   {
    "book": "long_contract_win",
@@ -4138,7 +4128,7 @@
    "event_type": "dilution_other",
    "summary": "1:10 reverse stock split effective Dec 11 to broaden investor eligibility; compliance move.",
    "entry_date": "2026-12-09",
-   "entry": 1.36
+   "entry": 13.6
   },
   {
    "book": "short_bad_news",
@@ -4297,6 +4287,146 @@
    "decided": "2026-12-10T10:38:21.541027-05:00",
    "event_type": "debt_financing",
    "summary": "Company raised $140.8M in cryptocurrency-collateralized loans from Galaxy Digital and FalconX to refinance existing debt.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TACO",
+   "accession": "0001829126-26-013358",
+   "decided": "2026-12-11T01:07:36.245524-05:00",
+   "event_type": "acquisition",
+   "summary": "Updated investor presentation for previously-announced AMPERA business combination; regulatory approval pending.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "INVE",
+   "accession": "0001193125-26-493356",
+   "decided": "2026-12-11T01:07:39.240494-05:00",
+   "event_type": "exec_appointment",
+   "summary": "James Greenwell appointed permanent CEO from interim role; $375k salary plus substantial equity compensation package.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NTHI",
+   "accession": "0001829126-26-013357",
+   "decided": "2026-12-11T01:07:45.985895-05:00",
+   "event_type": "routine",
+   "summary": "CEO insider buying following large shareholder tax-loss sale; clinical-stage CNS cancer biotech company.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BNC",
+   "accession": "0001482541-26-000087",
+   "decided": "2026-12-11T01:07:49.009388-05:00",
+   "event_type": "equity_financing",
+   "summary": "2026 Equity Incentive Plan approved; CEO granted 1.2M RSUs (2.5% dilution).",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BNED",
+   "accession": "0001634117-26-000129",
+   "decided": "2026-12-11T01:07:54.235303-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "NYSE listing deficiency: Audit Committee below 3-member minimum after board member resignation.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "KINS",
+   "accession": "0001021771-26-000124",
+   "decided": "2026-12-11T01:07:58.902017-05:00",
+   "event_type": "exec_departure",
+   "summary": "Chief Accounting Officer Victor Brodsky to retire May 31, 2027; voluntary departure.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "GT",
+   "accession": "0001628280-26-078424",
+   "decided": "2026-12-11T01:08:01.236447-05:00",
+   "event_type": "exec_departure",
+   "summary": "Chief Technical Officer Christopher Helsel retiring January 1, 2027 after 30 years.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NREF",
+   "accession": "0001437749-26-039370",
+   "decided": "2026-12-11T01:08:04.580565-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company raises $107.5M in senior unsecured debt; refinances 2026 notes with higher rates and extended maturities.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CMCO",
+   "accession": "0001005229-26-000075",
+   "decided": "2026-12-11T01:08:10.821971-05:00",
+   "event_type": "litigation",
+   "summary": "Company detected unauthorized cybersecurity incident with data exfiltration; investigation ongoing.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "VERX",
+   "accession": "0001104659-26-136251",
+   "decided": "2026-12-11T01:08:15.386110-05:00",
+   "event_type": "restructuring",
+   "summary": "Voluntary exit program reduces workforce by ~140 employees (8%); $15M Q4 charges expected.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "LMB",
+   "accession": "0001628280-26-078399",
+   "decided": "2026-12-11T01:08:21.048439-05:00",
+   "event_type": "exec_departure",
+   "summary": "EVP Sales retiring after 36 years; successor search underway; advisory role continues.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "WGS",
+   "accession": "0001628280-26-078396",
+   "decided": "2026-12-11T01:08:25.295400-05:00",
+   "event_type": "exec_departure",
+   "summary": "Chief Technology & Innovation Officer Dr. Dechairo departing effective January 23, 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "LCNB",
+   "accession": "0001437749-26-039360",
+   "decided": "2026-12-11T01:08:33.639256-05:00",
+   "event_type": "regulatory_setback",
+   "summary": "Cybersecurity incident: unauthorized access to bank subsidiary employee computer; non-public data compromised.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CSTL",
+   "accession": "0001628280-26-078313",
+   "decided": "2026-12-11T01:08:42.583090-05:00",
+   "event_type": "litigation",
+   "summary": "Company withdraws ITC complaint against Qiagen, continues Lanham Act litigation against SkylineDx.",
    "entry_date": null,
    "entry": null
   }
