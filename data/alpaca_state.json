@@ -1,40 +1,6 @@
 {
   "week_open_value": 64694.77,
   "positions": {
-    "NTSK": {
-      "shares": 182,
-      "entry_price_est": 34.56,
-      "hard_stop_pct": 10.0,
-      "activation_pct": 8.5,
-      "trail_pct": 6.4,
-      "alpha_score": 1.0,
-      "weekly_vol": 12.89,
-      "composite_rank": 1,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 34.63,
-      "order_id": "7320f1a0-2a9f-4c9a-8968-fe56d27fe6d5",
-      "hard_stop_order_id": "74082600-029f-414f-9163-67cf9e8c6e14",
-      "hard_stop_price": 31.12,
-      "entry_price_actual": 34.572637
-    },
-    "TENB": {
-      "shares": 116,
-      "entry_price_est": 54.19,
-      "hard_stop_pct": 10.0,
-      "activation_pct": 9.8,
-      "trail_pct": 6.3,
-      "alpha_score": 1.0,
-      "weekly_vol": 12.53,
-      "composite_rank": 2,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 54.89,
-      "order_id": "5e7e825d-2277-4174-a931-5e5901fdceb5",
-      "hard_stop_order_id": "d663543f-8239-4b6a-b585-8d8c301f98e8",
-      "hard_stop_price": 48.85,
-      "entry_price_actual": 54.28
-    },
     "AMN": {
       "shares": 174,
       "entry_price_est": 36.11,
@@ -52,23 +18,6 @@
       "hard_stop_price": 32.46,
       "entry_price_actual": 34.9
     },
-    "IOVA": {
-      "shares": 922,
-      "entry_price_est": 6.83,
-      "hard_stop_pct": 10.0,
-      "activation_pct": 7.1,
-      "trail_pct": 7.6,
-      "alpha_score": 1.0,
-      "weekly_vol": 15.15,
-      "composite_rank": 6,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 6.945,
-      "order_id": "4d026501-eeb4-4fb6-bb58-76e3df4ad517",
-      "hard_stop_order_id": "a6382255-c98a-47e4-b2ae-9d5f2f97c2bf",
-      "hard_stop_price": 6.16,
-      "entry_price_actual": 6.84
-    },
     "IBRX": {
       "shares": 1252,
       "entry_price_est": 5.04,
@@ -85,40 +34,6 @@
       "hard_stop_order_id": "943cffcf-2afc-420c-900b-87490d4babf1",
       "hard_stop_price": 4.54,
       "entry_price_actual": 5.04
-    },
-    "EVMN": {
-      "shares": 743,
-      "entry_price_est": 8.48,
-      "hard_stop_pct": 10.0,
-      "activation_pct": 12.5,
-      "trail_pct": 7.0,
-      "alpha_score": 1.0,
-      "weekly_vol": 14.09,
-      "composite_rank": 8,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 8.81,
-      "order_id": "4cc3f83a-5306-4d45-9765-aa7765c93636",
-      "hard_stop_order_id": "dbf2060f-e047-4c49-b03f-a93fddf52535",
-      "hard_stop_price": 8.19,
-      "entry_price_actual": 9.1
-    },
-    "PCVX": {
-      "shares": 120,
-      "entry_price_est": 52.45,
-      "hard_stop_pct": 10.0,
-      "activation_pct": 6.1,
-      "trail_pct": 5.3,
-      "alpha_score": 0.9953129999999999,
-      "weekly_vol": 10.57,
-      "composite_rank": 10,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 52.45,
-      "order_id": "b1814759-4cb2-413b-8df3-b57f12e2a68f",
-      "hard_stop_order_id": "b0dbabfd-b42f-4412-b230-8e785169e957",
-      "hard_stop_price": 44.8,
-      "entry_price_actual": 49.78
     }
   },
   "entry_date": "2026-12-07"
