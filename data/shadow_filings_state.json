@@ -1,5 +1,5 @@
 {
- "since": "2026-12-10T17:31:05-05:00",
+ "since": "2026-12-11T11:22:35-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -2522,17 +2522,6 @@
    "entry": 1.15
   },
   {
-   "book": "long_contract_div",
-   "symbol": "IAUX",
-   "accession": "0001193125-26-476364",
-   "decided": "2026-11-25T16:58:46.718179-05:00",
-   "event_type": "contract_win",
-   "summary": "Company achieves production mining startup at Archimedes underground gold project on schedule.",
-   "entry_date": "2026-11-27",
-   "entry": 1.15,
-   "vol60": 0.5847518529738944
-  },
-  {
    "book": "short_bad_news",
    "symbol": "PSNL",
    "accession": "0001193125-26-478697",
@@ -4247,8 +4236,8 @@
    "decided": "2026-12-10T10:37:57.650168-05:00",
    "event_type": "clinical_positive",
    "summary": "Positive clinical validation data for pancreatic and liver cancer blood tests; planned 2027 LDT launch",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 9.23
   },
   {
    "book": "short_bad_news",
@@ -4257,8 +4246,8 @@
    "decided": "2026-12-10T10:38:00.257868-05:00",
    "event_type": "debt_financing",
    "summary": "Lyell secured $175M debt financing from Oxford Finance; $20M immediate funding with milestone-based tranches.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 15.37
   },
   {
    "book": "short_bad_news",
@@ -4267,8 +4256,8 @@
    "decided": "2026-12-10T10:38:09.410788-05:00",
    "event_type": "clinical_negative",
    "summary": "Phase 1 trial failed key secondary endpoint; VY7523 development discontinued, pivoting to VY1706.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 1.15
   },
   {
    "book": "short_bad_news",
@@ -4277,8 +4266,8 @@
    "decided": "2026-12-10T10:38:18.488578-05:00",
    "event_type": "going_concern",
    "summary": "LiveWire filed Chapter 11 bankruptcy; Harley-Davidson acquiring core assets for $27.5M stalking horse bid.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 0.93
   },
   {
    "book": "short_bad_news",
@@ -4287,8 +4276,8 @@
    "decided": "2026-12-10T10:38:21.541027-05:00",
    "event_type": "debt_financing",
    "summary": "Company raised $140.8M in cryptocurrency-collateralized loans from Galaxy Digital and FalconX to refinance existing debt.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 2.82
   },
   {
    "book": "short_bad_news",
@@ -4307,8 +4296,8 @@
    "decided": "2026-12-11T01:07:39.240494-05:00",
    "event_type": "exec_appointment",
    "summary": "James Greenwell appointed permanent CEO from interim role; $375k salary plus substantial equity compensation package.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 2.18
   },
   {
    "book": "short_bad_news",
@@ -4317,8 +4306,8 @@
    "decided": "2026-12-11T01:07:45.985895-05:00",
    "event_type": "routine",
    "summary": "CEO insider buying following large shareholder tax-loss sale; clinical-stage CNS cancer biotech company.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 2.87
   },
   {
    "book": "short_bad_news",
@@ -4327,8 +4316,8 @@
    "decided": "2026-12-11T01:07:49.009388-05:00",
    "event_type": "equity_financing",
    "summary": "2026 Equity Incentive Plan approved; CEO granted 1.2M RSUs (2.5% dilution).",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 2.42
   },
   {
    "book": "short_bad_news",
@@ -4337,8 +4326,8 @@
    "decided": "2026-12-11T01:07:54.235303-05:00",
    "event_type": "listing_deficiency",
    "summary": "NYSE listing deficiency: Audit Committee below 3-member minimum after board member resignation.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 15.5
   },
   {
    "book": "short_bad_news",
@@ -4347,8 +4336,8 @@
    "decided": "2026-12-11T01:07:58.902017-05:00",
    "event_type": "exec_departure",
    "summary": "Chief Accounting Officer Victor Brodsky to retire May 31, 2027; voluntary departure.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 20.52
   },
   {
    "book": "short_bad_news",
@@ -4357,8 +4346,8 @@
    "decided": "2026-12-11T01:08:01.236447-05:00",
    "event_type": "exec_departure",
    "summary": "Chief Technical Officer Christopher Helsel retiring January 1, 2027 after 30 years.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 3.44
   },
   {
    "book": "short_bad_news",
@@ -4367,8 +4356,8 @@
    "decided": "2026-12-11T01:08:04.580565-05:00",
    "event_type": "debt_financing",
    "summary": "Company raises $107.5M in senior unsecured debt; refinances 2026 notes with higher rates and extended maturities.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 10.79
   },
   {
    "book": "short_bad_news",
@@ -4377,8 +4366,8 @@
    "decided": "2026-12-11T01:08:10.821971-05:00",
    "event_type": "litigation",
    "summary": "Company detected unauthorized cybersecurity incident with data exfiltration; investigation ongoing.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 18.23
   },
   {
    "book": "short_bad_news",
@@ -4387,8 +4376,8 @@
    "decided": "2026-12-11T01:08:15.386110-05:00",
    "event_type": "restructuring",
    "summary": "Voluntary exit program reduces workforce by ~140 employees (8%); $15M Q4 charges expected.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 17.38
   },
   {
    "book": "short_bad_news",
@@ -4397,8 +4386,8 @@
    "decided": "2026-12-11T01:08:21.048439-05:00",
    "event_type": "exec_departure",
    "summary": "EVP Sales retiring after 36 years; successor search underway; advisory role continues.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 52.78
   },
   {
    "book": "short_bad_news",
@@ -4407,8 +4396,8 @@
    "decided": "2026-12-11T01:08:25.295400-05:00",
    "event_type": "exec_departure",
    "summary": "Chief Technology & Innovation Officer Dr. Dechairo departing effective January 23, 2027.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 53.5
   },
   {
    "book": "short_bad_news",
@@ -4417,8 +4406,8 @@
    "decided": "2026-12-11T01:08:33.639256-05:00",
    "event_type": "regulatory_setback",
    "summary": "Cybersecurity incident: unauthorized access to bank subsidiary employee computer; non-public data compromised.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 18.65
   },
   {
    "book": "short_bad_news",
@@ -4427,21 +4416,71 @@
    "decided": "2026-12-11T01:08:42.583090-05:00",
    "event_type": "litigation",
    "summary": "Company withdraws ITC complaint against Qiagen, continues Lanham Act litigation against SkylineDx.",
+   "entry_date": "2026-12-11",
+   "entry": 36.11
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "VNDA",
+   "accession": "0001193125-26-493922",
+   "decided": "2026-12-11T11:46:54.634982-05:00",
+   "event_type": "strategic_review",
+   "summary": "Poison pill adopted in response to $7/share unsolicited acquisition proposal from Bausch Health.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HUBG",
+   "accession": "0001193125-26-493862",
+   "decided": "2026-12-11T11:46:57.499486-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Company missed Nasdaq filing deadline; seeks extension to February 2027 pending restatement completion.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "XRN",
+   "accession": "0001628280-26-078520",
+   "decided": "2026-12-11T11:47:00.888861-05:00",
+   "event_type": "divestiture",
+   "summary": "Chiron to sell 179 medical office properties for $1.2B to TPG-backed entity, strengthens balance sheet.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ARTV",
+   "accession": "0001193125-26-493831",
+   "decided": "2026-12-11T11:47:06.664977-05:00",
+   "event_type": "acquisition",
+   "summary": "Artiva acquiring Pinnacle Medicines for $700M in stock deal; massive dilution for Artiva shareholders.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MBC",
+   "accession": "0001193125-26-493606",
+   "decided": "2026-12-11T11:47:12.147779-05:00",
+   "event_type": "debt_financing",
+   "summary": "Third amendment to credit facility; covenant relief period with $750M\u2192$475M commitment reduction.",
    "entry_date": null,
    "entry": null
   }
  ],
  "div": {
-  "nav": 80.66752750635052,
+  "nav": 82.1763730685682,
   "closed": [
    {
-    "symbol": "FINW",
-    "entry_date": "2026-11-25",
-    "exit_date": "2026-12-10",
-    "vol60": 0.5038630772779839
+    "symbol": "IAUX",
+    "entry_date": "2026-11-27",
+    "exit_date": "2026-12-11",
+    "vol60": 0.5847518529738944
    }
   ],
-  "last_date": "2026-12-10",
+  "last_date": "2026-12-11",
   "history": {
    "2026-10-15": 100.3592,
    "2026-10-16": 98.6604,
@@ -4482,7 +4521,8 @@
    "2026-12-07": 83.0945,
    "2026-12-08": 82.1218,
    "2026-12-09": 82.5641,
-   "2026-12-10": 80.6675
+   "2026-12-10": 80.6675,
+   "2026-12-11": 82.1764
   }
  }
 }

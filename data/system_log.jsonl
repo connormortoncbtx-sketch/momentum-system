@@ -3929,3 +3929,4 @@
 {"timestamp": "2026-12-11T09:53:13.554143+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Exit: pre-open run, waiting for the pre-close run", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-11T10:38:51.977626+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-11T10:38:52.438423+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Exit: pre-open run, waiting for the pre-close run", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-11T16:47:14.755572+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 7 judged-eligible, new long 0, new short 5, open trades 446, diversified-book NAV 82.18", "metrics": {}, "errors": []}
