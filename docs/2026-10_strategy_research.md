@@ -3927,3 +3927,13 @@ one-day execution wait, 6 overlapping portfolios). Method B: 16 named textbook p
 - Consistent with the literature: the GGR excess return (1962-2002) decayed after the late 1990s; among liquid large caps it is gone.
 - Also impractical now: shorting needs a margin account with >= $2,000 equity.
 Not pursued further. A Lowe's leg (HD/LOW) was not in the data; no reason to expect a different result.
+
+## Weekday breakdown (Dec 11 2026) — descriptive, no rule change
+Script: research/condor_weekday.py (real SPY quotes, live rules + skips, net of fees, $2 wings).
+- Every weekday is positive in both slots and both periods (20 of 20 cells).
+- Monday is the weakest in both slots (vs the other days: 1pm-CT slot -3.1pt, t -1.7; 2pm-CT slot -4.7pt, t -1.9) but still
+  positive everywhere (+1.3 to +5.4% per trade). With 10 weekday comparisons, |t| < 2 is what chance produces.
+- Tuesday looks best in the 1pm-CT slot (+4.4pt, t +2.1), but Tue/Thu SPY expiries only exist from Nov 2022, inside the era
+  when the condor did better on every day -> confounded by period, not a day effect.
+- Decision: no weekday rule (skipping a positive-mean day lowers growth). Watch item for the Feb-Mar review: Monday,
+  pre-registered direction 'worse', judged on the live counterfactual tracker only.
