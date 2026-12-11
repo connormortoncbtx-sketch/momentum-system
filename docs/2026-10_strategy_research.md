@@ -3937,3 +3937,10 @@ Script: research/condor_weekday.py (real SPY quotes, live rules + skips, net of 
   when the condor did better on every day -> confounded by period, not a day effect.
 - Decision: no weekday rule (skipping a positive-mean day lowers growth). Watch item for the Feb-Mar review: Monday,
   pre-registered direction 'worse', judged on the live counterfactual tracker only.
+
+## Dec 11 loss post-mortem (rebound fade after a -2.9% day) — nothing predictive
+Live: both slots filled (range ratio 0.77, calm); the S&P's +1.1% rebound faded into the close through the put side; ~-11% account day.
+Signals at entry: range rule OK, no scheduled event, N1 shadow said trade (pred -0.47/-0.50, far below thresholds), VIX term
+still elevated after Dec 10. Post-hoc check, 'day after a <= -2% close' (n=36-38 per slot 2018-26): mean -3.6% / -4.7%
+per trade vs +3.7% / +6.7% after quiet days, big-loss rate ~2-3x -- BUT diff t -0.4..-1.4, and the 2pm-CT slot was +13.7%
+on these days in holdout (n=8). Found after a loss = hindsight; not a rule. Watch item only (live counterfactual), Feb-Mar review.
