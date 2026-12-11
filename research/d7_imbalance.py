@@ -20,6 +20,8 @@ SYMS = ("AAPL MSFT NVDA AMZN GOOGL META AVGO TSLA COST NFLX PEP ADBE CSCO AMD QC
         "JPM V MA UNH XOM LLY JNJ PG HD WMT BAC KO CVX MRK ABBV CRM ORCL MCD ABT TMO DIS WFC ACN DHR VZ NKE PM "
         "NEE T LOW UNP RTX IBM CAT GS MS SPGI BLK C AXP DE BA LMT GE").split()
 DATASETS = ("XNYS.PILLAR", "XNAS.ITCH")
+NASDAQ_LISTED = set(SYMS[:35])                        # AAPL .. HON
+VENUE_SYMS = {"XNYS.PILLAR": [x for x in SYMS if x not in NASDAQ_LISTED], "XNAS.ITCH": [x for x in SYMS if x in NASDAQ_LISTED]}
 
 
 def days():
@@ -46,12 +48,12 @@ def estimate():
     for d in sample:
         a, z = window(d)
         for ds_ in DATASETS:
-            tot += c.metadata.get_cost(dataset=ds_, symbols=SYMS, schema="imbalance", start=a.isoformat(), end=z.isoformat())
+            tot += c.metadata.get_cost(dataset=ds_, symbols=VENUE_SYMS[ds_], schema="imbalance", start=a.isoformat(), end=z.isoformat())
     est = tot / len(sample) * len(ds)
     # schema check on one recent day (structure only -- no values printed)
     a, z = window(ds[-1]); n = 0
     for ds_ in DATASETS:
-        df = c.timeseries.get_range(dataset=ds_, symbols=SYMS, schema="imbalance", start=a.isoformat(), end=z.isoformat()).to_df()
+        df = c.timeseries.get_range(dataset=ds_, symbols=VENUE_SYMS[ds_], schema="imbalance", start=a.isoformat(), end=z.isoformat()).to_df()
         n += len(df)
         print(f"schema {ds_}: rows {len(df)}, symbols {df.symbol.nunique() if len(df) else 0}, cols {list(df.columns)}")
         for col in ("side", "auction_type"):
@@ -66,7 +68,7 @@ def feature(df):
     df = df.copy()
     if "auction_type" in df:
         at = df.auction_type.astype(str)
-        if (at == "C").any(): df = df[at == "C"]
+        df = df[at == "C"]
     df = df.sort_index().groupby("symbol").head(1)
     sgn = df.side.astype(str).map({"B": 1, "A": -1, "S": -1}).fillna(0)
     px = df.ref_price.astype(float)
@@ -83,7 +85,7 @@ def pull():
         for ds_ in DATASETS:
             for attempt in range(3):
                 try:
-                    parts.append(c.timeseries.get_range(dataset=ds_, symbols=SYMS, schema="imbalance",
+                    parts.append(c.timeseries.get_range(dataset=ds_, symbols=VENUE_SYMS[ds_], schema="imbalance",
                                                         start=a.isoformat(), end=z.isoformat()).to_df()); break
                 except Exception as e:
                     if attempt == 2: print(f"  {d} {ds_}: {str(e)[:100]}")
