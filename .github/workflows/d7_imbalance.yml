@@ -1,0 +1,33 @@
+name: Research D7 - closing imbalance (licensed data stays on the runner)
+# Pre-registered Dec 11 2026 (docs/2026-10_strategy_research.md, D7). Manual only. Needs secret DATABENTO_API_KEY.
+# mode=estimate prints the cost only; mode=run pulls (cost-capped) and prints STEP 1 test statistics only.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [estimate, run]
+        default: estimate
+jobs:
+  d7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q databento pandas pyarrow numpy
+      - name: SPY bars only (sparse research-data checkout)
+        run: |
+          git clone -q --filter=blob:none --no-checkout --depth 1 -b research-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research_data
+          cd research_data && git sparse-checkout set --no-cone intraday_liquid/5m_SPY.parquet && git checkout -q
+      - uses: actions/cache@v4      # private to workflows; holds the per-day feature so a rerun doesn't re-buy data
+        with:
+          path: d7_cache
+          key: d7-imbalance-v1-${{ github.run_id }}
+          restore-keys: d7-imbalance-v1-
+      - env:
+          DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+          RESEARCH_DATA: research_data
+          D7_CACHE: d7_cache
+        run: python research/d7_imbalance.py ${{ inputs.mode }}

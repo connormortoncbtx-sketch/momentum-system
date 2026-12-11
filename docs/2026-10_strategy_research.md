@@ -3944,3 +3944,20 @@ Signals at entry: range rule OK, no scheduled event, N1 shadow said trade (pred 
 still elevated after Dec 10. Post-hoc check, 'day after a <= -2% close' (n=36-38 per slot 2018-26): mean -3.6% / -4.7%
 per trade vs +3.7% / +6.7% after quiet days, big-loss rate ~2-3x -- BUT diff t -0.4..-1.4, and the 2pm-CT slot was +13.7%
 on these days in holdout (n=8). Found after a loss = hindsight; not a rule. Watch item only (live counterfactual), Feb-Mar review.
+
+## D7 — closing-auction imbalance (PRE-REGISTERED Dec 11 2026, before any imbalance data is seen)
+Motivation: 29% (49/167) of the 2pm-CT slot's big losses happen mostly in the last 10 minutes (loss anatomy); Dec 7 and
+Dec 11 live losses were decided by the closing rush. NYSE and Nasdaq publish closing-auction imbalances from 3:50 ET; XSP
+trades to 4:00 ET. Licensed data (Databento, NYSE Integrated XNYS.PILLAR + Nasdaq TotalView XNAS.ITCH, imbalance schema,
+history from May 2018): pulled and processed inside GitHub Actions only; nothing licensed or derived per-day enters the
+repo or a public artifact; the log prints test statistics only. Cost guard: estimate first, abort above $100.
+Feature (fixed now): at the first imbalance message per symbol at/after 15:50:00 ET, for a fixed list of 80 S&P 500
+mega/large caps (research/d7_imbalance.py), X = sum(sign * total_imbalance_qty * ref_price) / sum(paired_qty * ref_price),
+sign +1 buy / -1 sell / 0 none; closing auctions only.
+Target: y = official SPX close / implied SPX at 15:50 - 1, implied SPX = SPY(15:50) * SPXclose(t-1) / SPYclose(t-1).
+STEP 1 (the gate, one trial): OLS y ~ X. Dev 2018-05..2023-12 sets the sign. PASS only if, in holdout 2024-01..2026-10:
+  (a) slope t >= 2.0 with the dev sign, AND (b) on the 20% of holdout days with the largest |X|, sign(y) = sign(X) on >= 60%.
+  Also reported, not part of the gate: R^2, the same on the 2pm-CT slot's big-loss days.
+STEP 2 (only if STEP 1 passes; separately pre-registered then): a 3:50 ET exit/hedge rule on the condor, priced with
+  real late-day quotes and spreads. If STEP 1 fails, D7 is closed and imbalance data is not bought.
+Prior: ~20-30% (imbalances are public to HFTs; the 15:50 price may already contain them).
