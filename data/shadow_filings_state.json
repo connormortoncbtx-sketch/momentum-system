@@ -1,5 +1,5 @@
 {
- "since": "2026-12-11T11:22:35-05:00",
+ "since": "2026-12-11T17:30:52-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -4286,8 +4286,8 @@
    "decided": "2026-12-11T01:07:36.245524-05:00",
    "event_type": "acquisition",
    "summary": "Updated investor presentation for previously-announced AMPERA business combination; regulatory approval pending.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-11",
+   "entry": 10.55
   },
   {
    "book": "short_bad_news",
@@ -4466,6 +4466,216 @@
    "decided": "2026-12-11T11:47:12.147779-05:00",
    "event_type": "debt_financing",
    "summary": "Third amendment to credit facility; covenant relief period with $750M\u2192$475M commitment reduction.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BNAI",
+   "accession": "0001493152-26-056491",
+   "decided": "2026-12-12T01:06:41.418525-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Nasdaq notice of listing deficiency for equity award violations; delisting risk remains",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BNAI",
+   "accession": "0001493152-26-056487",
+   "decided": "2026-12-12T01:06:43.918692-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Company notified Nasdaq of multiple listing rule violations; faces delisting risk.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MAIA",
+   "accession": "0001493152-26-056480",
+   "decided": "2026-12-12T01:06:46.096592-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company enters $50M at-the-market equity offering via Roth Capital Partners.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FWRG",
+   "accession": "0001789940-26-000106",
+   "decided": "2026-12-12T01:06:50.695024-05:00",
+   "event_type": "exec_departure",
+   "summary": "CFO Mel Hope completed separation as advisor; entitled to severance under executive plan.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BWIN",
+   "accession": "0001781755-26-000071",
+   "decided": "2026-12-12T01:06:52.592107-05:00",
+   "event_type": "acquisition",
+   "summary": "Executive compensation accelerated pre-merger to minimize excise taxes under Section 280G.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FULC",
+   "accession": "0001193125-26-494639",
+   "decided": "2026-12-12T01:06:57.416712-05:00",
+   "event_type": "acquisition",
+   "summary": "Fulcrum acquiring Slate Medicines via merger; 1-for-30 reverse split effective Dec 14, 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "GRDX",
+   "accession": "0001104659-26-136595",
+   "decided": "2026-12-12T01:07:00.020343-05:00",
+   "event_type": "auditor_change",
+   "summary": "Auditor resigned unexpectedly; going concern issues and material internal control weaknesses persist.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "PDYN",
+   "accession": "0001193125-26-494608",
+   "decided": "2026-12-12T01:07:02.304286-05:00",
+   "event_type": "dilution_other",
+   "summary": "CEO and executives voluntarily relinquish 5.36M RSU awards to reduce equity dilution concerns.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RXST",
+   "accession": "0001193125-26-494603",
+   "decided": "2026-12-12T01:07:04.440105-05:00",
+   "event_type": "exec_departure",
+   "summary": "CFO Mark Wilterding resigned effective December 11, 2026; voluntary departure.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CHRN",
+   "accession": "0001493152-26-056450",
+   "decided": "2026-12-12T01:07:08.615195-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company launching $200M Series D Preferred Stock offering via dealer manager; best efforts basis.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SMRT",
+   "accession": "0001193125-26-494548",
+   "decided": "2026-12-12T01:07:11.735502-05:00",
+   "event_type": "debt_financing",
+   "summary": "Credit facility restructured: reduced capacity, tightened covenants, lender concentration risk.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "GRML",
+   "accession": "0001213900-26-128964",
+   "decided": "2026-12-12T01:07:16.612073-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company invests $1.5M in Tungsten via SAFE with board member conflicts.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CCLD",
+   "accession": "0001493152-26-056440",
+   "decided": "2026-12-12T01:07:19.030421-05:00",
+   "event_type": "litigation",
+   "summary": "Class action settlement for March 2026 cybersecurity incident; $4M total exposure, insurance-covered.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "PMVP",
+   "accession": "0001193125-26-494496",
+   "decided": "2026-12-12T01:07:31.431249-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company registered $75M at-the-market equity offering; significant dilution risk for small-cap.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SBMT",
+   "accession": "0001539497-26-003306",
+   "decided": "2026-12-12T01:07:42.668816-05:00",
+   "event_type": "strategic_review",
+   "summary": "Second amendment to asset purchase agreement relaxes feasibility study requirements, extends timelines.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CYAB",
+   "accession": "0001213900-26-128917",
+   "decided": "2026-12-12T01:07:45.361905-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Nasdaq sent additional delisting notice; company below $15M market cap threshold, appeal hearing pending.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "OFAL",
+   "accession": "0001493152-26-056393",
+   "decided": "2026-12-12T01:07:47.486113-05:00",
+   "event_type": "exec_departure",
+   "summary": "COO Thomas Gaffney resigns; stated no disagreement with management.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "QXL",
+   "accession": "0001493152-26-056394",
+   "decided": "2026-12-12T01:07:50.305687-05:00",
+   "event_type": "divestiture",
+   "summary": "Company selling 19.99% of digital advertising subsidiary Gix Media for $228.6K with option for 80.01% sale",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SBMT",
+   "accession": "0001539497-26-003305",
+   "decided": "2026-12-12T01:07:53.017531-05:00",
+   "event_type": "exec_appointment",
+   "summary": "New CFO Anne Hayes appointed with $325K base, $150K signing bonus, performance-based options.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CLPR",
+   "accession": "0001437749-26-039502",
+   "decided": "2026-12-12T01:07:55.682087-05:00",
+   "event_type": "debt_financing",
+   "summary": "Real estate loan in default; $44M discounted payoff required by January 2027 with extension option.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "AVTX",
+   "accession": "0001534120-26-000061",
+   "decided": "2026-12-12T01:07:57.818164-05:00",
+   "event_type": "dilution_other",
+   "summary": "Board approved 2M share increase to 2025 Inducement Plan for new employee recruitment.",
    "entry_date": null,
    "entry": null
   }
