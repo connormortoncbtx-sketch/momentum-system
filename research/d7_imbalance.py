@@ -179,6 +179,8 @@ def step2a(X):
     s50 = p1550.reindex(idx) * ratio; s52 = pd.Series(p52).reindex(idx) * ratio
     x = pd.Series({dt.date.fromisoformat(k): v for k, v in X.items()}).reindex(idx)
     D = pd.DataFrame({"x": x, "y": sp / s52 - 1, "y50": sp / s50 - 1, "early": s52 / s50 - 1}).dropna()
+    print(f"diag: days {len(idx)} x {x.notna().sum()} sp {sp.notna().sum()} s50 {s50.notna().sum()} s52 {s52.notna().sum()} rows {len(D)}; "
+          f"p52 sample {list(p52.items())[:2]} idx sample {list(idx[:2])}", flush=True)
     D = D[(np.abs(D.y50) < 0.03) & (np.abs(D.y) < 0.03)]
     dev, hold = D[D.index < dt.date(2024, 1, 1)], D[D.index >= dt.date(2024, 1, 1)]
     bd, td, rd = ols(dev.x.values, dev.y.values); bh, th, rh = ols(hold.x.values, hold.y.values); sgn = np.sign(bd)
