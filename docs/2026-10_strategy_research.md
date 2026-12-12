@@ -3979,3 +3979,9 @@ PASS only if holdout: slope t >= 2.0 in the dev sign AND top-20% |X| days direct
 Also reported (not gating, feeds 2b): share of the 15:50->close move already done by 15:52 on top-20% days, and the
 mean move left after 15:52 in the predicted direction on those days, in XSP dollars.
 STEP 2b (only if 2a passes, separately pre-registered): exit/hedge economics with real late-day option quotes.
+### D7 STEP 2a RESULT (Dec 11 2026): FAIL -> D7 CLOSED
+- After a 2-minute reaction time (15:52): dev slope t +1.61 (R^2 0.002), holdout t +1.66 (gate 2.0), holdout top-20% hit 57.1% (gate 60%).
+- Top-20% |X| days, move in the predicted direction (XSP $): 15:50->close +0.51, of which +0.42 (81%) is done by 15:52;
+  only ~$0.10 is left -- less than the cost of closing even one side of the condor. The imbalance is real information,
+  but the market prices it within ~2 minutes. Not usable without co-located speed; imbalance data will not be bought.
+- Total Databento spend ~ $100 of the $125 free credit (incl. ~$24 lost on the cancelled first run). No further spend.
