@@ -6,7 +6,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [estimate, run]
+        options: [estimate, run, step2a]
         default: estimate
 jobs:
   d7:
@@ -30,6 +30,8 @@ jobs:
           DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
           RESEARCH_DATA: research_data
           D7_CACHE: d7_cache
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python -u research/d7_imbalance.py ${{ inputs.mode }}
       - uses: actions/cache/save@v4      # ALWAYS save, even on failure/timeout/cancel
         if: always()

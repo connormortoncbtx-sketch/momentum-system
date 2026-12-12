@@ -3970,3 +3970,12 @@ Prior: ~20-30% (imbalances are public to HFTs; the 15:50 price may already conta
 - CAVEAT for STEP 2: y starts at the SPY 15:50:00 price. Part of the predicted move may happen in the first seconds after
   the 15:50 publication (HFTs), which we can't capture. STEP 2 must measure from a realistic action time with 1-minute data,
   and net of real late-day XSP spreads. Live data still costs >= $1,000/month (NYSE imbalance tier) -> not viable at current size.
+
+## D7 STEP 2a — does the signal survive a realistic delay? (PRE-REGISTERED Dec 11 2026, before running)
+Cost: $0 (X from the D7 Actions cache; SPY 1-minute bars from Alpaca's free historical feed).
+Same X. Target y2 = official SPX close / implied SPX at 15:52:00 - 1 (implied = SPY 1-min price at 15:52 x prior-close
+SPX/SPY ratio) -- i.e. only the part of the move left after a 2-minute reaction time. Same OLS, same dev/holdout split.
+PASS only if holdout: slope t >= 2.0 in the dev sign AND top-20% |X| days direction hit >= 60%.
+Also reported (not gating, feeds 2b): share of the 15:50->close move already done by 15:52 on top-20% days, and the
+mean move left after 15:52 in the predicted direction on those days, in XSP dollars.
+STEP 2b (only if 2a passes, separately pre-registered): exit/hedge economics with real late-day option quotes.

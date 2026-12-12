@@ -149,8 +149,56 @@ def test(X):
     print(f"::notice::D7 STEP 1: {'PASS -> pre-register STEP 2' if ok else 'FAIL -> D7 closed, do not buy imbalance data'}")
 
 
+def spy_1min_at(t_hm="15:52"):
+    """SPY price at t_hm ET each day from Alpaca 1-minute bars (free historical SIP); cached."""
+    f = f"{CACHE}/spy_{t_hm.replace(':', '')}.json"
+    if os.path.exists(f): return {dt.date.fromisoformat(k): v for k, v in json.load(open(f)).items()}
+    key, sec = os.environ["ALPACA_API_KEY"], os.environ["ALPACA_SECRET_KEY"]; out = {}
+    h, m = map(int, t_hm.split(":")); bar_start = (dt.datetime(2000, 1, 1, h, m) - dt.timedelta(minutes=1)).strftime("%H:%M")
+    for y in range(START.year, END.year + 1):
+        for mo in range(1, 13):
+            a = dt.date(y, mo, 1); z = (a + dt.timedelta(days=32)).replace(day=1)
+            if z < START or a > END: continue
+            url = (f"https://data.alpaca.markets/v2/stocks/SPY/bars?timeframe=1Min&start={a}T19:00:00Z&end={z}T00:00:00Z"
+                   f"&limit=10000&adjustment=raw&feed=sip"); tok = None
+            while True:
+                req = urllib.request.Request(url + (f"&page_token={tok}" if tok else ""), headers={"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec})
+                j = json.loads(urllib.request.urlopen(req, timeout=60).read())
+                for b in j.get("bars") or []:
+                    t = pd.Timestamp(b["t"]).tz_convert(ET)
+                    if t.strftime("%H:%M") == bar_start: out[t.date()] = b["c"]      # bar [t-1, t) closes at t
+                tok = j.get("next_page_token")
+                if not tok: break
+    json.dump({k.isoformat(): v for k, v in out.items()}, open(f, "w")); print(f"SPY {t_hm}: {len(out)} days", flush=True)
+    return out
+
+
+def step2a(X):
+    ds, p1550, pclose = days(); S = spx(); p52 = spy_1min_at("15:52")
+    idx = pd.Index(ds); pc = pclose.reindex(idx); sp = S.reindex(idx); ratio = (sp / pc).shift(1)
+    s50 = p1550.reindex(idx) * ratio; s52 = pd.Series(p52).reindex(idx) * ratio
+    x = pd.Series({dt.date.fromisoformat(k): v for k, v in X.items()}).reindex(idx)
+    D = pd.DataFrame({"x": x, "y": sp / s52 - 1, "y50": sp / s50 - 1, "early": s52 / s50 - 1}).dropna()
+    D = D[(np.abs(D.y50) < 0.03) & (np.abs(D.y) < 0.03)]
+    dev, hold = D[D.index < dt.date(2024, 1, 1)], D[D.index >= dt.date(2024, 1, 1)]
+    bd, td, rd = ols(dev.x.values, dev.y.values); bh, th, rh = ols(hold.x.values, hold.y.values); sgn = np.sign(bd)
+    top = hold[np.abs(hold.x) >= np.abs(hold.x).quantile(0.8)]; dirn = np.sign(top.x) * sgn
+    hit = (np.sign(top.y) == dirn).mean()
+    left = (top.y * dirn).mean() * 710; early = (top.early * dirn).mean() * 710; full = (top.y50 * dirn).mean() * 710
+    print(f"::notice::D7-2a dev  n={len(dev)} slope t {td:+.2f} R2 {rd:.4f}")
+    print(f"::notice::D7-2a hold n={len(hold)} slope t {th:+.2f} (gate >= +2.0 in dev sign) R2 {rh:.4f}")
+    print(f"::notice::D7-2a hold top-20% n={len(top)} hit after 15:52 {hit*100:.1f}% (gate >= 60%)")
+    print(f"::notice::D7-2a top-20% move in predicted direction (XSP $ at 710): 15:50->close {full:+.3f}, done by 15:52 {early:+.3f}, left after 15:52 {left:+.3f}")
+    ok = (np.sign(bh) == sgn) and abs(th) >= 2.0 and hit >= 0.60
+    print(f"::notice::D7 STEP 2a: {'PASS -> pre-register 2b' if ok else 'FAIL -> signal is gone by the time we can act; D7 closed'}")
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1:] or ["estimate"])[0]
+    if mode == "step2a":
+        f = f"{CACHE}/X.json"
+        if not os.path.exists(f): print("::error::no cached X -- will NOT re-buy; aborting"); sys.exit(1)
+        step2a(json.load(open(f))); sys.exit(0)
     if mode == "run" and os.path.exists(f"{CACHE}/X.json"):
         est = 0.0; print(f"resuming from cache ({len(json.load(open(f'{CACHE}/X.json')))} days)", flush=True)
     else:
