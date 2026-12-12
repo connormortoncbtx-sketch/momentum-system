@@ -1,13 +1,13 @@
 {
   "regime": "risk_off_mild",
   "description": "Defensive rotation underway. Favor quality/defensives. Reduce exposure.",
-  "composite": -0.2521,
+  "composite": -0.3518,
   "scores": {
-    "trend": -0.6003,
-    "breadth": -0.0986,
-    "sentiment": 0.2788,
-    "rotation": -1.0,
-    "safety": 0.0291
+    "trend": -0.9126,
+    "breadth": -0.5699,
+    "sentiment": 0.2417,
+    "rotation": 0.2559,
+    "safety": -0.7998
   },
   "weights": {
     "trend": 0.25,
@@ -18,57 +18,57 @@
   },
   "details": {
     "trend": {
-      "spy_ret_5d": -0.0066,
-      "spy_ret_20d": -0.0327,
-      "spy_ret_50d": -0.049,
+      "spy_ret_5d": -0.022,
+      "spy_ret_20d": -0.0468,
+      "spy_ret_50d": -0.0897,
       "spy_above_sma50": false,
       "spy_above_sma200": false,
-      "spy_drawdown": -0.0655
+      "spy_drawdown": -0.0947
     },
     "breadth": {
-      "qqq_ret_5d": -0.0057,
-      "qqq_ret_20d": -0.0367,
-      "iwm_ret_5d": 0.008,
-      "iwm_ret_20d": -0.0238,
-      "iwm_vs_spy_5d": 0.0146,
-      "iwm_vs_spy_20d": 0.0089,
+      "qqq_ret_5d": -0.0056,
+      "qqq_ret_20d": -0.032,
+      "iwm_ret_5d": -0.0302,
+      "iwm_ret_20d": -0.0355,
+      "iwm_vs_spy_5d": -0.0082,
+      "iwm_vs_spy_20d": 0.0113,
       "iwm_above_sma50": false
     },
     "sentiment": {
-      "vix": 21.67,
-      "vix_ma20": 23.19,
-      "vix_trend": -1.52,
-      "hyg_vs_spy_5d": 0.0031,
-      "hyg_vs_spy_20d": 0.0177
+      "vix": 23.25,
+      "vix_ma20": 24.21,
+      "vix_trend": -0.96,
+      "hyg_vs_spy_5d": 0.0215,
+      "hyg_vs_spy_20d": 0.044
     },
     "rotation": {
-      "offensive_ret_5d": -0.0061,
-      "defensive_ret_5d": 0.0154,
-      "offensive_ret_20d": -0.0478,
-      "defensive_ret_20d": 0.0058,
-      "rotation_spread_5d": -0.0215,
-      "rotation_spread_20d": -0.0537,
-      "xlk_slope": -0.003309,
-      "xlu_slope": 0.000564
+      "offensive_ret_5d": -0.0065,
+      "defensive_ret_5d": -0.0397,
+      "offensive_ret_20d": -0.0424,
+      "defensive_ret_20d": -0.0443,
+      "rotation_spread_5d": 0.0333,
+      "rotation_spread_20d": 0.002,
+      "xlk_slope": -0.000768,
+      "xlu_slope": -2.6e-05
     },
     "safety": {
-      "tlt_vs_spy_5d": -0.0057,
-      "tlt_vs_spy_20d": 0.015,
-      "gld_vs_spy_5d": 0.051,
-      "gld_vs_spy_20d": -0.0533
+      "tlt_vs_spy_5d": 0.0362,
+      "tlt_vs_spy_20d": 0.0812,
+      "gld_vs_spy_5d": 0.0058,
+      "gld_vs_spy_20d": 0.0124
     }
   },
   "transition": {
     "transitioning": false,
     "direction": null,
-    "composite_delta": -0.0099,
-    "prev_composite": -0.2422,
+    "composite_delta": -0.0997,
+    "prev_composite": -0.2521,
     "prev_regime": "risk_off_mild"
   },
   "context": {
     "spy_realized_vol_20d": 0.2775,
-    "vix": 21.67,
-    "as_of": "2026-12-05"
+    "vix": 23.25,
+    "as_of": "2026-12-12"
   },
   "playbook": {
     "momentum": 1.0,
