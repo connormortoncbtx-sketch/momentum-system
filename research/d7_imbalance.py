@@ -6,7 +6,9 @@ Runs ONLY in GitHub Actions (DATABENTO_API_KEY secret). Licensed data never leav
   python research/d7_imbalance.py estimate   -> cost estimate on a sample, extrapolated
   python research/d7_imbalance.py run        -> pull (resumable via cache dir), then test
 """
-import datetime as dt, os, sys, json, time, urllib.request
+import datetime as dt, os, sys, json, time, urllib.request, warnings
+from concurrent.futures import ThreadPoolExecutor, as_completed
+warnings.filterwarnings("ignore")   # BentoWarnings: unresolved old tickers (FB/UTX), half-days, degraded days
 from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
 
@@ -76,24 +78,39 @@ def feature(df):
     return float((sgn * df.total_imbalance_qty.astype(float) * px).sum() / den) if den > 0 else np.nan
 
 
-def pull():
-    c = client(); ds, *_ = days(); f = f"{CACHE}/X.json"
+def fetch_day(c, d):
+    a, z = window(d); parts = []
+    for ds_ in DATASETS:
+        for attempt in range(3):
+            try:
+                df = c.timeseries.get_range(dataset=ds_, symbols=VENUE_SYMS[ds_], schema="imbalance",
+                                            start=a.isoformat(), end=z.isoformat()).to_df()
+                if df is not None and len(df): parts.append(df)
+                break
+            except Exception as e:
+                if attempt == 2: print(f"  {d} {ds_}: {str(e)[:100]}", flush=True)
+                time.sleep(2 + 3 * attempt)
+    return d, feature(pd.concat(parts)) if parts else np.nan
+
+
+def pull(budget_min=float(os.environ.get("D7_BUDGET_MIN") or 250)):
+    """8 days in parallel; checkpoints every 25 days; stops cleanly at the time budget (rerun resumes from cache)."""
+    c = client(); ds, *_ = days(); f = f"{CACHE}/X.json"; t0 = time.time()
     X = json.load(open(f)) if os.path.exists(f) else {}
-    todo = [d for d in ds if d.isoformat() not in X]; print(f"pull: {len(todo)} days to fetch, {len(X)} cached")
-    for i, d in enumerate(todo):
-        a, z = window(d); parts = []
-        for ds_ in DATASETS:
-            for attempt in range(3):
-                try:
-                    parts.append(c.timeseries.get_range(dataset=ds_, symbols=VENUE_SYMS[ds_], schema="imbalance",
-                                                        start=a.isoformat(), end=z.isoformat()).to_df()); break
-                except Exception as e:
-                    if attempt == 2: print(f"  {d} {ds_}: {str(e)[:100]}")
-                    time.sleep(2)
-        df = pd.concat([p for p in parts if p is not None and len(p)]) if any(p is not None and len(p) for p in parts) else None
-        X[d.isoformat()] = feature(df)
-        if i % 50 == 0:
-            json.dump(X, open(f, "w")); print(f"  {i}/{len(todo)}")
+    todo = [d for d in ds if d.isoformat() not in X]; print(f"pull: {len(todo)} days to fetch, {len(X)} cached", flush=True)
+    done = 0
+    with ThreadPoolExecutor(8) as ex:
+        futs = []
+        for d in todo:
+            futs.append(ex.submit(fetch_day, c, d))
+        for fu in as_completed(futs):
+            d, v = fu.result(); X[d.isoformat()] = v; done += 1
+            if done % 25 == 0:
+                json.dump(X, open(f, "w")); print(f"  {done}/{len(todo)} ({(time.time()-t0)/60:.0f} min)", flush=True)
+            if (time.time() - t0) / 60 > budget_min:
+                for g in futs: g.cancel()
+                json.dump(X, open(f, "w")); print(f"::warning::time budget hit at {done}/{len(todo)} -- rerun mode=run to resume", flush=True)
+                return None
     json.dump(X, open(f, "w")); return X
 
 
@@ -134,8 +151,12 @@ def test(X):
 
 if __name__ == "__main__":
     mode = (sys.argv[1:] or ["estimate"])[0]
-    est = estimate()
+    if mode == "run" and os.path.exists(f"{CACHE}/X.json"):
+        est = 0.0; print(f"resuming from cache ({len(json.load(open(f'{CACHE}/X.json')))} days)", flush=True)
+    else:
+        est = estimate()
     if mode == "run":
         if est > MAX_COST:
             print(f"::error::estimate ${est:,.2f} > cap ${MAX_COST:,.0f} -- aborting (raise D7_MAX_COST to override)"); sys.exit(1)
-        test(pull())
+        X = pull()
+        if X is not None: test(X)
