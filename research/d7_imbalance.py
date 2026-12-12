@@ -174,9 +174,10 @@ def spy_1min_at(t_hm="15:52"):
 
 
 def step2a(X):
-    ds, p1550, pclose = days(); S = spx(); p52 = spy_1min_at("15:52")
+    ds, p1550, pclose = days(); S = spx(); p52 = spy_1min_at("15:52"); p50r = spy_1min_at("15:50")   # both RAW (Alpaca)
     idx = pd.Index(ds); pc = pclose.reindex(idx); sp = S.reindex(idx); ratio = (sp / pc).shift(1)
-    s50 = p1550.reindex(idx) * ratio; s52 = pd.Series(p52).reindex(idx) * ratio
+    s50 = p1550.reindex(idx) * ratio                                    # adjusted bars x adjusted ratio (as in STEP 1)
+    s52 = s50 * (pd.Series(p52).reindex(idx) / pd.Series(p50r).reindex(idx))   # raw/raw 15:50->15:52 change
     x = pd.Series({dt.date.fromisoformat(k): v for k, v in X.items()}).reindex(idx)
     D = pd.DataFrame({"x": x, "y": sp / s52 - 1, "y50": sp / s50 - 1, "early": s52 / s50 - 1}).dropna()
     print(f"diag: days {len(idx)} x {x.notna().sum()} sp {sp.notna().sum()} s50 {s50.notna().sum()} s52 {s52.notna().sum()} rows {len(D)}; "
