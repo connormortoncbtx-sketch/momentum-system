@@ -1,306 +1,27 @@
 {
  "nav": {
-  "noon_natural": 100246.78215070067,
-  "noon_mid": 100338.21982151757,
-  "2pm_natural": 102862.45771332913,
-  "2pm_mid": 103058.89762866238,
-  "3pm_natural": 101551.89255478572,
-  "3pm_mid": 101711.17750049586,
-  "trio_natural": 101551.26065130075,
-  "trio_mid": 101699.97009326033,
-  "2pm_skip_natural": 101806.57764486806,
-  "2pm_skip_mid": 101948.6607253664,
-  "3pm_skip_natural": 100800.34609240854,
-  "3pm_skip_mid": 100916.52078627757,
-  "trio_skip_natural": 100951.2559383195,
-  "trio_skip_mid": 101067.72314105667,
-  "2pm_skipfed_natural": 101241.85060220893,
-  "2pm_skipfed_mid": 101361.27215323839,
-  "3pm_skipfed_natural": 100592.82309835663,
-  "3pm_skipfed_mid": 100679.72207994555,
-  "trio_skipfed_natural": 100695.03430633151,
-  "trio_skipfed_mid": 100794.27930076545
+  "noon_natural": 100323.06995191736,
+  "noon_mid": 100424.51069056409,
+  "2pm_natural": 102733.57105381433,
+  "2pm_mid": 102947.38790142817,
+  "3pm_natural": 101738.24027762376,
+  "3pm_mid": 101912.46392076934,
+  "trio_natural": 101596.72176565231,
+  "trio_mid": 101759.53237574494,
+  "2pm_skip_natural": 101679.01400307904,
+  "2pm_skip_mid": 101838.35227446155,
+  "3pm_skip_natural": 100985.3147274881,
+  "3pm_skip_mid": 101116.23458091362,
+  "trio_skip_natural": 100996.44845056122,
+  "trio_skip_mid": 101126.91513757627,
+  "2pm_skipfed_natural": 101114.99456340437,
+  "2pm_skipfed_mid": 101251.59925676858,
+  "3pm_skipfed_natural": 100777.41092874212,
+  "3pm_skipfed_mid": 100878.96724994176,
+  "trio_skipfed_natural": 100740.1121166893,
+  "trio_skipfed_mid": 100853.31115034259
  },
- "open": {
-  "2026-12-11": {
-   "noon": {
-    "SPY": {
-     "und": "SPY",
-     "struct": "put",
-     "entered_at": "2026-12-11T12:05:00-05:00",
-     "spot": 709.49,
-     "quote_feed": "indicative",
-     "implied_move": 3.785,
-     "width": 5,
-     "put_strikes": [
-      706,
-      701
-     ],
-     "call_strikes": null,
-     "legs": {
-      "short_put": "SPY261211P00706000",
-      "long_put": "SPY261211P00701000"
-     },
-     "quotes": {
-      "short_put": {
-       "bid": 0.73,
-       "ask": 0.74,
-       "t": "2026-12-11T17:05:00.123694+00:00"
-      },
-      "long_put": {
-       "bid": 0.26,
-       "ask": 0.27,
-       "t": "2026-12-11T17:04:59.994078+00:00"
-      }
-     },
-     "credit": {
-      "natural": 0.46,
-      "mid": 0.47
-     },
-     "range_ratio": 0.787
-    },
-    "QQQ": {
-     "und": "QQQ",
-     "struct": "put",
-     "entered_at": "2026-12-11T12:05:00-05:00",
-     "spot": 642.91,
-     "quote_feed": "indicative",
-     "implied_move": 4.375,
-     "width": 5,
-     "put_strikes": [
-      639,
-      634
-     ],
-     "call_strikes": null,
-     "legs": {
-      "short_put": "QQQ261211P00639000",
-      "long_put": "QQQ261211P00634000"
-     },
-     "quotes": {
-      "short_put": {
-       "bid": 0.91,
-       "ask": 0.96,
-       "t": "2026-12-11T17:05:01.159182+00:00"
-      },
-      "long_put": {
-       "bid": 0.32,
-       "ask": 0.33,
-       "t": "2026-12-11T17:05:01.612959+00:00"
-      }
-     },
-     "credit": {
-      "natural": 0.58,
-      "mid": 0.61
-     },
-     "range_ratio": 0.876
-    }
-   },
-   "2pm": {
-    "SPY": {
-     "und": "SPY",
-     "struct": "condor",
-     "entered_at": "2026-12-11T14:05:00-05:00",
-     "spot": 708.785,
-     "quote_feed": "indicative",
-     "implied_move": 1.95,
-     "width": 5,
-     "put_strikes": [
-      707,
-      702
-     ],
-     "call_strikes": [
-      711,
-      716
-     ],
-     "legs": {
-      "short_put": "SPY261211P00707000",
-      "long_put": "SPY261211P00702000",
-      "short_call": "SPY261211C00711000",
-      "long_call": "SPY261211C00716000"
-     },
-     "quotes": {
-      "short_put": {
-       "bid": 0.43,
-       "ask": 0.44,
-       "t": "2026-12-11T19:05:00.282388+00:00"
-      },
-      "long_put": {
-       "bid": 0.05,
-       "ask": 0.1,
-       "t": "2026-12-11T19:04:59.482046+00:00"
-      },
-      "short_call": {
-       "bid": 0.21,
-       "ask": 0.22,
-       "t": "2026-12-11T19:05:00.001672+00:00"
-      },
-      "long_call": {
-       "bid": 0.05,
-       "ask": 0.06,
-       "t": "2026-12-11T19:04:59.585336+00:00"
-      }
-     },
-     "credit": {
-      "natural": 0.48,
-      "mid": 0.52
-     },
-     "range_ratio": 0.787
-    },
-    "QQQ": {
-     "und": "QQQ",
-     "struct": "condor",
-     "entered_at": "2026-12-11T14:05:00-05:00",
-     "spot": 642.63,
-     "quote_feed": "indicative",
-     "implied_move": 2.52,
-     "width": 5,
-     "put_strikes": [
-      640,
-      635
-     ],
-     "call_strikes": [
-      645,
-      650
-     ],
-     "legs": {
-      "short_put": "QQQ261211P00640000",
-      "long_put": "QQQ261211P00635000",
-      "short_call": "QQQ261211C00645000",
-      "long_call": "QQQ261211C00650000"
-     },
-     "quotes": {
-      "short_put": {
-       "bid": 0.43,
-       "ask": 0.48,
-       "t": "2026-12-11T19:05:00.668082+00:00"
-      },
-      "long_put": {
-       "bid": 0.11,
-       "ask": 0.12,
-       "t": "2026-12-11T19:05:00.592347+00:00"
-      },
-      "short_call": {
-       "bid": 0.4,
-       "ask": 0.41,
-       "t": "2026-12-11T19:05:00.283301+00:00"
-      },
-      "long_call": {
-       "bid": 0.06,
-       "ask": 0.07,
-       "t": "2026-12-11T19:05:00.860028+00:00"
-      }
-     },
-     "credit": {
-      "natural": 0.64,
-      "mid": 0.68
-     },
-     "range_ratio": 0.876
-    }
-   },
-   "3pm": {
-    "SPY": {
-     "und": "SPY",
-     "struct": "condor",
-     "entered_at": "2026-12-11T15:05:00-05:00",
-     "spot": 706.62,
-     "quote_feed": "indicative",
-     "implied_move": 1.56,
-     "width": 5,
-     "put_strikes": [
-      705,
-      700
-     ],
-     "call_strikes": [
-      708,
-      713
-     ],
-     "legs": {
-      "short_put": "SPY261211P00705000",
-      "long_put": "SPY261211P00700000",
-      "short_call": "SPY261211C00708000",
-      "long_call": "SPY261211C00713000"
-     },
-     "quotes": {
-      "short_put": {
-       "bid": 0.27,
-       "ask": 0.28,
-       "t": "2026-12-11T20:05:00.323444+00:00"
-      },
-      "long_put": {
-       "bid": 0.05,
-       "ask": 0.06,
-       "t": "2026-12-11T20:05:00.100718+00:00"
-      },
-      "short_call": {
-       "bid": 0.29,
-       "ask": 0.3,
-       "t": "2026-12-11T20:04:59.994963+00:00"
-      },
-      "long_call": {
-       "bid": 0.04,
-       "ask": 0.05,
-       "t": "2026-12-11T20:05:00.330819+00:00"
-      }
-     },
-     "credit": {
-      "natural": 0.45,
-      "mid": 0.47
-     },
-     "range_ratio": 0.787
-    },
-    "QQQ": {
-     "und": "QQQ",
-     "struct": "condor",
-     "entered_at": "2026-12-11T15:05:00-05:00",
-     "spot": 640.46,
-     "quote_feed": "indicative",
-     "implied_move": 2.19,
-     "width": 5,
-     "put_strikes": [
-      638,
-      633
-     ],
-     "call_strikes": [
-      643,
-      648
-     ],
-     "legs": {
-      "short_put": "QQQ261211P00638000",
-      "long_put": "QQQ261211P00633000",
-      "short_call": "QQQ261211C00643000",
-      "long_call": "QQQ261211C00648000"
-     },
-     "quotes": {
-      "short_put": {
-       "bid": 0.3,
-       "ask": 0.31,
-       "t": "2026-12-11T20:05:00.810666+00:00"
-      },
-      "long_put": {
-       "bid": 0.05,
-       "ask": 0.06,
-       "t": "2026-12-11T20:05:00.890216+00:00"
-      },
-      "short_call": {
-       "bid": 0.19,
-       "ask": 0.24,
-       "t": "2026-12-11T20:05:00.401209+00:00"
-      },
-      "long_call": {
-       "bid": 0.03,
-       "ask": 0.04,
-       "t": "2026-12-11T20:05:00.405669+00:00"
-      }
-     },
-     "credit": {
-      "natural": 0.39,
-      "mid": 0.43
-     },
-     "range_ratio": 0.876
-    }
-   }
-  }
- },
+ "open": {},
  "done_days": [
   "2026-11-25",
   "2026-11-27",
@@ -310,6 +31,7 @@
   "2026-12-04",
   "2026-12-08",
   "2026-12-09",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-11"
  ]
 }
