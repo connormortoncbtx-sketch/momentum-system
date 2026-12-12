@@ -3938,3 +3938,5 @@
 {"timestamp": "2026-12-12T07:45:46.766858+00:00", "workflow": "shadow_overnight", "status": "success", "message": "Shadow overnight: 1 night(s) marked; NAV raw_1bp 102.89, raw_2bp 102.12, hedged_1bp 100.66, day_only 92.01, iwm_night 103.27", "metrics": {"raw_1bp": 102.8940027059015, "raw_2bp": 102.11544708978487, "hedged_1bp": 100.66062027196963, "day_only": 92.01139613795917, "iwm_night": 103.26887416352986}, "errors": []}
 {"timestamp": "2026-12-12T10:18:21.477582+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-12T10:18:21.479159+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected friday)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-12T10:46:34.184950+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-12T10:46:34.186527+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected friday)", "metrics": {}, "errors": []}
