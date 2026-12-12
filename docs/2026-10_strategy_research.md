@@ -3961,3 +3961,12 @@ STEP 1 (the gate, one trial): OLS y ~ X. Dev 2018-05..2023-12 sets the sign. PAS
 STEP 2 (only if STEP 1 passes; separately pre-registered then): a 3:50 ET exit/hedge rule on the condor, priced with
   real late-day quotes and spreads. If STEP 1 fails, D7 is closed and imbalance data is not bought.
 Prior: ~20-30% (imbalances are public to HFTs; the 15:50 price may already contain them).
+### D7 STEP 1 RESULT (Dec 11 2026, run 48905452591): PASS
+- dev 2018-05..2023-12: n=1413, slope t +7.32, R^2 0.037. holdout 2024-01..2026-10: n=696, slope t +6.59 (gate >= 2.0, same
+  sign: buy imbalance -> S&P rises into the close), R^2 0.059. Holdout top-20% |X| days: n=140, direction right 72.9% (gate 60%).
+- Data notes: META (FB until Jun 2022) and RTX (UTX until Apr 2020) unresolved on those dates (78 names then); half-days have
+  no 3:50 auction (dropped); a few Databento 'degraded' days left in. First run cancelled at ~Jan 2021 (too slow, cache only
+  saved on success) -> ~$24 of the $125 credit lost; v2 (8 parallel, always-save cache) finished in 34 min.
+- CAVEAT for STEP 2: y starts at the SPY 15:50:00 price. Part of the predicted move may happen in the first seconds after
+  the 15:50 publication (HFTs), which we can't capture. STEP 2 must measure from a realistic action time with 1-minute data,
+  and net of real late-day XSP spreads. Live data still costs >= $1,000/month (NYSE imbalance tier) -> not viable at current size.
