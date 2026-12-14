@@ -103,17 +103,23 @@ jobs:
             sleep $((RANDOM % 5 + 2))
           done
 
-  # Dec 9 (Connor): the same live condor for a friend's SEPARATE Alpaca account (his keys, his ntfy channel, his ledger).
-  # Runs after the main account's job finishes (natural 2-5 min stagger, so the two orders never compete). Inactive
-  # until the secrets ALPACA_FRIEND_KEY / ALPACA_FRIEND_SECRET exist; places orders only when the repo VARIABLE
-  # CONDOR_LIVE_FRIEND is "yes" (anything else = dry run). Same stake / slots / skips / tiers as the main account.
+  # Friends' SEPARATE Alpaca accounts (Dec 9, numbered Dec 14). Friend N = secrets ALPACA_FRIEND<N>_KEY /
+  # ALPACA_FRIEND<N>_SECRET / NTFY_CHANNEL_FRIEND<N>, variables CONDOR_LIVE_FRIEND<N> ("yes" = live, else dry run) and
+  # CONDOR_FLOOR_FRIEND<N> (optional, default $180). A slot with no key skips in seconds. Runs after the main account,
+  # one friend at a time (max-parallel 1), so no two orders ever compete. Same stake / slots / skips / tiers, own ledger.
+  # Add a friend beyond 3: extend the matrix list.
   live-friend:
     needs: live
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3]
     concurrency:
-      group: live-condor-friend
+      group: live-condor-friend${{ matrix.n }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -122,28 +128,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Friend's XSP condor (14:00 ET slot)
+      - name: Friend ${{ matrix.n }} XSP condor (14:00 ET slot)
         env:
-          ALPACA_LIVE_KEY: ${{ secrets.ALPACA_FRIEND_KEY }}
-          ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_FRIEND_SECRET }}
-          NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL_FRIEND }}
-          CONDOR_LIVE: ${{ vars.CONDOR_LIVE_FRIEND }}
+          ALPACA_LIVE_KEY: ${{ secrets[format('ALPACA_FRIEND{0}_KEY', matrix.n)] }}
+          ALPACA_LIVE_SECRET: ${{ secrets[format('ALPACA_FRIEND{0}_SECRET', matrix.n)] }}
+          NTFY_CHANNEL: ${{ secrets[format('NTFY_CHANNEL_FRIEND{0}', matrix.n)] }}
+          CONDOR_LIVE: ${{ vars[format('CONDOR_LIVE_FRIEND{0}', matrix.n)] }}
+          CONDOR_FLOOR: ${{ vars[format('CONDOR_FLOOR_FRIEND{0}', matrix.n)] }}
           CONDOR_STAKE_PCT: ${{ vars.CONDOR_STAKE_PCT }}
           CONDOR_MAX: ${{ vars.CONDOR_MAX }}
           CONDOR_SLOTS: ${{ vars.CONDOR_SLOTS }}
-          CONDOR_FLOOR: ${{ vars.CONDOR_FLOOR_FRIEND }}
-          CONDOR_LEDGER: data/live_condor_ledger_friend.jsonl
+          CONDOR_LEDGER: data/live_condor_ledger_friend${{ matrix.n }}.jsonl
           CONDOR_TITLE: XSP condor
           CONDOR_RECONCILE: '1'
         run: python automation/live_condor.py
       - name: Commit ledger (ratios only)
         if: always()
         run: |
+          f=data/live_condor_ledger_friend${{ matrix.n }}.jsonl
           git config user.name  "momentum-bot"
           git config user.email "momentum-bot@users.noreply.github.com"
-          [ -e data/live_condor_ledger_friend.jsonl ] && git add data/live_condor_ledger_friend.jsonl
+          [ -e $f ] && git add $f
           git diff --cached --quiet && exit 0
-          git commit -q -m "friend condor: $(date +%Y-%m-%d) ledger"
+          git commit -q -m "friend ${{ matrix.n }} condor: $(date +%Y-%m-%d) ledger"
           for attempt in 1 2 3 4 5; do
             if git pull --rebase origin main && git push; then break; fi
             git rebase --abort 2>/dev/null || true
