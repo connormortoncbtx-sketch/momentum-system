@@ -1,38 +1,6 @@
 [
   {
     "run_label": "manual_refresh",
-    "timestamp": "2026-10-05T02:48:08.156765",
-    "regime": "trending_mixed",
-    "top_5": [
-      {
-        "symbol": "AAOI",
-        "alpha_score": 0.771201,
-        "alpha_rank": 3
-      },
-      {
-        "symbol": "DNA",
-        "alpha_score": 0.817134,
-        "alpha_rank": 2
-      },
-      {
-        "symbol": "FCEL",
-        "alpha_score": 0.817709,
-        "alpha_rank": 1
-      },
-      {
-        "symbol": "QMCO",
-        "alpha_score": 0.675392,
-        "alpha_rank": 7
-      },
-      {
-        "symbol": "PGEN",
-        "alpha_score": 0.670271,
-        "alpha_rank": 8
-      }
-    ]
-  },
-  {
-    "run_label": "manual_refresh",
     "timestamp": "2026-10-05T06:51:54.245096",
     "regime": "trending_mixed",
     "top_5": [
@@ -636,6 +604,38 @@
         "symbol": "PS",
         "alpha_score": 0.826379,
         "alpha_rank": 6
+      }
+    ]
+  },
+  {
+    "run_label": "manual_refresh",
+    "timestamp": "2026-12-14T15:39:16.530137",
+    "regime": "risk_off_mild",
+    "top_5": [
+      {
+        "symbol": "EMBC",
+        "alpha_score": 1.0,
+        "alpha_rank": 1
+      },
+      {
+        "symbol": "XERS",
+        "alpha_score": 0.96717,
+        "alpha_rank": 3
+      },
+      {
+        "symbol": "GKOS",
+        "alpha_score": 0.99966,
+        "alpha_rank": 2
+      },
+      {
+        "symbol": "PS",
+        "alpha_score": 0.9063789999999999,
+        "alpha_rank": 6
+      },
+      {
+        "symbol": "DTIL",
+        "alpha_score": 0.8794169999999999,
+        "alpha_rank": 16
       }
     ]
   }
