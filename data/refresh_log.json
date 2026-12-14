@@ -1,38 +1,6 @@
 [
   {
     "run_label": "manual_refresh",
-    "timestamp": "2026-09-28T06:42:26.078788",
-    "regime": "trending_mixed",
-    "top_5": [
-      {
-        "symbol": "TMO",
-        "alpha_score": 0.015719,
-        "alpha_rank": 76
-      },
-      {
-        "symbol": "HOMB",
-        "alpha_score": 0.034564,
-        "alpha_rank": 3
-      },
-      {
-        "symbol": "EPD",
-        "alpha_score": 0.0151529999999999,
-        "alpha_rank": 90
-      },
-      {
-        "symbol": "EBC",
-        "alpha_score": 0.0146919999999999,
-        "alpha_rank": 114
-      },
-      {
-        "symbol": "KO",
-        "alpha_score": 0.015313,
-        "alpha_rank": 83
-      }
-    ]
-  },
-  {
-    "run_label": "manual_refresh",
     "timestamp": "2026-10-05T02:48:08.156765",
     "regime": "trending_mixed",
     "top_5": [
@@ -636,6 +604,38 @@
         "symbol": "XERS",
         "alpha_score": 0.9731239999999999,
         "alpha_rank": 14
+      }
+    ]
+  },
+  {
+    "run_label": "monday_morning",
+    "timestamp": "2026-12-14T11:29:14.837241",
+    "regime": "risk_off_mild",
+    "top_5": [
+      {
+        "symbol": "EMBC",
+        "alpha_score": 0.910995,
+        "alpha_rank": 1
+      },
+      {
+        "symbol": "XERS",
+        "alpha_score": 0.867505,
+        "alpha_rank": 3
+      },
+      {
+        "symbol": "GKOS",
+        "alpha_score": 0.881004,
+        "alpha_rank": 2
+      },
+      {
+        "symbol": "DTIL",
+        "alpha_score": 0.7994169999999999,
+        "alpha_rank": 15
+      },
+      {
+        "symbol": "PS",
+        "alpha_score": 0.826379,
+        "alpha_rank": 6
       }
     ]
   }
