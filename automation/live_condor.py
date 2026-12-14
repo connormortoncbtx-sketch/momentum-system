@@ -202,14 +202,38 @@ def price_condor(today):
         cs = min([k for k in allk if k > spot and ("C", k) in C and ("C", k + W) in C], key=lambda k: abs(k - tc), default=None)
         if ps is None or cs is None:
             raise RuntimeError(f"no ${W:g}-wide wings listed around 1 implied move")
-    legs = {"short_put": C[("P", ps)], "long_put": C[("P", ps - W)],
-            "short_call": C[("C", cs)], "long_call": C[("C", cs + W)]}
+    # Dec 14 (Connor): strike collisions with an earlier slot's open legs. Alpaca nets positions per contract and a
+    # multi-leg order can't PARTLY close a position (the 2pm slot was blocked when its long 702 put landed on the 1pm
+    # slot's short 702 put, x2 vs 1 held). Fix, always placeable and keeping the $-wing payoff of the backtest:
+    #   - a LONG wing on a strike we're SHORT  -> cap this slot's contracts at the held short (the leg then FULLY
+    #     closes it: buy_to_close, proven Dec 1); see max_qty below;
+    #   - a SHORT strike on a strike we're LONG -> move that side (short + wing) one strike further out.
+    held = open_option_positions(); g = min(gaps) if gaps else 1.0; notes = []
+    sh = lambda t, k: held.get(C.get((t, k)), 0.0)
+    for _ in range(3):
+        if sh("P", ps) > 0 and ("P", ps - g) in C and ("P", ps - g - W) in C:
+            notes.append(f"put side moved out from {ps:g} (held long)"); ps -= g
+        else:
+            break
+    for _ in range(3):
+        if sh("C", cs) > 0 and ("C", cs + g) in C and ("C", cs + g + W) in C:
+            notes.append(f"call side moved out from {cs:g} (held long)"); cs += g
+        else:
+            break
+    Wp, Wc = W, W
+    caps = [-sh("P", ps - W)] if sh("P", ps - W) < 0 else []
+    caps += [-sh("C", cs + W)] if sh("C", cs + W) < 0 else []
+    max_qty = int(min(caps)) if caps else None
+    if caps:
+        notes.append(f"wing lands on an earlier short -> at most {max_qty} contract(s) so that leg fully closes it")
+    legs = {"short_put": C[("P", ps)], "long_put": C[("P", ps - Wp)],
+            "short_call": C[("C", cs)], "long_call": C[("C", cs + Wc)]}
     lq, feed2 = option_quotes(list(legs.values()))
     b = lambda n: lq[legs[n]][0]; a = lambda n: lq[legs[n]][1]
     natural = b("short_put") + b("short_call") - a("long_put") - a("long_call")
     midc = sum((1 if n.startswith("short") else -1) * (lq[legs[n]][0] + lq[legs[n]][1]) / 2 for n in legs)
     return dict(spot=round(spot, 2), move=round(move, 3), ps=ps, cs=cs, legs=legs, natural=round(natural, 2),
-                mid=round(midc, 2), feed=feed2, wing=W)
+                mid=round(midc, 2), feed=feed2, wing=W, wp=Wp, wc=Wc, risk_w=max(Wp, Wc), notes=notes, max_qty=max_qty)
 
 
 # ------------------------------------------------------------------ orders
@@ -402,14 +426,16 @@ def main():
     except Exception as ex:
         row["status"] = f"error: {str(ex)[:160]}"
         _finish(row); notify_alert(TITLE, f"{mode}: could not price today's condor: {ex}"); return
-    W = e["wing"]; row["wing"] = W; row["wing_tier"] = tier
+    W = e["wing"]; WR = e["risk_w"]; row["wing"] = WR; row["wing_tier"] = tier   # wing = widest side (risk per contract)
+    if e["notes"]:
+        row["collision"] = True                       # details (strikes, contract cap) go to the phone only
     if tier_note:
         notify_success(TITLE, f"Tier change: {tier_note}")
     row.update(credit_frac_natural=round(e["natural"] / W, 3), credit_frac_mid=round(e["mid"] / W, 3), feed=e["feed"])
     pct = float(os.environ.get("CONDOR_STAKE_PCT") or 0) / 100 / len(slots)
     too_small = False
-    ml = (W - e["mid"]) * 100                          # max loss per contract at the mid credit (real fills ~ mid)
-    bad_ml = not (0.40 * W * 100 <= ml <= 0.98 * W * 100)
+    ml = (WR - e["mid"]) * 100                         # max loss per contract at the mid credit (real fills ~ mid)
+    bad_ml = not (0.40 * WR * 100 <= ml <= 0.98 * WR * 100)
     if pct > 0 and not bad_ml:
         cap = tiers.contract_cap(eq)
         want = int(pct * eq // ml)
@@ -419,12 +445,16 @@ def main():
         qty = min(want, cap)
         sizing_note = (f"; stake {pct * 100:.0f}% of ${eq:,.0f} / ${ml:,.0f} max loss = {want} contract(s)"
                        + (f", CAPPED at {cap} (the cap grows with the account: equity / $250)" if want > cap else ""))
-    plan = (f"XSP {e['spot']:.2f}, implied move {e['move']:.2f}; sell {e['ps']:g}/{e['cs']:g}, buy {e['ps'] - W:g}/"
-            f"{e['cs'] + W:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(W - e['mid']) * 100 * qty:,.0f} at mid; "
+        if e.get("max_qty") is not None and qty > e["max_qty"]:
+            sizing_note += f", collision cap {e['max_qty']}"
+            qty = max(1, e["max_qty"])
+    plan = (f"XSP {e['spot']:.2f}, implied move {e['move']:.2f}; sell {e['ps']:g}/{e['cs']:g}, buy {e['ps'] - e['wp']:g}/"
+            f"{e['cs'] + e['wc']:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(WR - e['mid']) * 100 * qty:,.0f} at mid; "
+            + (f"strike collision with the earlier slot: {'; '.join(e['notes'])}; " if e["notes"] else "") +
             f"SPY range so far {('%.2f' % rr) if rr is not None else 'n/a'}x its 20-day mean (skip >= {RANGE_CUT})" + sizing_note)
     acct = api("GET", "/v2/account")
     obp = float(acct.get("options_buying_power") or 0)
-    need = (W - max(e["mid"] - MAX_GIVE, 0)) * 100 * qty
+    need = (WR - max(e["mid"] - MAX_GIVE, 0)) * 100 * qty
     if bad_ml:
         row["status"] = "skipped: max loss per contract looks wrong (bad quotes?)"
     elif too_small:
