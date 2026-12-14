@@ -7,7 +7,7 @@ live account"; 1 contract; dry run Wed Nov 25, live from Mon Nov 30).
 Trade (the 2pm afternoon condor of docs/2026-10_strategy_research.md, small-account form):
   underlying  XSP (mini-SPX): European, CASH-settled -> no early exercise, no assignment, no overnight shares, so the
               loss is capped at width - credit (the "account goes negative" path of SPY options does not exist)
-  entry       14:00-14:30 ET, same-day expiry (XSP has daily expiries), held to expiry (no stop: hold ~= stop in the
+  entry       slots 13:58-14:30 and 14:58-15:20 ET (CONDOR_SLOTS), same-day expiry (XSP has daily expiries), held to expiry (no stop: hold ~= stop in the
               backtest, and a cash-settled hold avoids paying the spread twice)
   strikes     shorts at the listed strike nearest 1 implied move out (ATM straddle mid at entry; nearest since Dec 3), long wings $1 further out
   skip        on scheduled 2pm-ET Fed releases (FOMC decision and minutes days, automation/fed_calendar.py; Connor,
@@ -19,7 +19,7 @@ Trade (the 2pm afternoon condor of docs/2026-10_strategy_research.md, small-acco
               top ~10% of days by 2pm: kept 100-118% of the P&L, removed ~1/3 of max-loss trades)
               and when the natural credit is < $0.05 (nothing to sell)
   size        CONDOR_STAKE_PCT (e.g. 30): contracts = floor(pct x equity / today's max loss per contract), at least 1,
-              at most CONDOR_MAX (default 5; a ceiling while the live record is short); skipped if the max loss per
+              at most the contract cap (automation/tiers.py: max(CONDOR_MAX, equity/$250)); skipped if the max loss per
               contract is outside 40-98% of the width (bad quotes). Without CONDOR_STAKE_PCT: CONDOR_CONTRACTS (default 1).
               Skipped if options buying power can't cover it.
   order       one 4-leg limit at the mid credit, stepping $0.01 toward the live natural every 45 s, never past natural
@@ -305,6 +305,11 @@ def work_order(e, qty):
         st = cancel(o["id"])
         if st.get("status") == "filled":
             return "filled", credit_of(st), steps
+        # Dec 14 audit: with 2+ contracts a multi-leg order can PARTLY fill before the cancel lands. Re-placing the
+        # full size would then over-trade (e.g. 1 filled + 2 more). Keep the partial position and stop.
+        if float(st.get("filled_qty") or 0) > 0:
+            e["partial"] = f"{float(st['filled_qty']):g} of {qty}"   # phone only (public ledger: no quantities)
+            return "filled", credit_of(st), steps
         steps += 1
         try:
             q, _ = option_quotes(list(e["legs"].values()))
@@ -337,8 +342,17 @@ def reconcile(today, notify):
         d0 = dt.date.fromisoformat(r["date"]); tag = UND + d0.strftime("%y%m%d")
         acts, fees = [], 0.0
         for t in ("FILL", "OPEXP", "OPASN", "OPEXC", "OPCSH"):
-            acts += api("GET", f"/v2/account/activities/{t}", after=(d0 - dt.timedelta(days=1)).isoformat(),
-                        until=(d0 + dt.timedelta(days=5)).isoformat(), page_size=100)
+            # Dec 14 audit: page through (100 per page, newest first) -- the stock book's fills in the same window
+            # could otherwise push the condor's trade-day fills off the first page.
+            tok = None
+            for _ in range(20):
+                qp = dict(after=(d0 - dt.timedelta(days=1)).isoformat(), until=(d0 + dt.timedelta(days=5)).isoformat(),
+                          page_size=100, **({"page_token": tok} if tok else {}))
+                page = api("GET", f"/v2/account/activities/{t}", **qp) or []
+                acts += page
+                if len(page) < 100:
+                    break
+                tok = page[-1].get("id")
         for a in api("GET", "/v2/account/activities/FEE", date=r["date"]):
             if any(w in str(a.get("description", "")) for w in ("OCC", "Index Contract")):
                 fees += float(a.get("net_amount") or 0)
@@ -478,6 +492,9 @@ def main():
         try:
             status, credit, steps = work_order(e, qty)
             row.update(status=status, steps=steps, credit_frac=round(credit / W, 3) if credit else None)
+            if e.get("partial"):
+                row["partial"] = True
+                plan += f"\nPARTIAL FILL: {e['partial']} contracts filled before the cancel; kept, not re-placed"
             if credit is not None and credit <= 0:
                 notify_alert(TITLE, f"filled at a DEBIT ({credit}) -- check the account now")
             plan += f"\nRESULT: {status}" + (f" at credit {credit:.2f} after {steps} steps" if credit else "")
