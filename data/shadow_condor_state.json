@@ -10,7 +10,112 @@
   "combo_mid": 96777.1734136304,
   "combo_vwap1c": 98597.62240889901
  },
- "open": {},
+ "open": {
+  "2026-12-15": {
+   "SPY": {
+    "und": "SPY",
+    "date": "2026-12-15",
+    "entered_at": "2026-12-15T10:01:15-05:00",
+    "spot": 698.53,
+    "spot_feed": "iex",
+    "quote_feed": "indicative",
+    "implied_move": 4.85,
+    "width": 5,
+    "put_strikes": [
+     694,
+     689
+    ],
+    "call_strikes": [
+     703,
+     708
+    ],
+    "legs": {
+     "short_put": "SPY261215P00694000",
+     "long_put": "SPY261215P00689000",
+     "short_call": "SPY261215C00703000",
+     "long_call": "SPY261215C00708000"
+    },
+    "quotes": {
+     "short_put": {
+      "bid": 0.97,
+      "ask": 0.99,
+      "t": "2026-12-15T15:01:16.981796+00:00"
+     },
+     "long_put": {
+      "bid": 0.36,
+      "ask": 0.37,
+      "t": "2026-12-15T15:01:16.810468+00:00"
+     },
+     "short_call": {
+      "bid": 0.69,
+      "ask": 0.7,
+      "t": "2026-12-15T15:01:16.465135+00:00"
+     },
+     "long_call": {
+      "bid": 0.14,
+      "ask": 0.15,
+      "t": "2026-12-15T15:01:16.924461+00:00"
+     }
+    },
+    "credit": {
+     "natural": 1.14,
+     "mid": 1.165
+    },
+    "leg_spread_avg": 0.0125
+   },
+   "QQQ": {
+    "und": "QQQ",
+    "date": "2026-12-15",
+    "entered_at": "2026-12-15T10:01:15-05:00",
+    "spot": 634.97,
+    "spot_feed": "iex",
+    "quote_feed": "indicative",
+    "implied_move": 5.875,
+    "width": 5,
+    "put_strikes": [
+     629,
+     624
+    ],
+    "call_strikes": [
+     641,
+     646
+    ],
+    "legs": {
+     "short_put": "QQQ261215P00629000",
+     "long_put": "QQQ261215P00624000",
+     "short_call": "QQQ261215C00641000",
+     "long_call": "QQQ261215C00646000"
+    },
+    "quotes": {
+     "short_put": {
+      "bid": 1.07,
+      "ask": 1.08,
+      "t": "2026-12-15T15:01:16.965125+00:00"
+     },
+     "long_put": {
+      "bid": 0.46,
+      "ask": 0.47,
+      "t": "2026-12-15T15:01:16.647836+00:00"
+     },
+     "short_call": {
+      "bid": 0.74,
+      "ask": 0.75,
+      "t": "2026-12-15T15:01:16.460137+00:00"
+     },
+     "long_call": {
+      "bid": 0.19,
+      "ask": 0.2,
+      "t": "2026-12-15T15:01:17.265494+00:00"
+     }
+    },
+    "credit": {
+     "natural": 1.14,
+     "mid": 1.16
+    },
+    "leg_spread_avg": 0.01
+   }
+  }
+ },
  "done_days": [
   "2026-10-20",
   "2026-10-21",
