@@ -4007,3 +4007,4 @@
 {"timestamp": "2026-12-15T07:31:53.982414+00:00", "workflow": "weekend_refresh", "status": "success", "message": "Refresh complete (manual_refresh)", "metrics": {"run_label": "manual_refresh", "symbols": 2479, "regime": "risk_off_mild", "top_pick": "XERS", "top_score": 1.0}, "errors": []}
 {"timestamp": "2026-12-15T08:10:08.783133+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Starting weekend refresh (manual_refresh)", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-15T08:10:08.784966+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Skipped: manual_refresh already ran today (2026-12-15)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-15T10:20:28.176116+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 63 judged-eligible, new long 2, new short 30, open trades 469, diversified-book NAV 80.66", "metrics": {}, "errors": []}
