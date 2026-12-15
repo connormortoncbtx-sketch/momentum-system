@@ -4028,3 +4028,6 @@
 {"timestamp": "2026-12-15T20:37:39.986178+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 18 judged-eligible, new long 1, new short 5, open trades 448, diversified-book NAV 80.54", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-15T20:46:45.816045+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=entry", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-15T20:46:45.818330+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not entry day (expected monday)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-15T20:02:05.890754+00:00", "workflow": "alpaca_monitor", "status": "info", "message": "Starting monitor (duration=68min, mode=PAPER)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-15T20:02:07.299058+00:00", "workflow": "alpaca_monitor", "status": "success", "message": "Adopted existing trail and marked phase=2 for DFTX", "metrics": {"symbol": "DFTX", "trail_order_id": "fe98041c-dae1-47a7-8f6f-9c9dc245d962"}, "errors": []}
+{"timestamp": "2026-12-15T21:10:15.046305+00:00", "workflow": "alpaca_monitor", "status": "success", "message": "Session: 1 upgrades, 0 stops placed", "metrics": {"polls": 68, "upgrades": 1, "stops_placed": 0, "poll_errors": 0}, "errors": []}
