@@ -373,7 +373,10 @@ def main():
     marks = [dt.datetime.combine(now.date(), dt.time(h, m), ET) for h in range(10, 16) for m in (0, 15, 30, 45)]
     marks = [m for m in marks if FIRST <= m.time() <= LAST]
     shadow = [dt.datetime.combine(now.date(), t, ET) for t in SHADOW_AT]
-    extra = [dt.datetime.combine(now.date(), dt.time(15, 55), ET)]
+    # Dec 15 (Connor): later-entry test (pre-registered for the Feb-Mar review as C8) -- does entering after the
+    # top-of-hour jolt (+20% bigger first 5-minute bar after 14:00 / 15:00 ET) raise net return? Extra full-chain
+    # marks at :05 and :10 past each live slot, so the counterfactual can price :58 vs :05 vs :10 on the same day.
+    extra = [dt.datetime.combine(now.date(), dt.time(h, m), ET) for h, m in ((14, 5), (14, 10), (15, 5), (15, 10), (15, 55))]
     events = sorted([(m, "snap") for m in marks] + [(s, "shadow") for s in shadow] + [(e, "strikes") for e in extra])
     done, total = 0, 0
     oi = save_oi(now.date())

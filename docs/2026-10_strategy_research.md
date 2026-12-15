@@ -3985,3 +3985,11 @@ STEP 2b (only if 2a passes, separately pre-registered): exit/hedge economics wit
   only ~$0.10 is left -- less than the cost of closing even one side of the condor. The imbalance is real information,
   but the market prices it within ~2 minutes. Not usable without co-located speed; imbalance data will not be bought.
 - Total Databento spend ~ $100 of the $125 free credit (incl. ~$24 lost on the cancelled first run). No further spend.
+
+## C8 — later entry, after the top-of-hour jolt (PRE-REGISTERED Dec 15 2026, forward data only)
+Observation (SPY 5-min bars 2018-26, Fed days excluded): the first 5-minute bar after 14:00 and 15:00 ET moves ~1.2x a
+typical afternoon bar (the last 10 minutes ~1.75x); our entries are at 13:58 / 14:58 ET, just before it.
+Data: chain_logger strikes snapshots at 14:00/14:05/14:10 and 15:00/15:05/15:10 ET from Dec 15 2026 (no history at 5 min).
+Test (Feb-Mar review, counterfactual on the logged chains, live fill model, same strike/size rules): mean return on risk
+and growth per slot for :00 vs :05 vs :10 entries. Adopt a later entry only if it beats :00 on BOTH mean return on risk
+and win rate, in both slots, with >= 40 paired days. Expected: little difference (one bar ~1% of the remaining variance).
