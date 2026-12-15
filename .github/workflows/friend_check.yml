@@ -1,0 +1,23 @@
+name: Probe - friend condor readiness (read-only)
+# Dec 15: confirms friend N's keys, options level and funding. Public log: yes/no only. Details to HIS ntfy channel.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: friend slot number
+        default: '1'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          N: ${{ inputs.n }}
+          KL: ${{ secrets[format('ALPACA_FRIEND{0}_KEY', inputs.n)] }}
+          SL: ${{ secrets[format('ALPACA_FRIEND{0}_SECRET', inputs.n)] }}
+          NTFY_CHANNEL: ${{ secrets[format('NTFY_CHANNEL_FRIEND{0}', inputs.n)] }}
+          LIVE: ${{ vars[format('CONDOR_LIVE_FRIEND{0}', inputs.n)] }}
+        run: python automation/probes/friend_check.py
