@@ -12,7 +12,22 @@ def get(p, **q):
 try:
     a = get("/v2/account")
 except Exception as e:
-    print(f"::error::friend {n}: the keys were rejected by the LIVE API ({str(e)[:80]}) -- paper keys, a typo, or a regenerated secret?"); sys.exit(1)
+    # diagnose without revealing the keys: whitespace, key type (live keys start AK, paper keys PK), paper endpoint
+    print(f"::error::friend {n}: the keys were rejected by the LIVE API ({str(e)[:60]})")
+    print(f"::notice::friend {n}: key id has surrounding spaces/newlines: {K != K.strip()}; secret has them: {S != S.strip()}")
+    print(f"::notice::friend {n}: key id type: {'LIVE (AK...)' if K.strip().startswith('AK') else 'PAPER (PK...)' if K.strip().startswith('PK') else 'unrecognised prefix'}; key id length {len(K.strip())}, secret length {len(S.strip())}")
+    try:
+        r = urllib.request.urlopen(urllib.request.Request("https://paper-api.alpaca.markets/v2/account",
+                                   headers={"APCA-API-KEY-ID": K.strip(), "APCA-API-SECRET-KEY": S.strip()}), timeout=30)
+        print(f"::notice::friend {n}: these keys WORK on the PAPER API -> they're paper keys; generate keys on the LIVE dashboard")
+    except Exception:
+        try:
+            urllib.request.urlopen(urllib.request.Request("https://api.alpaca.markets/v2/account",
+                                   headers={"APCA-API-KEY-ID": K.strip(), "APCA-API-SECRET-KEY": S.strip()}), timeout=30)
+            print(f"::notice::friend {n}: keys WORK once spaces are trimmed -> re-enter the secrets without spaces/newlines")
+        except Exception:
+            print(f"::notice::friend {n}: rejected by paper and live -> key/secret mismatch or regenerated; generate a fresh live pair")
+    sys.exit(1)
 eq = float(a.get("equity") or 0)
 lvl = int(a.get("options_trading_level") or 0); appr = int(a.get("options_approved_level") or 0)
 obp = float(a.get("options_buying_power") or 0)
