@@ -20,4 +20,6 @@ jobs:
           SL: ${{ secrets[format('ALPACA_FRIEND{0}_SECRET', inputs.n)] }}
           NTFY_CHANNEL: ${{ secrets[format('NTFY_CHANNEL_FRIEND{0}', inputs.n)] }}
           LIVE: ${{ vars[format('CONDOR_LIVE_FRIEND{0}', inputs.n)] }}
+          REF_K: ${{ secrets.ALPACA_LIVE_KEY }}
+          REF_S: ${{ secrets.ALPACA_LIVE_SECRET }}
         run: python automation/probes/friend_check.py

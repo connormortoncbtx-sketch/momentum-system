@@ -16,6 +16,9 @@ except Exception as e:
     print(f"::error::friend {n}: the keys were rejected by the LIVE API ({str(e)[:60]})")
     print(f"::notice::friend {n}: key id has surrounding spaces/newlines: {K != K.strip()}; secret has them: {S != S.strip()}")
     print(f"::notice::friend {n}: key id type: {'LIVE (AK...)' if K.strip().startswith('AK') else 'PAPER (PK...)' if K.strip().startswith('PK') else 'unrecognised prefix'}; key id length {len(K.strip())}, secret length {len(S.strip())}")
+    rk, rs = os.environ.get("REF_K", "").strip(), os.environ.get("REF_S", "").strip()
+    if rk:
+        print(f"::notice::friend {n}: for comparison, the MAIN account's working live pair has key id length {len(rk)}, secret length {len(rs)}")
     try:
         r = urllib.request.urlopen(urllib.request.Request("https://paper-api.alpaca.markets/v2/account",
                                    headers={"APCA-API-KEY-ID": K.strip(), "APCA-API-SECRET-KEY": S.strip()}), timeout=30)
