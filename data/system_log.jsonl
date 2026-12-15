@@ -4031,3 +4031,5 @@
 {"timestamp": "2026-12-15T20:02:05.890754+00:00", "workflow": "alpaca_monitor", "status": "info", "message": "Starting monitor (duration=68min, mode=PAPER)", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-15T20:02:07.299058+00:00", "workflow": "alpaca_monitor", "status": "success", "message": "Adopted existing trail and marked phase=2 for DFTX", "metrics": {"symbol": "DFTX", "trail_order_id": "fe98041c-dae1-47a7-8f6f-9c9dc245d962"}, "errors": []}
 {"timestamp": "2026-12-15T21:10:15.046305+00:00", "workflow": "alpaca_monitor", "status": "success", "message": "Session: 1 upgrades, 0 stops placed", "metrics": {"polls": 68, "upgrades": 1, "stops_placed": 0, "poll_errors": 0}, "errors": []}
+{"timestamp": "2026-12-15T21:11:47.638435+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=place_stops", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-15T21:11:48.037119+00:00", "workflow": "alpaca_trader", "status": "error", "message": "place_stops: 0 placed, 0 adopted, 8 skipped, 1 failed", "metrics": {"placed": 0, "adopted": 0, "skipped": 8, "failed": 1}, "errors": []}
