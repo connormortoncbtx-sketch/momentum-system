@@ -30,3 +30,4 @@
 {"date": "2026-12-14", "mode": "yes", "slot": 15, "range_ratio": 0.987, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.55, "credit_frac_mid": 0.58, "feed": "live-key/indicative", "status": "error: leg long_put would partly close an earlier short (1 < 2)"}
 {"date": "2026-12-14", "ror": -1.0, "events": ["OPASN", "OPCSH", "OPEXC", "OPEXP"]}
 {"date": "2026-12-15", "mode": "yes", "slot": 14, "range_ratio": 0.837, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.24, "credit_frac_mid": 0.28, "feed": "live-key/indicative", "status": "filled", "steps": 0, "credit_frac": 0.35}
+{"date": "2026-12-15", "mode": "yes", "slot": 15, "range_ratio": 0.844, "wing": 1.0, "wing_tier": 1, "collision": true, "credit_frac_natural": 0.33, "credit_frac_mid": 0.53, "feed": "live-key/indicative", "status": "no fill (stopped $0.05 below the mid)", "steps": 6, "credit_frac": null}
