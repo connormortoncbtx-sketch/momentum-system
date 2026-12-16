@@ -4042,3 +4042,5 @@
 {"timestamp": "2026-12-16T09:29:48.989678+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=place_stops", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-16T09:29:49.424003+00:00", "workflow": "alpaca_trader", "status": "error", "message": "place_stops: 0 placed, 0 adopted, 8 skipped, 1 failed", "metrics": {"placed": 0, "adopted": 0, "skipped": 8, "failed": 1}, "errors": []}
 {"timestamp": "2026-12-16T12:41:13.796368+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 10 judged-eligible, new long 0, new short 5, open trades 461, diversified-book NAV 80.54", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-16T20:02:04.514544+00:00", "workflow": "alpaca_monitor", "status": "info", "message": "Starting monitor (duration=68min, mode=PAPER)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-16T21:10:10.690650+00:00", "workflow": "alpaca_monitor", "status": "info", "message": "Session quiet: 68 polls, no phase transitions", "metrics": {"polls": 68, "upgrades": 0, "stops_placed": 0, "poll_errors": 0}, "errors": []}
