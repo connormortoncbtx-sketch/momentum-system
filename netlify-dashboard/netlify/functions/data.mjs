@@ -205,27 +205,60 @@ async function main(env, fetchFn = fetch) {
     const best = Math.max(...pl), worst = Math.min(...pl);
     const top = grid.filter((s, i) => pl[i] >= best - 0.01);
     const be = grid.filter((s, i) => i > 0 && (pl[i - 1] < 0) !== (pl[i] < 0));
-    // win odds now + history since the first entry (history: SPY minute bars scaled to XSP, remaining move scaled by
-    // sqrt(time left) from today's straddle -- an approximation; the latest point is exact)
+    // Win odds now + history since the first entry. History (Dec 16 fix): the position is rebuilt minute by minute from
+    // the actual fills (legs + credit held AT that time), and the expected move is anchored to the real ATM straddle
+    // (1-minute option bars) at each entry, decaying with sqrt(time left). The latest point uses live quotes.
     let odds_now = null, odds_hist = [], spy_bar_asof = null;
+    const legsAt = (iso) => {                      // position and credit (net of fees) held at time iso
+      const m = new Map(); let cr = 0;
+      for (const f of xf) {
+        if (f.transaction_time > iso) continue;
+        const sym = String(f.symbol), t = sym[tag.length], k = +sym.slice(-8) / 1000, sg = String(f.side).startsWith("sell") ? -1 : 1;
+        m.set(t + k, { t, k, q: (m.get(t + k)?.q || 0) + sg * +f.qty });
+        cr += -sg * +f.price * +f.qty * 100 - FEE_PER_LEG * +f.qty;
+      }
+      return { legs: [...m.values()].filter((l) => Math.abs(l.q) > 1e-9), credit: cr };
+    };
+    const gridFor = (L) => { const g = []; const lo = Math.min(...L.map((l) => l.k)) - 3, hi = Math.max(...L.map((l) => l.k)) + 3;
+      for (let x = lo; x <= hi + 1e-9; x += 0.01) g.push(+x.toFixed(2)); return g; };
     if (xsp != null && strad) {
-      const now = new Date(), mlNow = minsToClose(now), sdNow = sdFromStraddle(xsp, atmK, strad);
+      const qTime = quote_asof ? new Date(quote_asof) : new Date();
+      const sdNow = sdFromStraddle(xsp, atmK, strad);
       odds_now = odds(xsp, sdNow, grid, pl);
       try {
         if (entry) {
           const sb = await get(DATA, "/v2/stocks/SPY/bars", { timeframe: "1Min", start: entry, limit: 1000, feed: "iex", adjustment: "raw" });
           const bars = sb.bars || [];
-          if (bars.length) spy_bar_asof = bars[bars.length - 1].t;
           if (bars.length) {
+            spy_bar_asof = bars[bars.length - 1].t;
             const ratio = xsp / bars[bars.length - 1].c;
+            // anchors: the ATM straddle at each entry (distinct fill minutes), from 1-minute option bars
+            const entries = [...new Set(xf.map((f) => String(f.transaction_time).slice(0, 16)))].sort();
+            const anchors = [];
+            for (const em of entries) {
+              const b0 = bars.find((b) => b.t.slice(0, 16) >= em) || bars[0];
+              const x0 = b0.c * ratio, K0 = Math.round(x0);
+              const ymd = today.slice(2).replaceAll("-", ""), ks = String(Math.round(K0 * 1000)).padStart(8, "0");
+              const cs = `XSP${ymd}C${ks}`, ps = `XSP${ymd}P${ks}`;
+              try {
+                const ob = await get(DATA, "/v1beta1/options/bars", { symbols: `${cs},${ps}`, timeframe: "1Min", start: em + ":00Z", limit: 20 });
+                const c0 = ob.bars?.[cs]?.[0]?.c, p0 = ob.bars?.[ps]?.[0]?.c;
+                if (c0 && p0) anchors.push({ t: em, sd: sdFromStraddle(x0, K0, c0 + p0), ml: minsToClose(new Date(em + ":00Z")) });
+              } catch { /* no bars */ }
+            }
+            if (!anchors.length) anchors.push({ t: entries[0], sd: sdNow, ml: Math.max(1, minsToClose(qTime)) });
             odds_hist = bars.map((b) => {
-              const t = new Date(b.t), sd = sdNow * Math.sqrt(minsToClose(t) / mlNow);
-              return { t: etTime(t.getTime() / 1000), p: odds(b.c * ratio, sd, grid, pl).win };
-            });
+              const t = new Date(b.t), A = anchors.filter((a) => a.t <= b.t.slice(0, 16)).pop() || anchors[0];
+              const sd = A.sd * Math.sqrt(minsToClose(t) / A.ml);
+              const P = legsAt(new Date(t.getTime() + 60000).toISOString());
+              if (!P.legs.length) return null;
+              const g = gridFor(P.legs), pp = g.map((x) => condorPnlAt(x, P.legs, P.credit));
+              return { t: etTime(t.getTime() / 1000), p: odds(b.c * ratio, sd, g, pp).win };
+            }).filter(Boolean);
           }
         }
       } catch { /* history optional */ }
-      odds_hist.push({ t: etTime(Date.now() / 1000), p: odds_now.win, now: true });
+      odds_hist.push({ t: etTime(qTime.getTime() / 1000), p: odds_now.win, now: true });
     }
     condor = { quote_asof, spy_bar_asof, odds_now, odds_hist, legs, credit, xsp, pnl_now: xsp != null ? condorPnlAt(xsp, legs, credit) : null, mark: legs.reduce((s, l) => s + l.mv, 0) + credit,
                best, worst, best_lo: top[0], best_hi: top[top.length - 1], breakevens: be };

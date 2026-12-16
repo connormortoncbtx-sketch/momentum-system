@@ -36,6 +36,7 @@
   .bar { height:8px; border-radius:4px; overflow:hidden; display:flex; background:var(--line); margin:8px 0 6px; }
   .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--mute); }
   .err { color:var(--down); margin-top:10px; font-size:13px; }
+.chart canvas{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -217,9 +218,9 @@ function render() {
     if (c.odds_now && c.odds_hist?.length) {
       const H = c.odds_hist;
       ochart = new Chart($("och"), { type: "line", data: { labels: H.map((h) => h.t),
-        datasets: [{ data: H.map((h) => Math.round(h.p * 1000) / 10), borderColor: "#6aa8ff", borderWidth: 2, pointRadius: H.map((h) => (h.now ? 3 : 0)),
+        datasets: [{ label: "Win odds", data: H.map((h) => Math.round(h.p * 1000) / 10), borderColor: "#6aa8ff", borderWidth: 2, pointRadius: H.map((h) => (h.now ? 3 : 0)),
                      fill: { target: { value: 50 }, above: "rgba(60,207,145,0.15)", below: "rgba(255,107,107,0.15)" }, tension: 0.2 }] },
-        options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { mode: "index", intersect: false } },
           scales: { x: { ticks: { color: "#8a96a3", maxTicksLimit: 6, maxRotation: 0 }, grid: { display: false } },
                     y: { min: 0, max: 100, ticks: { color: "#8a96a3", stepSize: 25, callback: (v) => v + "%" }, grid: { color: "#232a32" } } } } });
     }
@@ -237,7 +238,7 @@ function render() {
     const last = rr.slice(-30);
     rchart = new Chart($("rch"), { type: "bar", data: { labels: last.map((r) => r.d.slice(5)),
       datasets: [{ data: last.map((r) => r.ror * 100), backgroundColor: last.map((r) => (r.ror >= 0 ? "#3ccf91" : "#ff6b6b")) }] },
-      options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { mode: "index", intersect: false } },
         scales: { x: { ticks: { color: "#8a96a3", maxRotation: 0, autoSkip: true } , grid: { display: false } },
                   y: { ticks: { color: "#8a96a3", callback: (v) => v + "%" }, grid: { color: "#232a32" } } } } });
   }
