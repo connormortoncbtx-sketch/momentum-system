@@ -179,7 +179,90 @@ def report():
     return lines
 
 
+# ---- structure variants (PRE-REGISTERED Dec 16 2026, docs/2026-10_strategy_research.md "S1/S2"), priced next to the
+# live rule on the same logged chains, same fill model, same settlement; ratios only -> counterfactual_variants.jsonl
+VOUT = os.path.join(ROOT, "data", "counterfactual_variants.jsonl")
+
+
+def price_legs(quotes, ps, pw, cs, cw):
+    """credit (natural, mid) and the widest side for a put spread ps/pw + call spread cs/cw (pw < ps <= cs < cw)."""
+    need = [("P", ps), ("P", pw), ("C", cs), ("C", cw)]
+    if not all(k in quotes and quotes[k][1] > 0 for k in need):
+        return None
+    b = lambda t, x: quotes[(t, x)][0]; a = lambda t, x: quotes[(t, x)][1]; m = lambda t, x: sum(quotes[(t, x)]) / 2
+    return dict(nat=b("P", ps) + b("C", cs) - a("P", pw) - a("C", cw), mid=m("P", ps) + m("C", cs) - m("P", pw) - m("C", cw),
+                width=max(ps - pw, cw - cs))
+
+
+def variants(quotes, k):
+    """S1 iron butterfly and S2 skewed-up condor for one slot's chain (None if the chain can't price them)."""
+    c = condor(quotes, k)
+    if not c:
+        return {}
+    mid = {key: (b + a) / 2 for key, (b, a) in quotes.items() if a > 0}
+    spot, W = c["spot"], c["W"]
+    strikes = sorted({x for (_, x) in quotes})
+    atm = min((x for x in strikes if ("C", x) in mid and ("P", x) in mid), key=lambda x: abs(x - spot))
+    move = mid[("C", atm)] + mid[("P", atm)]
+    near = lambda t, target, cond: min((x for x in strikes if (t, x) in quotes and cond(x)), key=lambda x: abs(x - target), default=None)
+    out = {}
+    pw = near("P", spot - move, lambda x: x < atm); cw = near("C", spot + move, lambda x: x > atm)       # S1
+    if pw is not None and cw is not None:
+        out["iron_fly"] = dict(ps=atm, pw=pw, cs=atm, cw=cw)
+    ps = near("P", spot - 0.75 * k * move, lambda x: x < spot); cs = near("C", spot + 1.25 * k * move, lambda x: x > spot)   # S2
+    if ps is not None and cs is not None:
+        out["skew_up"] = dict(ps=ps, pw=ps - W, cs=cs, cw=cs + W)
+    out["live_rule"] = dict(ps=c["ps"], pw=c["ps"] - W, cs=c["cs"], cw=c["cs"] + W)
+    return out
+
+
+def run_variants():
+    live = live_rows(); alpha = alpha_by_slot(live)
+    done = {(r["date"], r["slot"], r["variant"]) for r in map(json.loads, open(VOUT))} if os.path.exists(VOUT) else set()
+    spx = None; new = []
+    for f in sorted(x for x in os.listdir(LOG) if x.startswith("strikes_")):
+        d = f[8:18]
+        if all((d, cfg["slot"], v) in done for cfg in SLOTS.values() for v in ("iron_fly", "skew_up", "live_rule")):
+            continue
+        spx = spx if spx is not None else spx_closes()
+        if d not in spx:
+            continue
+        S = spx[d] / 10
+        R = [r for r in rows(os.path.join(LOG, f)) if r["und"] == "XSP"]
+        for t, cfg in SLOTS.items():
+            Q = {(r["type"], float(r["strike"])): (float(r["bid"] or 0), float(r["ask"] or 0)) for r in R if r["time"] == t}
+            ev = fed_event(dt.date.fromisoformat(d))
+            for name, L in (variants(Q, cfg["k"]) if Q else {}).items():
+                if (d, cfg["slot"], name) in done:
+                    continue
+                pr = price_legs(Q, L["ps"], L["pw"], L["cs"], L["cw"])
+                if not pr or pr["mid"] <= 0.02:
+                    continue
+                fill = max(0.0, pr["nat"] + alpha[cfg["slot"]] * (pr["mid"] - pr["nat"]))
+                loss = (max(L["ps"] - S, 0) - max(L["pw"] - S, 0)) + (max(S - L["cs"], 0) - max(S - L["cw"], 0))
+                risk = pr["width"] - fill
+                if risk <= 0:
+                    continue
+                new.append(dict(date=d, slot=cfg["slot"], variant=name, event=ev or "", ror=round((fill - loss - FEE / 100) / risk, 4),
+                                credit_frac=round(fill / pr["width"], 4), width=pr["width"]))
+    if new:
+        with open(VOUT, "a") as fh:
+            for r in new:
+                fh.write(json.dumps(r) + "\n")
+    # scoreboard (ratios only)
+    allr = [json.loads(l) for l in open(VOUT)] if os.path.exists(VOUT) else []
+    for slot in (14, 15):
+        line = []
+        for v in ("live_rule", "iron_fly", "skew_up"):
+            x = [r["ror"] for r in allr if r["slot"] == slot and r["variant"] == v and not r["event"]]
+            if x:
+                line.append(f"{v} n={len(x)} mean {statistics.mean(x)*100:+.1f}% win {sum(r > 0 for r in x)/len(x)*100:.0f}% worst {min(x)*100:+.0f}%")
+        print(f"::notice::variants slot {slot}: " + " | ".join(line))
+
+
 if __name__ == "__main__":
+    if "--variants" in sys.argv:
+        run_variants(); sys.exit(0)
     if "--report" in sys.argv:
         report()
     else:

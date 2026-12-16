@@ -4019,3 +4019,13 @@ day's range, last-hour move) x 2 slots = 36 tests; worst dev quintile vs the res
 Combined with earlier work (VIX level/change, VIX1D, VIX term, events, news, weekday, after-crash days, closing
 imbalance): the option price adapts to the regime, so regime moves risk (R1: the 2pm slot's big-loss rate is 2-3x in
 corrections) more than it moves the average. Regime is a sizing question (R1), not a skip rule.
+
+## S1 / S2 — other iron structures, forward-tested (PRE-REGISTERED Dec 16 2026)
+Priced daily next to the live rule on our own XSP chain snapshots (14:00 / 15:00 ET), same fill model, settled at the
+official SPX close / 10, net of fees; data/counterfactual_variants.jsonl (ratios only), backfilled from Dec 8.
+- S1 iron butterfly: short put + call at the strike nearest XSP; long wings at the strikes nearest +/- 1 implied move.
+- S2 skewed-up condor: live width, shorts at spot - 0.75 k move (put) / spot + 1.25 k move (call), $1 wings -- sells
+  more of the rich put premium and leaves room for the usual upward drift. (For the 2pm slot, k = 0.5, rounding to $1
+  strikes often makes S2 identical to the live rule.)
+Judged at the Feb-Mar review, per slot, excluding Fed / month-end days: adopt only if mean return on risk AND growth at
+the slot stake beat the live rule, with a worst day no worse than the live rule's, over >= 40 days.
