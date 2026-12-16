@@ -3993,3 +3993,17 @@ Data: chain_logger strikes snapshots at 14:00/14:05/14:10 and 15:00/15:05/15:10 
 Test (Feb-Mar review, counterfactual on the logged chains, live fill model, same strike/size rules): mean return on risk
 and growth per slot for :00 vs :05 vs :10 entries. Adopt a later entry only if it beats :00 on BOTH mean return on risk
 and win rate, in both slots, with >= 40 paired days. Expected: little difference (one bar ~1% of the remaining variance).
+
+## R1 — market regime and the condor (Dec 15 2026, descriptive + PRE-REGISTERED watch item)
+Connor: losses cluster in the current correction (S&P ~10% below its Oct 6 high, under its 200-day average, Fed hiking).
+Backtest (real SPY quotes, live rules, per-trade return on risk; dev 2018-23 / holdout 2024-26):
+- 1pm-CT slot: BETTER in corrections in both periods -- below 200-day avg +5.9% / +17.9% vs above +1.6% / +5.8%;
+  big-loss rate ~5-9% either way.
+- 2pm-CT slot: big-loss rate 2-3x higher in corrections in BOTH periods (below 200-day 20% / 29% vs above 7% / 9%;
+  drawdown >= 8%: 18% / 33%). Mean return mixed: dev higher (+8.7% vs +5.7%), holdout lower (-4.1% vs +10.1%, n=42).
+- The last 30 minutes move ~10-25% more in downtrends (0.20 vs 0.15 of a normal day's range).
+Reading: corrections make the 2pm-CT slot riskier (closing-rush exposure) while the 1pm-CT slot thrives; the 2pm slot's
+mean effect flips between periods (small holdout n). Not a rule yet.
+Pre-registered for the Feb-Mar review (live counterfactual, both slots, every day): R1 = when SPY's prior close is
+below its 200-day average, move the 2pm-CT slot's stake to the 1pm-CT slot (same total stake). Adopt only if, on the
+correction days logged from Dec 16 on, it beats the current split on growth AND worst day.
