@@ -4007,3 +4007,15 @@ mean effect flips between periods (small holdout n). Not a rule yet.
 Pre-registered for the Feb-Mar review (live counterfactual, both slots, every day): R1 = when SPY's prior close is
 below its 200-day average, move the 2pm-CT slot's stake to the 1pm-CT slot (same total stake). Adopt only if, on the
 correction days logged from Dec 16 on, it beats the current split on growth AND worst day.
+
+## Regime sweep (Dec 15 2026, research/condor_regimes.py) — nothing predicts the condor's average
+18 features known before entry (trend 20/60d, vs 50/200-day avg, drawdown from 1y high, realised vol, vol expansion,
+prior-day return/|return|/range, open gap, month, day of month, range so far, move open->entry, |move|, position in the
+day's range, last-hour move) x 2 slots = 36 tests; worst dev quintile vs the rest, re-checked on holdout.
+- Consistent at |t| >= 2 in both periods: 1 (1pm slot, MIDDLE drawdown quintile -- not monotone, ~the 1-2 chance hits
+  expected from 36 tests). Partial (|t| >= 1.5 both): 2 -- incl. 1pm slot worst when the market is FAR ABOVE its
+  200-day average (complacent bull), consistent with R1 (the 1pm slot does better in corrections).
+- Several dev 'signals' reverse sign in holdout (vol expansion, range so far, 200-day for the 2pm slot).
+Combined with earlier work (VIX level/change, VIX1D, VIX term, events, news, weekday, after-crash days, closing
+imbalance): the option price adapts to the regime, so regime moves risk (R1: the 2pm slot's big-loss rate is 2-3x in
+corrections) more than it moves the average. Regime is a sizing question (R1), not a skip rule.
