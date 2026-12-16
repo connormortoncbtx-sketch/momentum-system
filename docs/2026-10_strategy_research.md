@@ -4038,3 +4038,16 @@ automation/odds_log.py, daily in the live job; data/odds_paths.jsonl (live days,
 - Exit question, judged at the Feb-Mar review (>= 40 live days): when the market odds at 15:30 or 15:45 ET are below 35%,
   is the realised win rate ABOVE the market's (=> holding is right, no stop) or BELOW it by >= 10 points with >= 15
   cases (=> pre-register a specific late exit rule and test it on the counterfactual)?
+
+## C9 — 1DTE XSP condor (PRE-REGISTERED Dec 16 2026, forward data)
+chain_logger now saves the NEXT XSP expiry's chain at 14:00 / 15:00 ET (und "XSP1DTE" in strikes_*.csv.gz).
+Test at the Feb-Mar review (>= 40 days): the live rule's condor on the 1DTE chain (same k, wing, fill model), settled at
+the NEXT trading day's official SPX close / 10, vs the 0DTE live rule on the same days. Adopt as an extra slot only if its
+mean return on risk is >= the 0DTE slot's AND its correlation with the 0DTE slots is < 0.5 (diversification).
+
+## C10 — crowded strikes (PRE-REGISTERED Dec 16 2026; research/crowded_strikes.py)
+Within 2 implied moves of spot, per snapshot: cheapness = the strike's normal-model implied vol (from its mid) minus
+its neighbours' (+/-1-2 strikes, same type); crowding = its volume so far today. Hypothesis: crowded strikes are sold
+down (negative rank correlation). Pass: mean correlation t <= -2 over >= 40 snapshots -> pre-register 'sell the
+less-crowded neighbour strike' in the counterfactual. First look (Dec 8-16, 12 snapshots): puts -0.15 (t -1.2),
+calls -0.14 (t -1.4) -- the hypothesised direction, not yet significant.

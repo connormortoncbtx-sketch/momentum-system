@@ -73,7 +73,7 @@ def chain(und, day):
         out, tok = {}, None
         try:
             while True:
-                q = dict(feed=feed, limit=1000, expiration_date=day.isoformat())
+                q = dict(feed=feed, limit=1000, expiration_date=(exp or day).isoformat())
                 if tok:
                     q["page_token"] = tok
                 js = get(DATA, f"/v1beta1/options/snapshots/{und}", **q)
@@ -160,21 +160,21 @@ STRIKE_FIELDS = ["date", "time", "und", "feed", "type", "strike", "bid", "ask", 
                  "gamma", "day_volume", "last"]
 
 
-def strike_rows(und, now, day):
+def strike_rows(und, now, day, exp=None, label=None):
     """Dec 4 (dealer-gamma / pinning tests, pre-registered D1-D2): every 0DTE contract within 3% of the price, with
     greeks, IV and the day's volume (0DTE open interest is mostly opened intraday, so volume matters)."""
     for feed in ("opra", "indicative"):
         out, tok = [], None
         try:
             while True:
-                q = dict(feed=feed, limit=1000, expiration_date=day.isoformat())
+                q = dict(feed=feed, limit=1000, expiration_date=(exp or day).isoformat())
                 if tok:
                     q["page_token"] = tok
                 js = get(DATA, f"/v1beta1/options/snapshots/{und}", **q)
                 for sym, s in (js.get("snapshots") or {}).items():
                     tail = sym[-15:]
                     lq, g, db, lt = (s.get("latestQuote") or {}), (s.get("greeks") or {}), (s.get("dailyBar") or {}), (s.get("latestTrade") or {})
-                    out.append(dict(date=day.isoformat(), time=f"{now:%H:%M}", und=und, feed=feed, type=tail[6],
+                    out.append(dict(date=day.isoformat(), time=f"{now:%H:%M}", und=label or und, feed=feed, type=tail[6],
                                     strike=int(tail[7:]) / 1000, bid=lq.get("bp"), ask=lq.get("ap"), bid_size=lq.get("bs"),
                                     ask_size=lq.get("as"), iv=s.get("impliedVolatility"), delta=g.get("delta"),
                                     gamma=g.get("gamma"), day_volume=db.get("v"), last=lt.get("p")))
@@ -198,6 +198,17 @@ def save_strikes(now, day):
     rows = []
     for und in STRIKE_UNDS:
         rows += strike_rows(und, now, day)
+    # Dec 16 (C9, pre-registered): the NEXT XSP expiry (1DTE) at the live entry times, logged as und "XSP1DTE"
+    # (the existing 0DTE analyses filter und == "XSP", so they're unaffected). Scored against the next day's close.
+    if now.strftime("%H:%M") in ("14:00", "15:00"):
+        for k in range(1, 6):
+            exp = day + dt.timedelta(days=k)
+            if exp.weekday() >= 5:
+                continue
+            r1 = strike_rows("XSP", now, day, exp=exp, label="XSP1DTE")
+            if r1:
+                rows += r1
+                break
     if rows and "--once" not in sys.argv:
         f = OUT / f"strikes_{day.isoformat()}.csv.gz"
         old = gzip.open(f, "rt").read() if f.exists() else ""
