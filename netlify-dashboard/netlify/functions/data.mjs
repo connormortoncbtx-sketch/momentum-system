@@ -241,13 +241,15 @@ async function main(env, fetchFn = fetch) {
               const ymd = today.slice(2).replaceAll("-", ""), ks = String(Math.round(K0 * 1000)).padStart(8, "0");
               const cs = `XSP${ymd}C${ks}`, ps = `XSP${ymd}P${ks}`;
               try {
-                const ob = await get(DATA, "/v1beta1/options/bars", { symbols: `${cs},${ps}`, timeframe: "1Min", start: em + ":00Z", limit: 20 });
+                // NB: Alpaca's `limit` counts bars across ALL symbols (sorted by symbol), so bound by time, not count
+                const endIso = new Date(new Date(em + ":00Z").getTime() + 5 * 60000).toISOString();
+                const ob = await get(DATA, "/v1beta1/options/bars", { symbols: `${cs},${ps}`, timeframe: "1Min", start: em + ":00Z", end: endIso, limit: 1000 });
                 const c0 = ob.bars?.[cs]?.[0]?.c, p0 = ob.bars?.[ps]?.[0]?.c;
                 if (c0 && p0) anchors.push({ t: em, sd: sdFromStraddle(x0, K0, c0 + p0), ml: minsToClose(new Date(em + ":00Z")) });
               } catch { /* no bars */ }
             }
-            if (!anchors.length) anchors.push({ t: entries[0], sd: sdNow, ml: Math.max(1, minsToClose(qTime)) });
-            odds_hist = bars.map((b) => {
+            // no real anchor -> no history (better a single live point than a misleading line)
+            odds_hist = !anchors.length ? [] : bars.map((b) => {
               const t = new Date(b.t), A = anchors.filter((a) => a.t <= b.t.slice(0, 16)).pop() || anchors[0];
               const sd = A.sd * Math.sqrt(minsToClose(t) / A.ml);
               const P = legsAt(new Date(t.getTime() + 60000).toISOString());
