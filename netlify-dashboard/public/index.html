@@ -151,6 +151,7 @@ function render() {
     labels = sel.map((p) => (period === "1D" ? p.t : p.d.slice(5) + " " + p.t));
     vals = sel.map((p) => p.equity);
     note = period === "1D" ? `Session ${keep[0] || ""} (trading hours, Eastern time)` : "Last 5 sessions, trading hours only";
+    if (D.intra_adjust) note += ` · today's line shifted ${money(D.intra_adjust, 0)} to match the live account value (Alpaca's history lags a pending settlement)`;
     if (mode === "return" && vals.length) { const b0 = vals[0]; vals = vals.map((v) => v / b0 - 1); note += " · intraday change (not deposit-adjusted)"; }
   } else {
     const w = windowOf(days, period);

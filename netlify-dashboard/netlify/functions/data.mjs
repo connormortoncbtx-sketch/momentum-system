@@ -150,6 +150,15 @@ async function main(env, fetchFn = fetch) {
     const e = intraday.equity?.[i];
     if (e) intra.push({ d: etDate(t), t: etTime(t), equity: +e });
   });
+  // Dec 16: Alpaca's intraday history can sit a constant amount off the live account value (e.g. a condor's cash
+  // settlement booked the next business day isn't folded into history yet). Anchor TODAY's points to the live equity
+  // so the line ends at the real number; the shape is unchanged. Reported to the page so it's never silent.
+  let intra_adjust = 0;
+  const todays = intra.filter((p) => p.d === today);
+  if (todays.length && eqNow > 0) {
+    const gap = eqNow - todays[todays.length - 1].equity;
+    if (Math.abs(gap) / eqNow > 0.005) { intra_adjust = gap; todays.forEach((p) => (p.equity += gap)); }
+  }
 
   // condor record from the public ledger (ratios only)
   const repo = env.GH_REPO || "connormortoncbtx-sketch/momentum-system";
@@ -228,7 +237,7 @@ async function main(env, fetchFn = fetch) {
                long_mv: +acct.long_market_value },
     positions: positions.map((p) => ({ symbol: p.symbol, cls: p.asset_class, qty: +p.qty, mv: +p.market_value,
                                        upl: +p.unrealized_pl, uplpc: +p.unrealized_plpc })),
-    daily: tw, spy, intraday: intra, flows,
+    daily: tw, spy, intraday: intra, intra_adjust, flows,
     fees_total: fees.reduce((s, f) => s + +(f.net_amount || 0), 0),
     fees_by_day: fees.reduce((m, f) => ((m[String(f.date).slice(0, 10)] = (m[String(f.date).slice(0, 10)] || 0) + +(f.net_amount || 0)), m), {}),
     condor_record: rors, kelly, condor_today: condor,
