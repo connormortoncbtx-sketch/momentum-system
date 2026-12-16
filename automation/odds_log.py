@@ -171,15 +171,21 @@ def report(lines_only=False):
                    f"-> edge {(wr - pm) * 100:+.1f} pts")
     P = [json.loads(l) for l in open(PATHS)] if os.path.exists(PATHS) else []
     if P:
-        for cp in ("14:00", "15:01", "15:30", "15:45"):
+        v = [(r["entry_odds"], r["won"]) for r in P if r.get("entry_odds") is not None]
+        if len(v) >= 3:
+            out.append(f"Live, odds at entry ({len(v)} days): market {statistics.mean(p for p, _ in v) * 100:.1f}% vs won "
+                       f"{sum(w for _, w in v) / len(v) * 100:.1f}%")
+        for cp in ("15:01", "15:30", "15:45"):
             v = [(r["checkpoints"][cp], r["won"]) for r in P if cp in r.get("checkpoints", {})]
             if len(v) >= 3:
                 out.append(f"Live, odds at {cp} ET ({len(v)} days): market {statistics.mean(p for p, _ in v) * 100:.1f}% vs won "
                            f"{sum(w for _, w in v) / len(v) * 100:.1f}%")
         low = [(r["checkpoints"][cp], r["won"]) for r in P for cp in ("15:30", "15:45") if cp in r.get("checkpoints", {}) and r["checkpoints"][cp] < 0.35]
         if low:
-            out.append(f"Exit check -- late odds under 35% ({len(low)} cases): market {statistics.mean(p for p, _ in low) * 100:.1f}% vs won "
-                       f"{sum(w for _, w in low) / len(low) * 100:.1f}% (won MORE than the market says -> holding beats exiting)")
+            pm, wr = statistics.mean(p for p, _ in low), sum(w for _, w in low) / len(low)
+            verdict = ("won more than the market said -> holding looks right" if wr > pm else
+                       "won less than the market said" + (" -> candidate for a late exit rule" if len(low) >= 15 and pm - wr >= 0.10 else " (too few cases to judge)"))
+            out.append(f"Exit check -- late odds under 35% ({len(low)} cases): market {pm * 100:.1f}% vs won {wr * 100:.1f}% -- {verdict}")
     if not lines_only:
         for l in out or ["no calibration data yet"]:
             print("::notice::odds calibration: " + l)
