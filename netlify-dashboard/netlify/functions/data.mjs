@@ -114,6 +114,7 @@ async function main(env, fetchFn = fetch) {
     return out;
   };
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+  const fetched_at = new Date().toISOString();
   const [acct, positions, daily, intraday, flowsRaw, fees, clock] = await Promise.all([
     get(API, "/v2/account"),
     get(API, "/v2/positions"),
@@ -171,18 +172,22 @@ async function main(env, fetchFn = fetch) {
     const credit = xf.reduce((s, f) => s + (String(f.side).startsWith("sell") ? 1 : -1) * +f.price * +f.qty * 100, 0)
       - FEE_PER_LEG * xf.reduce((s, f) => s + +f.qty, 0);                       // fees, so P&L matches the account
     const entry = xf.map((f) => f.transaction_time).filter(Boolean).sort()[0];
-    let xsp = null, strad = null, atmK = null;
+    let xsp = null, strad = null, atmK = null, quote_asof = null;
     try {
       const js = await get(DATA, "/v1beta1/options/snapshots/XSP", { feed: "indicative", expiration_date: today, limit: 1000 });
-      const q = {};
+      const q = {}, qt = {};
       Object.entries(js.snapshots || {}).forEach(([s, v]) => {
         const lq = v.latestQuote || {}; const tl = s.slice(-15);
         q[tl[6] + (+tl.slice(7) / 1000)] = ((+lq.bp || 0) + (+lq.ap || 0)) / 2;
+        if (lq.t) qt[tl[6] + (+tl.slice(7) / 1000)] = lq.t;
       });
       const ks = [...new Set(Object.keys(q).map((k) => +k.slice(1)))].filter((k) => q["C" + k] && q["P" + k]);
       const guess = legs.reduce((s, l) => s + l.k, 0) / legs.length;
       const est = ks.sort((a, b) => Math.abs(a - guess) - Math.abs(b - guess)).slice(0, 4).map((k) => k + q["C" + k] - q["P" + k]).sort((a, b) => a - b);
       if (est.length) xsp = est[Math.floor(est.length / 2)];
+      // as-of: the OLDEST quote among the strikes used for XSP (the conservative timestamp)
+      const used = ks.slice(0, 4).flatMap((k) => [qt["C" + k], qt["P" + k]]).filter(Boolean).sort();
+      if (used.length) quote_asof = used[0];
       if (xsp != null) { atmK = ks.slice().sort((a, b) => Math.abs(a - xsp) - Math.abs(b - xsp))[0]; strad = q["C" + atmK] + q["P" + atmK]; }
     } catch { /* quotes unavailable */ }
     const grid = []; const lo = Math.min(...legs.map((l) => l.k)) - 3, hi = Math.max(...legs.map((l) => l.k)) + 3;
@@ -193,7 +198,7 @@ async function main(env, fetchFn = fetch) {
     const be = grid.filter((s, i) => i > 0 && (pl[i - 1] < 0) !== (pl[i] < 0));
     // win odds now + history since the first entry (history: SPY minute bars scaled to XSP, remaining move scaled by
     // sqrt(time left) from today's straddle -- an approximation; the latest point is exact)
-    let odds_now = null, odds_hist = [];
+    let odds_now = null, odds_hist = [], spy_bar_asof = null;
     if (xsp != null && strad) {
       const now = new Date(), mlNow = minsToClose(now), sdNow = sdFromStraddle(xsp, atmK, strad);
       odds_now = odds(xsp, sdNow, grid, pl);
@@ -201,6 +206,7 @@ async function main(env, fetchFn = fetch) {
         if (entry) {
           const sb = await get(DATA, "/v2/stocks/SPY/bars", { timeframe: "1Min", start: entry, limit: 1000, feed: "iex", adjustment: "raw" });
           const bars = sb.bars || [];
+          if (bars.length) spy_bar_asof = bars[bars.length - 1].t;
           if (bars.length) {
             const ratio = xsp / bars[bars.length - 1].c;
             odds_hist = bars.map((b) => {
@@ -212,12 +218,12 @@ async function main(env, fetchFn = fetch) {
       } catch { /* history optional */ }
       odds_hist.push({ t: etTime(Date.now() / 1000), p: odds_now.win, now: true });
     }
-    condor = { odds_now, odds_hist, legs, credit, xsp, pnl_now: xsp != null ? condorPnlAt(xsp, legs, credit) : null, mark: legs.reduce((s, l) => s + l.mv, 0) + credit,
+    condor = { quote_asof, spy_bar_asof, odds_now, odds_hist, legs, credit, xsp, pnl_now: xsp != null ? condorPnlAt(xsp, legs, credit) : null, mark: legs.reduce((s, l) => s + l.mv, 0) + credit,
                best, worst, best_lo: top[0], best_hi: top[top.length - 1], breakevens: be };
   }
 
   return {
-    as_of: new Date().toISOString(), market_open: !!clock.is_open, next_open: clock.next_open, next_close: clock.next_close,
+    as_of: new Date().toISOString(), fetched_at, market_open: !!clock.is_open, next_open: clock.next_open, next_close: clock.next_close,
     account: { equity: eqNow, last_equity: +acct.last_equity, cash: +acct.cash, options_bp: +acct.options_buying_power,
                long_mv: +acct.long_market_value },
     positions: positions.map((p) => ({ symbol: p.symbol, cls: p.asset_class, qty: +p.qty, mv: +p.market_value,
