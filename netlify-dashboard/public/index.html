@@ -54,7 +54,7 @@
 </div>
 
 <div id="app" hidden>
-  <div class="row"><h1>Live account</h1><span class="tag" id="mkt">—</span></div>
+  <div class="row"><h1 id="ttl">Live account</h1><span class="tag" id="mkt">—</span></div>
   <div class="big" id="eq">—</div>
   <div class="sub" id="today">—</div>
 
@@ -136,6 +136,7 @@ function ret(days, from) {            // compounded deposit-adjusted return sinc
 
 function render() {
   if (!D) return;
+  if (D.title) { document.title = D.title; $("ttl").textContent = D.title === "Momentum Alpha" ? "Live account" : D.title; }
   document.querySelectorAll("#periods .pill").forEach((b) => b.classList.toggle("on", b.textContent === period));
   document.querySelectorAll("#modes .pill").forEach((b) => b.classList.toggle("on", b.dataset.m === mode));
   const a = D.account, days = D.daily;

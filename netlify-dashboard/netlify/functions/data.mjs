@@ -8,6 +8,9 @@
 //   ALPACA_LIVE_KEY, ALPACA_LIVE_SECRET   live account keys (same as the GitHub secrets)
 //   DASH_PASSWORD                          a long passphrase only Connor knows
 //   GH_REPO                                optional, default connormortoncbtx-sketch/momentum-system (public ratios)
+//   DASH_LEDGER                            optional, the condor ledger to show (default data/live_condor_ledger.jsonl;
+//                                          a friend's site: data/live_condor_ledger_friend<N>.jsonl)
+//   DASH_TITLE                             optional page title (default "Momentum Alpha")
 import { timingSafeEqual, createHash } from "node:crypto";
 
 const API = "https://api.alpaca.markets";
@@ -164,9 +167,10 @@ async function main(env, fetchFn = fetch) {
   const repo = env.GH_REPO || "connormortoncbtx-sketch/momentum-system";
   let ledger = [], kelly = null;
   try {
-    const txt = await (await fetchFn(`https://raw.githubusercontent.com/${repo}/main/data/live_condor_ledger.jsonl`)).text();
-    ledger = txt.split("\n").filter(Boolean).map((l) => JSON.parse(l));
-    kelly = await (await fetchFn(`https://raw.githubusercontent.com/${repo}/main/data/condor_kelly.json`)).json().catch(() => null);
+    const ledgerPath = env.DASH_LEDGER || "data/live_condor_ledger.jsonl";
+    const txt = await (await fetchFn(`https://raw.githubusercontent.com/${repo}/main/${ledgerPath}`)).text();
+    ledger = txt.split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+    if (!env.DASH_LEDGER) kelly = await (await fetchFn(`https://raw.githubusercontent.com/${repo}/main/data/condor_kelly.json`)).json().catch(() => null);
   } catch { /* optional */ }
   const rors = ledger.filter((r) => r.ror != null).map((r) => ({ d: r.date, ror: r.ror }));
 
@@ -281,7 +285,7 @@ async function main(env, fetchFn = fetch) {
   }
 
   return {
-    as_of: new Date().toISOString(), fetched_at, market_open: !!clock.is_open, next_open: clock.next_open, next_close: clock.next_close,
+    as_of: new Date().toISOString(), fetched_at, title: env.DASH_TITLE || "Momentum Alpha", market_open: !!clock.is_open, next_open: clock.next_open, next_close: clock.next_close,
     account: { equity: eqNow, last_equity: +acct.last_equity, cash: +acct.cash, options_bp: +acct.options_buying_power,
                long_mv: +acct.long_market_value },
     positions: positions.map((p) => ({ symbol: p.symbol, cls: p.asset_class, qty: +p.qty, mv: +p.market_value,
