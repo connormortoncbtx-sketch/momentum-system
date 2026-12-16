@@ -210,8 +210,8 @@ function render() {
       `<div class="sub" style="margin-top:4px">${legs}</div>` +
       `<div class="sub" style="margin-top:4px">XSP from option quotes as of ${stamp(c.quote_asof)} · positions as of ${stamp(D.fetched_at)}` +
       (c.spy_bar_asof ? ` · odds history through the ${stamp(c.spy_bar_asof).slice(0, 8)} ET minute bar` : "") + `</div>` +
-      (c.odds_now ? `<div class="row" style="margin-top:10px"><div class="kpi"><div class="l">Win odds (market)</div><div class="v">${Math.round(c.odds_now.win * 100)}%</div></div>` +
-        `<div class="kpi" style="text-align:right"><div class="l">Full profit · max loss</div><div class="v">${Math.round(c.odds_now.full * 100)}% · ${Math.round(c.odds_now.loss * 100)}%</div></div></div>` +
+      (c.odds_now ? `<div class="row" style="margin-top:10px"><div class="kpi"><div class="l">${c.odds_now.final ? "Outcome at the last price" : "Win odds (market)"}</div><div class="v">${(c.odds_now.win * 100).toFixed(1)}%${c.odds_now.final ? " (final)" : ""}</div></div>` +
+        `<div class="kpi" style="text-align:right"><div class="l">Full profit · max loss</div><div class="v">${(c.odds_now.full * 100).toFixed(1)}% · ${(c.odds_now.loss * 100).toFixed(1)}%</div></div></div>` +
         `<div class="chart" style="height:150px;margin-top:6px"><canvas id="och"></canvas></div>` +
         `<div class="sub">Market-implied odds the position finishes profitable. Earlier points are approximate; market odds run a little pessimistic for a premium seller.</div>` : "");
     if (ochart) { ochart.destroy(); ochart = null; }
@@ -220,7 +220,7 @@ function render() {
       ochart = new Chart($("och"), { type: "line", data: { labels: H.map((h) => h.t),
         datasets: [{ label: "Win odds", data: H.map((h) => Math.round(h.p * 1000) / 10), borderColor: "#6aa8ff", borderWidth: 2, pointRadius: H.map((h) => (h.now ? 3 : 0)),
                      fill: { target: { value: 50 }, above: "rgba(60,207,145,0.15)", below: "rgba(255,107,107,0.15)" }, tension: 0.2 }] },
-        options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { mode: "index", intersect: false } },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { mode: "index", intersect: false, callbacks: { label: (x) => `Win odds: ${x.parsed.y.toFixed(1)}%` } } },
           scales: { x: { ticks: { color: "#8a96a3", maxTicksLimit: 6, maxRotation: 0 }, grid: { display: false } },
                     y: { min: 0, max: 100, ticks: { color: "#8a96a3", stepSize: 25, callback: (v) => v + "%" }, grid: { color: "#232a32" } } } } });
     }

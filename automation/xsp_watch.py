@@ -108,8 +108,8 @@ def main():
                     o = odds(x, remaining_sd(chain, x), grid, pl)
                     if o:
                         first = first or (o[0], f"{t:%H:%M}")
-                        line = (f"\nmarket odds: profit {o[0] * 100:.0f}% (was {first[0] * 100:.0f}% at {first[1]} ET) | "
-                                f"full profit {o[1] * 100:.0f}% | max loss {o[2] * 100:.0f}%")
+                        line = (f"\nmarket odds: profit {o[0] * 100:.1f}% (was {first[0] * 100:.1f}% at {first[1]} ET) | "
+                                f"full profit {o[1] * 100:.1f}% | max loss {o[2] * 100:.1f}%")
                 except Exception as oe:
                     print(f"odds: {str(oe)[:100]}")
                 notify(f"XSP {x:.2f} ({t:%H:%M} ET)", f"if it settled here: {'+' if p >= 0 else '-'}${abs(p):.0f}{line}\n{summary}",

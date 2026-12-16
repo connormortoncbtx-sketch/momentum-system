@@ -208,7 +208,8 @@ async function main(env, fetchFn = fetch) {
     // Win odds now + history since the first entry. History (Dec 16 fix): the position is rebuilt minute by minute from
     // the actual fills (legs + credit held AT that time), and the expected move is anchored to the real ATM straddle
     // (1-minute option bars) at each entry, decaying with sqrt(time left). The latest point uses live quotes.
-    let odds_now = null, odds_hist = [], spy_bar_asof = null;
+    let odds_now = null, odds_hist = [], spy_bar_asof = null, lastAnchor = null;
+    const best_ = Math.max(...pl), worst_ = Math.min(...pl);
     const legsAt = (iso) => {                      // position and credit (net of fees) held at time iso
       const m = new Map(); let cr = 0;
       for (const f of xf) {
@@ -228,7 +229,7 @@ async function main(env, fetchFn = fetch) {
       try {
         if (entry) {
           const sb = await get(DATA, "/v2/stocks/SPY/bars", { timeframe: "1Min", start: entry, limit: 1000, feed: "iex", adjustment: "raw" });
-          const bars = sb.bars || [];
+          const bars = (sb.bars || []).filter((b) => minsToClose(new Date(b.t)) >= 1);   // trading minutes only (bar starts <= 15:59 ET)
           if (bars.length) {
             spy_bar_asof = bars[bars.length - 1].t;
             const ratio = xsp / bars[bars.length - 1].c;
@@ -248,6 +249,7 @@ async function main(env, fetchFn = fetch) {
                 if (c0 && p0) anchors.push({ t: em, sd: sdFromStraddle(x0, K0, c0 + p0), ml: minsToClose(new Date(em + ":00Z")) });
               } catch { /* no bars */ }
             }
+            lastAnchor = anchors[anchors.length - 1] || null;
             // no real anchor -> no history (better a single live point than a misleading line)
             odds_hist = !anchors.length ? [] : bars.map((b) => {
               const t = new Date(b.t), A = anchors.filter((a) => a.t <= b.t.slice(0, 16)).pop() || anchors[0];
@@ -260,7 +262,19 @@ async function main(env, fetchFn = fetch) {
           }
         }
       } catch { /* history optional */ }
-      odds_hist.push({ t: etTime(qTime.getTime() / 1000), p: odds_now.win, now: true });
+      const mlQ = minsToClose(qTime), closed = !clock.is_open && etTime(Date.now() / 1000) >= "16:00";
+      if (closed) {
+        // after the bell: final quotes are noise; report the outcome at the last price, and end the line at 15:59
+        const pn = condorPnlAt(xsp, legs, credit);
+        odds_now = { win: pn > 0 ? 1 : 0, full: pn >= best_ - 1 ? 1 : 0, loss: pn <= worst_ + 1 ? 1 : 0, final: true };
+      } else {
+        if (mlQ < 5 && odds_hist.length && lastAnchor) {      // last minutes: straddle quotes are mostly spread noise
+          odds_now = odds(xsp, lastAnchor.sd * Math.sqrt(Math.max(mlQ, 0.25) / lastAnchor.ml), grid, pl);
+        }
+        const lab = etTime(qTime.getTime() / 1000);
+        odds_hist = odds_hist.filter((h) => h.t < lab);
+        odds_hist.push({ t: lab, p: odds_now.win, now: true });
+      }
     }
     condor = { quote_asof, spy_bar_asof, odds_now, odds_hist, legs, credit, xsp, pnl_now: xsp != null ? condorPnlAt(xsp, legs, credit) : null, mark: legs.reduce((s, l) => s + l.mv, 0) + credit,
                best, worst, best_lo: top[0], best_hi: top[top.length - 1], breakevens: be };
