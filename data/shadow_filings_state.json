@@ -1,5 +1,5 @@
 {
- "since": "2026-12-15T14:21:06-05:00",
+ "since": "2026-12-15T17:30:54-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -4487,6 +4487,96 @@
    "decided": "2026-12-15T15:37:37.075157-05:00",
    "event_type": "strategic_review",
    "summary": "Sponsor transaction: Kraken exits ownership, receives 750k warrants; ticker/name rebranding required",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "IEP",
+   "accession": "0001104659-26-137429",
+   "decided": "2026-12-16T01:06:19.718533-05:00",
+   "event_type": "acquisition",
+   "summary": "CVR Energy completed $4.84B refinery acquisition; Brett Icahn resigned from fund roles.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "EGHT",
+   "accession": "0001023731-26-000190",
+   "decided": "2026-12-16T01:06:22.804367-05:00",
+   "event_type": "debt_financing",
+   "summary": "8x8 refinances $95M old debt with $300M new term loan facility; extends maturity to 2031.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CENN",
+   "accession": "0001140361-26-048181",
+   "decided": "2026-12-16T01:06:28.092121-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "1-for-25 reverse stock split effective December 14 to address Nasdaq listing compliance.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DAN",
+   "accession": "0001193125-26-497628",
+   "decided": "2026-12-16T01:06:33.232430-05:00",
+   "event_type": "debt_financing",
+   "summary": "Closed $1.7B senior notes offering; proceeds for merger financing and debt refinancing.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BRBS",
+   "accession": "0001193125-26-497623",
+   "decided": "2026-12-16T01:06:37.471056-05:00",
+   "event_type": "acquisition",
+   "summary": "Blue Ridge Bank shareholders approved merger with HomeTrust; closing expected January 1, 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DMC",
+   "accession": "0001047340-26-000054",
+   "decided": "2026-12-16T01:06:40.347968-05:00",
+   "event_type": "restructuring",
+   "summary": "11 Costa Rican banana farm closures; $55-60M charges; 3,000 job losses; ongoing optimization",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BFRG",
+   "accession": "0001628280-26-079325",
+   "decided": "2026-12-16T01:06:42.820418-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "BullFrog AI regained Nasdaq compliance after minimum bid price violation; delisting risk now resolved.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DFDV",
+   "accession": "0001805526-26-000214",
+   "decided": "2026-12-16T01:06:45.336206-05:00",
+   "event_type": "buyback_dividend",
+   "summary": "Monthly preferred dividend declaration at 14% annualized rate; no earnings expected.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FRMM",
+   "accession": "0001213900-26-129686",
+   "decided": "2026-12-16T01:07:25.103047-05:00",
+   "event_type": "divestiture",
+   "summary": "Joint venture dissolved; company receives $2.4M payment, gains 100% subsidiary control",
    "entry_date": null,
    "entry": null
   }
