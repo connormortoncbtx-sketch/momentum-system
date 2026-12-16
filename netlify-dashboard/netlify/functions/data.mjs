@@ -59,6 +59,38 @@ export function depositAdjusted(series, flows) {
   return out;
 }
 
+// ---- win odds (Dec 16): settlement ~ Normal(XSP now, remaining move implied by the ATM straddle)
+function ncdf(x) {                       // standard normal CDF (Abramowitz-Stegun 7.1.26)
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t
+    - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2);
+  return x >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+}
+const npdf = (x) => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+export function sdFromStraddle(x, K, strad) {   // solve E|S-K| = strad for S ~ N(x, sd)
+  if (!(strad > Math.abs(x - K) + 1e-4)) return 0.01;
+  const f = (sd) => { const d = (x - K) / sd; return sd * (2 * npdf(d) + d * (2 * ncdf(d) - 1)); };
+  let lo = 1e-3, hi = 50;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (f(m) < strad) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+export function odds(x, sd, grid, pl) {
+  const cdf = (v) => ncdf((v - x) / Math.max(sd, 1e-3)); const best = Math.max(...pl), worst = Math.min(...pl);
+  let win = 0, full = 0, loss = 0;
+  for (let i = 1; i < grid.length; i++) {
+    const w = cdf(grid[i]) - cdf(grid[i - 1]), p = pl[i];
+    if (p > 0) win += w; if (p >= best - 1) full += w; if (p <= worst + 1) loss += w;
+  }
+  const lo = cdf(grid[0]), hi = 1 - cdf(grid[grid.length - 1]);
+  if (pl[0] > 0) win += lo; if (pl[pl.length - 1] > 0) win += hi;
+  if (pl[0] <= worst + 1) loss += lo; if (pl[pl.length - 1] <= worst + 1) loss += hi;
+  return { win: Math.min(win, 1), full: Math.min(full, 1), loss: Math.min(loss, 1) };
+}
+const FEE_PER_LEG = 2.21 / 4;
+const minsToClose = (d) => {               // minutes until 16:00 ET for a Date
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(d).split(":");
+  return Math.max(0.5, 16 * 60 - (+p[0] * 60 + +p[1]));
+};
+
 export function condorPnlAt(S, legs, credit) {
   return credit + legs.reduce((s, l) => s + l.q * 100 * (l.t === "C" ? Math.max(0, S - l.k) : Math.max(0, l.k - S)), 0);
 }
@@ -135,9 +167,11 @@ async function main(env, fetchFn = fetch) {
   let condor = null;
   if (legs.length) {
     const fills = await get(API, "/v2/account/activities/FILL", { date: today }).catch(() => []);
-    const credit = fills.filter((f) => String(f.symbol).startsWith(tag))
-      .reduce((s, f) => s + (String(f.side).startsWith("sell") ? 1 : -1) * +f.price * +f.qty * 100, 0);
-    let xsp = null;
+    const xf = fills.filter((f) => String(f.symbol).startsWith(tag));
+    const credit = xf.reduce((s, f) => s + (String(f.side).startsWith("sell") ? 1 : -1) * +f.price * +f.qty * 100, 0)
+      - FEE_PER_LEG * xf.reduce((s, f) => s + +f.qty, 0);                       // fees, so P&L matches the account
+    const entry = xf.map((f) => f.transaction_time).filter(Boolean).sort()[0];
+    let xsp = null, strad = null, atmK = null;
     try {
       const js = await get(DATA, "/v1beta1/options/snapshots/XSP", { feed: "indicative", expiration_date: today, limit: 1000 });
       const q = {};
@@ -149,6 +183,7 @@ async function main(env, fetchFn = fetch) {
       const guess = legs.reduce((s, l) => s + l.k, 0) / legs.length;
       const est = ks.sort((a, b) => Math.abs(a - guess) - Math.abs(b - guess)).slice(0, 4).map((k) => k + q["C" + k] - q["P" + k]).sort((a, b) => a - b);
       if (est.length) xsp = est[Math.floor(est.length / 2)];
+      if (xsp != null) { atmK = ks.slice().sort((a, b) => Math.abs(a - xsp) - Math.abs(b - xsp))[0]; strad = q["C" + atmK] + q["P" + atmK]; }
     } catch { /* quotes unavailable */ }
     const grid = []; const lo = Math.min(...legs.map((l) => l.k)) - 3, hi = Math.max(...legs.map((l) => l.k)) + 3;
     for (let s = lo; s <= hi + 1e-9; s += 0.01) grid.push(+s.toFixed(2));
@@ -156,7 +191,28 @@ async function main(env, fetchFn = fetch) {
     const best = Math.max(...pl), worst = Math.min(...pl);
     const top = grid.filter((s, i) => pl[i] >= best - 0.01);
     const be = grid.filter((s, i) => i > 0 && (pl[i - 1] < 0) !== (pl[i] < 0));
-    condor = { legs, credit, xsp, pnl_now: xsp != null ? condorPnlAt(xsp, legs, credit) : null, mark: legs.reduce((s, l) => s + l.mv, 0) + credit,
+    // win odds now + history since the first entry (history: SPY minute bars scaled to XSP, remaining move scaled by
+    // sqrt(time left) from today's straddle -- an approximation; the latest point is exact)
+    let odds_now = null, odds_hist = [];
+    if (xsp != null && strad) {
+      const now = new Date(), mlNow = minsToClose(now), sdNow = sdFromStraddle(xsp, atmK, strad);
+      odds_now = odds(xsp, sdNow, grid, pl);
+      try {
+        if (entry) {
+          const sb = await get(DATA, "/v2/stocks/SPY/bars", { timeframe: "1Min", start: entry, limit: 1000, feed: "iex", adjustment: "raw" });
+          const bars = sb.bars || [];
+          if (bars.length) {
+            const ratio = xsp / bars[bars.length - 1].c;
+            odds_hist = bars.map((b) => {
+              const t = new Date(b.t), sd = sdNow * Math.sqrt(minsToClose(t) / mlNow);
+              return { t: etTime(t.getTime() / 1000), p: odds(b.c * ratio, sd, grid, pl).win };
+            });
+          }
+        }
+      } catch { /* history optional */ }
+      odds_hist.push({ t: etTime(Date.now() / 1000), p: odds_now.win, now: true });
+    }
+    condor = { odds_now, odds_hist, legs, credit, xsp, pnl_now: xsp != null ? condorPnlAt(xsp, legs, credit) : null, mark: legs.reduce((s, l) => s + l.mv, 0) + credit,
                best, worst, best_lo: top[0], best_hi: top[top.length - 1], breakevens: be };
   }
 

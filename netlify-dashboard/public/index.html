@@ -77,6 +77,13 @@ const pct = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) 
 const cls = (x) => (x > 0 ? "up" : x < 0 ? "down" : "");
 let D = null, chart = null, rchart = null, period = "1D", mode = "value", timer = null;
 
+function etMinutes() {
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(new Date()).split(":");
+  return +p[0] * 60 + +p[1];
+}
+// every 15 s in the last hour (from 3:00 pm ET / 2:00 pm CT), every minute otherwise in market hours, 10 min when closed
+function refreshMs() { return !D.market_open ? 600000 : etMinutes() >= 15 * 60 ? 15000 : 60000; }
+let ochart = null;
 function pass() { return sessionStorage.getItem("pw") || localStorage.getItem("pw"); }
 async function load() {
   const r = await fetch("/api/data", { headers: { Authorization: "Bearer " + pass() }, cache: "no-store" });
@@ -84,7 +91,7 @@ async function load() {
   const js = await r.json();
   if (js.error) { $("asof").textContent = "Data error: " + js.error; return; }
   D = js; render();
-  clearTimeout(timer); if (!document.hidden) timer = setTimeout(load, D.market_open ? 60000 : 600000);
+  clearTimeout(timer); if (!document.hidden) timer = setTimeout(load, refreshMs());
 }
 function showLogin(msg) { $("app").hidden = true; $("login").hidden = false; $("lerr").textContent = msg || ""; }
 $("go").onclick = () => {
@@ -190,8 +197,22 @@ function render() {
       `<div class="kpi" style="text-align:right"><div class="l">If it settled here</div><div class="v ${cls(c.pnl_now)}">${c.pnl_now != null ? money(c.pnl_now, 0) : "—"}</div></div></div>` +
       `<div class="sub" style="margin-top:8px">Best ${money(c.best, 0)} at ${c.best_lo.toFixed(2)}–${c.best_hi.toFixed(2)} · breakeven ${c.breakevens.map((b) => b.toFixed(2)).join(" / ")} · worst ${money(c.worst, 0)}</div>` +
       `<div class="sub">Credit ${money(c.credit, 0)} · app mark ${money(c.mark, 0)} (time value; ignore until the close)</div>` +
-      `<div class="sub" style="margin-top:4px">${legs}</div>`;
-  } else $("condor").textContent = "No XSP position open.";
+      `<div class="sub" style="margin-top:4px">${legs}</div>` +
+      (c.odds_now ? `<div class="row" style="margin-top:10px"><div class="kpi"><div class="l">Win odds (market)</div><div class="v">${Math.round(c.odds_now.win * 100)}%</div></div>` +
+        `<div class="kpi" style="text-align:right"><div class="l">Full profit · max loss</div><div class="v">${Math.round(c.odds_now.full * 100)}% · ${Math.round(c.odds_now.loss * 100)}%</div></div></div>` +
+        `<div class="chart" style="height:150px;margin-top:6px"><canvas id="och"></canvas></div>` +
+        `<div class="sub">Market-implied odds the position finishes profitable. Earlier points are approximate; market odds run a little pessimistic for a premium seller.</div>` : "");
+    if (ochart) { ochart.destroy(); ochart = null; }
+    if (c.odds_now && c.odds_hist?.length) {
+      const H = c.odds_hist;
+      ochart = new Chart($("och"), { type: "line", data: { labels: H.map((h) => h.t),
+        datasets: [{ data: H.map((h) => Math.round(h.p * 1000) / 10), borderColor: "#6aa8ff", borderWidth: 2, pointRadius: H.map((h) => (h.now ? 3 : 0)),
+                     fill: { target: { value: 50 }, above: "rgba(60,207,145,0.15)", below: "rgba(255,107,107,0.15)" }, tension: 0.2 }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
+          scales: { x: { ticks: { color: "#8a96a3", maxTicksLimit: 6, maxRotation: 0 }, grid: { display: false } },
+                    y: { min: 0, max: 100, ticks: { color: "#8a96a3", stepSize: 25, callback: (v) => v + "%" }, grid: { color: "#232a32" } } } } });
+    }
+  } else { $("condor").textContent = "No XSP position open."; if (ochart) { ochart.destroy(); ochart = null; } }
 
   // ---- condor record
   const rr = D.condor_record;
@@ -225,7 +246,7 @@ function render() {
   $("pos").innerHTML = `<tr><th>Symbol</th><th>Qty</th><th>Value</th><th>P/L</th></tr>` +
     P.map((p) => `<tr><td>${p.symbol}</td><td>${+p.qty.toFixed(4)}</td><td>${money(p.mv)}</td><td class="${cls(p.upl)}">${money(p.upl)}${p.cls === "us_option" ? "" : ` (${pct(p.uplpc, 1)})`}</td></tr>`).join("");
 
-  $("asof").textContent = "Updated " + new Date(D.as_of).toLocaleTimeString() + (D.market_open ? " · refreshes every minute" : " · refreshes every 10 minutes");
+  $("asof").textContent = "Updated " + new Date(D.as_of).toLocaleTimeString() + (!D.market_open ? " · refreshes every 10 minutes" : refreshMs() === 15000 ? " · refreshes every 15 seconds" : " · refreshes every minute");
 }
 
 // only poll while the page is visible (saves Netlify function credits); refresh on return
