@@ -151,7 +151,7 @@ function render() {
     labels = sel.map((p) => (period === "1D" ? p.t : p.d.slice(5) + " " + p.t));
     vals = sel.map((p) => p.equity);
     note = period === "1D" ? `Session ${keep[0] || ""} (trading hours, Eastern time)` : "Last 5 sessions, trading hours only";
-    if (D.intra_adjust) note += ` · today's line shifted ${money(D.intra_adjust, 0)} to match the live account value (Alpaca's history lags a pending settlement)`;
+    if (D.intra_adjust) note += ` · today's line shifted ${money(D.intra_adjust)} to match the live account value (Alpaca's history lags a pending settlement)`;
     if (mode === "return" && vals.length) { const b0 = vals[0]; vals = vals.map((v) => v / b0 - 1); note += " · intraday change (not deposit-adjusted)"; }
   } else {
     const w = windowOf(days, period);
@@ -168,7 +168,7 @@ function render() {
   const up = vals.length && vals[vals.length - 1] >= vals[0];
   const ds = [{ data: vals, borderColor: up ? "#3ccf91" : "#ff6b6b", borderWidth: 2, pointRadius: 0, tension: 0.15, fill: false, label: "Account" }];
   if (spyv) ds.push({ data: spyv, borderColor: "#8a96a3", borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0, tension: 0.15, label: "SPY" });
-  const fmt = (v) => (isPct ? pct(v, 1) : money(v, 0));
+  const fmt = (v) => (isPct ? pct(v, 1) : money(v));
   if (chart) chart.destroy();
   chart = new Chart($("ch"), { type: "line", data: { labels, datasets: ds },
     options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
@@ -194,7 +194,7 @@ function render() {
   ];
   $("kpis").innerHTML = k.map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v ${cls(v)}">${v == null ? "—" : pct(v)}</div>` +
     `<div class="sub">SPY ${s == null ? "—" : pct(s)}</div></div>`).join("") +
-    `<div class="kpi"><div class="l">Net deposits</div><div class="v">${money(dep, 0)}</div></div>` +
+    `<div class="kpi"><div class="l">Net deposits</div><div class="v">${money(dep)}</div></div>` +
     `<div class="kpi"><div class="l">Fees paid</div><div class="v down">${money(D.fees_total)}</div></div>`;
 
   // ---- today's condor
@@ -203,9 +203,9 @@ function render() {
     const legs = c.legs.slice().sort((a, b) => a.k - b.k).map((l) => `${l.q > 0 ? "+" : "−"}${Math.abs(l.q)} ${l.k}${l.t}`).join(" · ");
     $("condor").innerHTML =
       `<div class="row"><div class="kpi"><div class="l">XSP now (live)</div><div class="v">${c.xsp != null ? c.xsp.toFixed(2) : "—"}</div></div>` +
-      `<div class="kpi" style="text-align:right"><div class="l">If it settled here</div><div class="v ${cls(c.pnl_now)}">${c.pnl_now != null ? money(c.pnl_now, 0) : "—"}</div></div></div>` +
-      `<div class="sub" style="margin-top:8px">Best ${money(c.best, 0)} at ${c.best_lo.toFixed(2)}–${c.best_hi.toFixed(2)} · breakeven ${c.breakevens.map((b) => b.toFixed(2)).join(" / ")} · worst ${money(c.worst, 0)}</div>` +
-      `<div class="sub">Credit ${money(c.credit, 0)} · app mark ${money(c.mark, 0)} (time value; ignore until the close)</div>` +
+      `<div class="kpi" style="text-align:right"><div class="l">If it settled here</div><div class="v ${cls(c.pnl_now)}">${c.pnl_now != null ? money(c.pnl_now) : "—"}</div></div></div>` +
+      `<div class="sub" style="margin-top:8px">Best ${money(c.best)} at ${c.best_lo.toFixed(2)}–${c.best_hi.toFixed(2)} · breakeven ${c.breakevens.map((b) => b.toFixed(2)).join(" / ")} · worst ${money(c.worst)}</div>` +
+      `<div class="sub">Credit ${money(c.credit)} · app mark ${money(c.mark)} (time value; ignore until the close)</div>` +
       `<div class="sub" style="margin-top:4px">${legs}</div>` +
       `<div class="sub" style="margin-top:4px">XSP from option quotes as of ${stamp(c.quote_asof)} · positions as of ${stamp(D.fetched_at)}` +
       (c.spy_bar_asof ? ` · odds history through the ${stamp(c.spy_bar_asof).slice(0, 8)} ET minute bar` : "") + `</div>` +
@@ -249,8 +249,8 @@ function render() {
   const parts = [["Cash", a.cash, "#6aa8ff"], ["SGOV", sgov, "#8a96a3"], ["Contract-10 stocks", stocks, "#c18cff"], ["Options (mark)", opt, "#ffb454"]];
   const tot = parts.reduce((s, p) => s + Math.max(0, p[1]), 0) || 1;
   $("allocbar").innerHTML = parts.map(([, v, col]) => `<div style="width:${(Math.max(0, v) / tot) * 100}%;background:${col}"></div>`).join("");
-  $("alloctxt").innerHTML = parts.map(([l, v, col]) => `<span style="color:${col}">■</span> ${l} ${money(v, 0)}`).join(" &nbsp; ") +
-    `<br>Options buying power ${money(a.options_bp, 0)}`;
+  $("alloctxt").innerHTML = parts.map(([l, v, col]) => `<span style="color:${col}">■</span> ${l} ${money(v)}`).join(" &nbsp; ") +
+    `<br>Options buying power ${money(a.options_bp)}`;
 
   // ---- positions
   const P = D.positions.slice().sort((x, y) => Math.abs(y.mv) - Math.abs(x.mv));
