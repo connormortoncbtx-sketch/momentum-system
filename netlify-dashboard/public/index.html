@@ -42,9 +42,14 @@
 <body>
 <div id="login" hidden>
   <h1>Momentum Alpha</h1>
-  <input id="pw" type="password" placeholder="Passphrase" autocomplete="current-password">
-  <label class="rem"><input id="remember" type="checkbox" checked> Remember on this device</label>
-  <button class="go" id="go">Open</button>
+  <!-- a real form with a username + password pair, so iOS/Android password managers offer to save and AutoFill it -->
+  <form id="lform" method="post" action="#" autocomplete="on">
+    <input id="user" name="username" type="text" value="momentum-alpha" autocomplete="username" readonly
+           style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true">
+    <input id="pw" name="password" type="password" placeholder="Passphrase" autocomplete="current-password" required>
+    <label class="rem"><input id="remember" type="checkbox" checked> Remember on this device</label>
+    <button class="go" id="go" type="submit">Open</button>
+  </form>
   <div class="err" id="lerr"></div>
 </div>
 
@@ -103,12 +108,12 @@ async function load() {
   clearTimeout(timer); if (!document.hidden) timer = setTimeout(load, refreshMs());
 }
 function showLogin(msg) { $("app").hidden = true; $("login").hidden = false; $("lerr").textContent = msg || ""; }
-$("go").onclick = () => {
+$("lform").addEventListener("submit", (e) => {
+  e.preventDefault();                       // submit event + the form disappearing = the browser's "save password?" cue
   const v = $("pw").value; if (!v) return;
   sessionStorage.setItem("pw", v); if ($("remember").checked) localStorage.setItem("pw", v);
   $("login").hidden = true; $("app").hidden = false; load();
-};
-$("pw").addEventListener("keydown", (e) => e.key === "Enter" && $("go").click());
+});
 $("logout").onclick = (e) => { e.preventDefault(); localStorage.removeItem("pw"); sessionStorage.removeItem("pw"); location.reload(); };
 
 const PERIODS = ["1D", "1W", "1M", "3M", "YTD", "ALL"];
