@@ -1,5 +1,5 @@
 {
- "since": "2026-12-15T17:30:54-05:00",
+ "since": "2026-12-16T07:31:58-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -200,16 +200,6 @@
    "summary": "Stockholders approve merger with American Family Mutual Insurance Company; CFO to depart April 2027.",
    "entry_date": "2026-11-16",
    "entry": 34.15
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "NXXT",
-   "accession": "0001493152-26-051712",
-   "decided": "2026-11-14T02:48:17.838268-05:00",
-   "event_type": "listing_deficiency",
-   "summary": "Nasdaq trading suspended; company delisted and moved to OTC Markets; failed listing standards.",
-   "entry_date": "2026-11-16",
-   "entry": 1.7
   },
   {
    "book": "short_bad_news",
@@ -4577,6 +4567,56 @@
    "decided": "2026-12-16T01:07:25.103047-05:00",
    "event_type": "divestiture",
    "summary": "Joint venture dissolved; company receives $2.4M payment, gains 100% subsidiary control",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TPB",
+   "accession": "0001437749-26-039964",
+   "decided": "2026-12-16T07:40:50.982177-05:00",
+   "event_type": "exec_appointment",
+   "summary": "COO appointed; CEO outlines turnaround strategy targeting $800M sales, US manufacturing, margin expansion.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NGVT",
+   "accession": "0001140361-26-048221",
+   "decided": "2026-12-16T07:40:57.389464-05:00",
+   "event_type": "divestiture",
+   "summary": "Company divests Advanced Polymer Technologies segment for ~$160M, expecting $50-60M loss.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "IEP",
+   "accession": "0001104659-26-137510",
+   "decided": "2026-12-16T07:41:00.128974-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company announces $300M cash tender offer for outstanding senior notes maturing 2029-2030.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HOPE",
+   "accession": "0001128361-26-000058",
+   "decided": "2026-12-16T07:41:04.548232-05:00",
+   "event_type": "executive_appointment",
+   "summary": "Executive change in control severance plan adopted; CEO severance 2.99x base plus bonus.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TGEN",
+   "accession": "0001537435-26-000100",
+   "decided": "2026-12-16T07:41:06.897533-05:00",
+   "event_type": "partnership",
+   "summary": "Strategic $150M EaaS financing partnership with Opus Bloom Capital for data center infrastructure solutions.",
    "entry_date": null,
    "entry": null
   }
