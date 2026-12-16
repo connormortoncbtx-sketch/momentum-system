@@ -1,0 +1,33 @@
+{"date": "2026-12-08", "slot": 14, "variant": "iron_fly", "event": "", "ror": -0.179, "credit_frac": 0.6712, "width": 1.0}
+{"date": "2026-12-08", "slot": 14, "variant": "skew_up", "event": "", "ror": 0.3798, "credit_frac": 0.2913, "width": 1.0}
+{"date": "2026-12-08", "slot": 14, "variant": "live_rule", "event": "", "ror": 0.3798, "credit_frac": 0.2913, "width": 1.0}
+{"date": "2026-12-08", "slot": 15, "variant": "iron_fly", "event": "", "ror": 1.4496, "credit_frac": 0.72, "width": 1.0}
+{"date": "2026-12-08", "slot": 15, "variant": "skew_up", "event": "", "ror": 0.6435, "credit_frac": 0.405, "width": 1.0}
+{"date": "2026-12-08", "slot": 15, "variant": "live_rule", "event": "", "ror": 0.6435, "credit_frac": 0.405, "width": 1.0}
+{"date": "2026-12-09", "slot": 15, "variant": "iron_fly", "event": "Fed decision", "ror": -1.019, "credit_frac": 0.6117, "width": 3.0}
+{"date": "2026-12-09", "slot": 15, "variant": "skew_up", "event": "Fed decision", "ror": -1.0429, "credit_frac": 0.485, "width": 1.0}
+{"date": "2026-12-09", "slot": 15, "variant": "live_rule", "event": "Fed decision", "ror": -1.0429, "credit_frac": 0.485, "width": 1.0}
+{"date": "2026-12-10", "slot": 14, "variant": "iron_fly", "event": "", "ror": -0.0674, "credit_frac": 0.5617, "width": 4.0}
+{"date": "2026-12-10", "slot": 14, "variant": "skew_up", "event": "", "ror": -0.0259, "credit_frac": 0.3482, "width": 1.0}
+{"date": "2026-12-10", "slot": 14, "variant": "live_rule", "event": "", "ror": 0.3964, "credit_frac": 0.2997, "width": 1.0}
+{"date": "2026-12-10", "slot": 15, "variant": "iron_fly", "event": "", "ror": 0.2201, "credit_frac": 0.5533, "width": 3.0}
+{"date": "2026-12-10", "slot": 15, "variant": "skew_up", "event": "", "ror": -1.048, "credit_frac": 0.54, "width": 1.0}
+{"date": "2026-12-10", "slot": 15, "variant": "live_rule", "event": "", "ror": 0.1979, "credit_frac": 0.47, "width": 1.0}
+{"date": "2026-12-11", "slot": 14, "variant": "iron_fly", "event": "", "ror": 0.0353, "credit_frac": 0.5277, "width": 2.0}
+{"date": "2026-12-11", "slot": 14, "variant": "skew_up", "event": "", "ror": -1.0303, "credit_frac": 0.2699, "width": 1.0}
+{"date": "2026-12-11", "slot": 14, "variant": "live_rule", "event": "", "ror": -1.032, "credit_frac": 0.3099, "width": 1.0}
+{"date": "2026-12-11", "slot": 15, "variant": "iron_fly", "event": "", "ror": -0.0221, "credit_frac": 0.5, "width": 2.0}
+{"date": "2026-12-11", "slot": 15, "variant": "skew_up", "event": "", "ror": -1.0491, "credit_frac": 0.55, "width": 1.0}
+{"date": "2026-12-11", "slot": 15, "variant": "live_rule", "event": "", "ror": -1.0491, "credit_frac": 0.55, "width": 1.0}
+{"date": "2026-12-14", "slot": 14, "variant": "iron_fly", "event": "", "ror": -1.035, "credit_frac": 0.6842, "width": 2.0}
+{"date": "2026-12-14", "slot": 14, "variant": "skew_up", "event": "", "ror": -1.0384, "credit_frac": 0.424, "width": 1.0}
+{"date": "2026-12-14", "slot": 14, "variant": "live_rule", "event": "", "ror": -1.0299, "credit_frac": 0.2612, "width": 1.0}
+{"date": "2026-12-14", "slot": 15, "variant": "iron_fly", "event": "", "ror": -1.1028, "credit_frac": 0.785, "width": 1.0}
+{"date": "2026-12-14", "slot": 15, "variant": "skew_up", "event": "", "ror": -1.048, "credit_frac": 0.54, "width": 1.0}
+{"date": "2026-12-14", "slot": 15, "variant": "live_rule", "event": "", "ror": -1.0351, "credit_frac": 0.37, "width": 1.0}
+{"date": "2026-12-15", "slot": 14, "variant": "iron_fly", "event": "", "ror": -1.0146, "credit_frac": 0.4947, "width": 3.0}
+{"date": "2026-12-15", "slot": 14, "variant": "skew_up", "event": "", "ror": -1.034, "credit_frac": 0.3499, "width": 1.0}
+{"date": "2026-12-15", "slot": 14, "variant": "live_rule", "event": "", "ror": -0.5336, "credit_frac": 0.3056, "width": 1.0}
+{"date": "2026-12-15", "slot": 15, "variant": "iron_fly", "event": "", "ror": -1.0309, "credit_frac": 0.6425, "width": 2.0}
+{"date": "2026-12-15", "slot": 15, "variant": "skew_up", "event": "", "ror": -1.0359, "credit_frac": 0.385, "width": 1.0}
+{"date": "2026-12-15", "slot": 15, "variant": "live_rule", "event": "", "ror": -1.0359, "credit_frac": 0.385, "width": 1.0}
