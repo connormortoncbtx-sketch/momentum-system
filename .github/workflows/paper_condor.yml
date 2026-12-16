@@ -87,6 +87,13 @@ jobs:
         if: always()
         continue-on-error: true
         run: python automation/counterfactual.py && python automation/counterfactual.py --report && python automation/counterfactual.py --variants
+      - name: Odds calibration log (probabilities + outcomes only; no trading effect)
+        if: always()
+        continue-on-error: true
+        env:
+          ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+          ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
+        run: python automation/odds_log.py
       - name: Commit ledger (ratios only)
         if: always()
         run: |
@@ -95,6 +102,7 @@ jobs:
           [ -e data/live_condor_ledger.jsonl ] && git add data/live_condor_ledger.jsonl
           [ -e data/counterfactual_ledger.jsonl ] && git add data/counterfactual_ledger.jsonl
           [ -e data/counterfactual_variants.jsonl ] && git add data/counterfactual_variants.jsonl
+          for f in data/odds_paths.jsonl data/odds_entry_cf.jsonl; do [ -e $f ] && git add $f; done
           git diff --cached --quiet && exit 0
           git commit -q -m "live condor: $(date +%Y-%m-%d) ledger"
           for attempt in 1 2 3 4 5; do

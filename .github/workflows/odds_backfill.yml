@@ -1,0 +1,21 @@
+name: Odds calibration backfill (manual)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+          ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
+        run: python automation/odds_log.py
+      - run: |
+          git config user.name "momentum-bot"; git config user.email "momentum-bot@users.noreply.github.com"
+          for f in data/odds_paths.jsonl data/odds_entry_cf.jsonl; do [ -e $f ] && git add $f; done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "odds calibration backfill" && git pull --rebase -q origin main && git push -q

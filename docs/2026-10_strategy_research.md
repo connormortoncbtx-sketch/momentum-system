@@ -4029,3 +4029,12 @@ official SPX close / 10, net of fees; data/counterfactual_variants.jsonl (ratios
   strikes often makes S2 identical to the live rule.)
 Judged at the Feb-Mar review, per slot, excluding Fed / month-end days: adopt only if mean return on risk AND growth at
 the slot stake beat the live rule, with a worst day no worse than the live rule's, over >= 40 days.
+
+## O1 — market odds vs outcomes: the edge in probability + the exit question (PRE-REGISTERED Dec 16 2026)
+automation/odds_log.py, daily in the live job; data/odds_paths.jsonl (live days, minute paths) and data/odds_entry_cf.jsonl
+(every logged slot-day, traded or skipped). Probabilities and outcomes only.
+- Edge monitor: realised win rate minus mean market odds at entry (non-event slot-days). Shown in the Sunday stake report.
+  A shrinking gap is the early warning that the premium is fading.
+- Exit question, judged at the Feb-Mar review (>= 40 live days): when the market odds at 15:30 or 15:45 ET are below 35%,
+  is the realised win rate ABOVE the market's (=> holding is right, no stop) or BELOW it by >= 10 points with >= 15
+  cases (=> pre-register a specific late exit rule and test it on the counterfactual)?

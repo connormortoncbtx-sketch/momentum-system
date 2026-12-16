@@ -82,6 +82,11 @@ def main():
     if abs(res["suggested_stake"] - cur) > 0.05:
         lines.append(f"FLAG: suggestion differs from the current stake by {abs(res['suggested_stake'] - cur) * 100:.0f} points -- "
                      f"check the settled results look right before changing it")
+    try:                                                   # Dec 16: edge in plain probability (O1)
+        from automation.odds_log import report as odds_report
+        lines += odds_report(lines_only=True)
+    except Exception as e:
+        print(f"odds calibration unavailable: {e}")
     msg = "\n".join(lines)
     print(msg)
     print("::notice::condor stake report: " + msg.replace("\n", " || "))
