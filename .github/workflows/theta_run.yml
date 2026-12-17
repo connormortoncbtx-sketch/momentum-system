@@ -16,6 +16,10 @@ on:
         description: 'Optional MODE env (probe = API format check only)'
         required: false
         default: ''
+      terminal:
+        description: 'Start the Theta Terminal (no = cached raw data only)'
+        required: false
+        default: 'yes'
 
 permissions:
   contents: write
@@ -36,10 +40,12 @@ jobs:
       - name: Install
         run: pip install "pandas>=2.0" pyarrow alpaca-py anthropic scipy requests
       - uses: actions/setup-java@v5
+        if: inputs.terminal != 'no'
         with:
           distribution: temurin
           java-version: '21'
       - name: Start Theta Terminal (v3)
+        if: inputs.terminal != 'no'
         env:
           THETA_USER: ${{ secrets.THETADATA_USERNAME }}
           THETA_PASS: ${{ secrets.THETADATA_PASSWORD }}
@@ -91,7 +97,7 @@ jobs:
           RAW_DIR: ${{ runner.temp }}/theta_raw
         run: python "research/${{ inputs.script }}.py"
       - name: Save raw ThetaData cache
-        if: always()
+        if: always() && inputs.terminal != 'no'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/theta_raw
