@@ -118,7 +118,32 @@ def contract_weights():
 
 def stack_book(today):
     b = (os.environ.get("STACK_BOOK") or "").strip().lower()
-    return b if b in ("contract10", "mix") else ("contract10" if today >= C10_START else "mix")
+    return b if b in ("contract10", "mix", "core") else ("contract10" if today >= C10_START else "mix")
+
+
+# CORE (Connor, Dec 16, 2026: "queue up VOO and GLDM as something we can switch to"): research/probes/spy_gold.py --
+# 80/20 S&P/gold matched SPY's 2016-26 return (+13.6%/yr) with a -28% vs -34% max drawdown. Off until STACK_BOOK=core.
+# CORE_MIX (GitHub variable) sets the mix, e.g. "VOO:80,GLDM:20" (default) or "VOO:70,GLDM:30". 95% of the invested
+# equity (after the condor reserve) is split by the mix; contract names and SGOV are sold on the switch day.
+# Rebalanced like the backtest: the first run of each month re-trades any gap > 10% of a position; other days only
+# gaps > 25% (deposits, a big condor day), so it doesn't churn.
+CORE_BAND_MONTHLY, CORE_BAND_DAILY = 0.10, 0.25
+def core_weights():
+    raw = (os.environ.get("CORE_MIX") or "VOO:80,GLDM:20").replace(" ", "")
+    w = {}
+    for part in raw.split(","):
+        sym, _, pct = part.partition(":")
+        if sym and pct:
+            w[sym.upper()] = float(pct)
+    tot = sum(w.values())
+    if not w or tot <= 0:
+        return {"VOO": 0.8, "GLDM": 0.2}
+    return {k: v / tot for k, v in w.items()}
+
+
+def core_targets(equity, w):
+    tgt = {k: 0.95 * equity * v for k, v in w.items()}
+    return tgt, dict(lev=1.0, lev_vt=1.0, stock_scale=1.0, hedge=0.0, idle=0.0)
 
 
 def contract10_weights(today):
@@ -435,7 +460,17 @@ def main():
     eq_inv = max(equity - condor_reserve(equity), 0.0)
     w10, why10 = contract10_weights(today)
     print(f"::notice::contract-10: {len(w10)} names qualify (excluded: " + ", ".join(f"{k} {v}" for k, v in why10.items() if v) + ")")
-    if book == "contract10":
+    core_month = st0.get("core_month")
+    if book == "core":
+        if not market_open:
+            print("::notice::core: market closed -- nothing to trade"); return
+        wc = core_weights()
+        tgt, info = core_targets(eq_inv, wc)
+        monthly = core_month != today.strftime("%Y-%m")
+        core_band = CORE_BAND_MONTHLY if monthly else CORE_BAND_DAILY
+        print(f"::notice::core: " + ", ".join(f"{k} {v*100:.0f}%" for k, v in wc.items())
+              + f" ({'monthly rebalance' if monthly else 'mid-month, 25% band'})")
+    elif book == "contract10":
         if not market_open:
             print("::notice::contract-10: market closed -- nothing to trade"); return
         tgt, info = contract10_targets(eq_inv, w10)
@@ -451,7 +486,7 @@ def main():
             frac[s] = bool(tc.get_asset(s).fractionable)
         except Exception:
             frac[s] = False
-    orders, skipped = plan_orders(tgt, cur, px, frac, band=C10_BAND if book == "contract10" else None)
+    orders, skipped = plan_orders(tgt, cur, px, frac, band=C10_BAND if book == "contract10" else core_band if book == "core" else None)
     if CONDOR_ON:
         orders, n_trim = protect_reserve(orders, float(acct.cash), condor_reserve(equity), cur, px, frac)
         print(f"::notice::condor cash check: {'buys trimmed (' + str(n_trim) + ') to keep the reserve in cash' if n_trim else 'reserve intact after the planned orders'}")
@@ -490,7 +525,10 @@ def main():
           f"stock scale {info['stock_scale']:.2f}, {len(orders)} orders planned, {len(skipped)} skipped, errors {sum('error' in r[4] for r in results)}; condor {condor.split(';')[0]}")
     if tier != st.get("tier") and st.get("tier") is not None:
         notify_alert("Live stack", f"TIER CHANGE {st.get('tier')} -> {tier} (equity ${equity:,.2f}, margin x{mult:g})")
-    STATE.write_text(json.dumps({"tier": tier, "last_run": today.isoformat(), "mode": mode}, indent=1))
+    if book == "core" and live and not any("error" in r[4] for r in results):
+        core_month = today.strftime("%Y-%m")             # this month's rebalance is done
+    STATE.write_text(json.dumps({"tier": tier, "last_run": today.isoformat(), "mode": mode,
+                                 **({"core_month": core_month} if core_month else {})}, indent=1))
     print(f"::notice::stock book: {book}")
     lines = [f"{'LIVE' if live else 'DRY RUN'} {today} [{book}]: equity ${equity:,.2f}, tier {tier}, leverage {info['lev']:.2f}x"
              + (f", IWM hedge ${info['hedge']:,.0f}" if tier == "FULL" else "")

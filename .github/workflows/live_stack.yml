@@ -49,6 +49,8 @@ jobs:
           CONDOR_MAX: ${{ vars.CONDOR_MAX }}
           CONDOR_SLOTS: ${{ vars.CONDOR_SLOTS }}
           LEV_CAP: ${{ vars.LEV_CAP || '2.0' }}
+          STACK_BOOK: ${{ vars.STACK_BOOK }}
+          CORE_MIX: ${{ vars.CORE_MIX }}
         run: python automation/live_stack.py
       - name: Commit tier state (no dollar amounts)
         run: |
