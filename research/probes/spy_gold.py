@@ -6,7 +6,7 @@ H = {"APCA-API-KEY-ID": os.environ["ALPACA_API_KEY"], "APCA-API-SECRET-KEY": os.
 def bars(s):
     out, tok = [], None
     while True:
-        q = dict(timeframe="1Day", start="2016-01-01", end="2026-12-16", limit=10000, adjustment="all", feed="sip")
+        q = dict(timeframe="1Day", start="2016-01-01", end="2026-12-15", limit=10000, adjustment="all", feed="sip")
         if tok: q["page_token"] = tok
         js = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://data.alpaca.markets/v2/stocks/{s}/bars?" + urllib.parse.urlencode(q), headers=H), timeout=60).read())
         out += js.get("bars") or []; tok = js.get("next_page_token")
