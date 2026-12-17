@@ -153,20 +153,19 @@ async function main(env, fetchFn = fetch) {
     const e = intraday.equity?.[i];
     if (e) intra.push({ d: etDate(t), t: etTime(t), equity: +e });
   });
-  // Dec 16: Alpaca's intraday history can sit a constant amount off the live account value (e.g. a condor's cash
-  // settlement booked the next business day isn't folded into history yet). Dec 17 fix (Connor: Friend 1's flat
-  // pre-trade line wobbled 991 -> 993): the shift used to be the gap at the LAST history point, which moves every
-  // refresh with the open condor's mark and the history's few-minute lag, so the whole day slid up and down. Now the
-  // shift is fixed: yesterday's closing equity (account.last_equity) minus the history's own last point of the
-  // previous session -- a pure bookkeeping gap (pending settlement), no market move in it. The live value is added as
-  // the final point, so the line still ends at the real number.
+  // Dec 16: Alpaca's intraday history can sit a constant amount off the live account value (a condor's cash
+  // settlement booked the next business day isn't folded into history yet) -> shift TODAY's points by the gap between
+  // the live value and the last history point. Dec 17 (Connor): (1) with a condor open that gap also moves with the
+  // position's mark and the history's few-minute lag, so the whole day wobbled (991 -> 993): with an option position
+  // open, only a gap above 3% counts (pending-settlement size; mark noise is ~1%). (2) A same-day attempt that compared
+  // yesterday's history with last_equity double-counted a settlement already in today's history ($692 vs ~$634) --
+  // removed. The live value is the final point either way, so the line always ends at the real number.
   let intra_adjust = 0;
   const todays = intra.filter((p) => p.d === today);
-  const prevPts = intra.filter((p) => p.d < today);
-  const lastEq = +acct.last_equity;
-  if (todays.length && prevPts.length && lastEq > 0) {
-    const gap = lastEq - prevPts[prevPts.length - 1].equity;
-    if (Math.abs(gap) / lastEq > 0.005) { intra_adjust = gap; todays.forEach((p) => (p.equity += gap)); }
+  const optOpen = positions.some((p) => String(p.asset_class || "").includes("option"));
+  if (todays.length && eqNow > 0) {
+    const gap = eqNow - todays[todays.length - 1].equity;
+    if (Math.abs(gap) / eqNow > (optOpen ? 0.03 : 0.005)) { intra_adjust = gap; todays.forEach((p) => (p.equity += gap)); }
   }
   if (todays.length && eqNow > 0 && clock?.is_open) {
     const tNow = etTime(Date.now() / 1000);
