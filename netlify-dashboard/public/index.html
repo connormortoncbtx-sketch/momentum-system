@@ -222,9 +222,12 @@ function render() {
         `<div class="sub">Market-implied odds the position finishes profitable. Earlier points are approximate; market odds run a little pessimistic for a premium seller.</div>` : "");
     if (ochart) { ochart.destroy(); ochart = null; }
     if (c.odds_now && c.odds_hist?.length) {
-      const H = c.odds_hist;
+      // Dec 17 (Connor): the x axis always runs to the 16:00 close; the line creeps toward it during the session
+      const H = c.odds_hist.slice(), mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+      for (let m = mins(H[H.length - 1].t) + 1; m <= 960; m++)
+        H.push({ t: String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"), p: null });
       ochart = new Chart($("och"), { type: "line", data: { labels: H.map((h) => h.t),
-        datasets: [{ label: "Win odds", data: H.map((h) => Math.round(h.p * 1000) / 10), borderColor: "#6aa8ff", borderWidth: 2, pointRadius: H.map((h) => (h.now ? 3 : 0)),
+        datasets: [{ label: "Win odds", data: H.map((h) => (h.p == null ? null : Math.round(h.p * 1000) / 10)), borderColor: "#6aa8ff", borderWidth: 2, pointRadius: H.map((h) => (h.now ? 3 : 0)),
                      fill: { target: { value: 50 }, above: "rgba(60,207,145,0.15)", below: "rgba(255,107,107,0.15)" }, tension: 0.2 }] },
         options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { mode: "index", intersect: false, callbacks: { label: (x) => `Win odds: ${x.parsed.y.toFixed(1)}%` } } },
           scales: { x: { ticks: { color: "#8a96a3", maxTicksLimit: 6, maxRotation: 0 }, grid: { display: false } },
