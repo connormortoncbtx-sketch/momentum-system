@@ -4070,3 +4070,13 @@ Candidates (~30 trials, all fixed now):
 Pass: beats the BIL sleeve (the do-nothing default) on combined Sharpe in BOTH periods AND has a combined max drawdown
 no worse than the BIL sleeve's + 5 points in both. Among passers, prefer the higher holdout Sharpe; ~30 trials, so a
 small Sharpe edge (< 0.1) is treated as a tie.
+### P2 RESULT (Dec 16 2026): the sleeve barely moves the combined account; sector regime rules add nothing
+- Combined-account Sharpe spans only 1.73-1.94 (2018-23) and 3.73-3.91 (2024-26) across all 25 sleeves; cash (BIL) is
+  1.76 / 3.79. Every growth sleeve is ~uncorrelated with the condor (|corr| <= 0.12), so it adds return at little
+  account-level risk -- but the account's max drawdown is set by the condor at 30% (-61% to -74% whatever the sleeve).
+- 17 sleeves pass vs cash; with ~25 trials and differences <= 0.15 Sharpe they are statistically tied. Gold's holdout lead
+  is the 2024-26 gold rally (luck-prone).
+- Sector rotation (S1-S4) and trend rules (T1/T2): no better than simply holding SPY (S1 10.7% vs SPY 11.9% a year in
+  2018-23, lower again 2024-26). Covered-call ETFs (QYLD/XYLD/JEPI): lower returns than SPY. Rejected as not worth the complexity.
+- Takeaway: to cut ACCOUNT risk the lever is the condor stake, not the sleeve. For the sleeve itself, a plain index (SPY or
+  80/20 SPY/GLD) is the simple, robust choice; the 1/3 SPY/TLT/GLD mix had the smallest sleeve drawdown in holdout.
