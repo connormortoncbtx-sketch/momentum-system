@@ -154,13 +154,23 @@ async function main(env, fetchFn = fetch) {
     if (e) intra.push({ d: etDate(t), t: etTime(t), equity: +e });
   });
   // Dec 16: Alpaca's intraday history can sit a constant amount off the live account value (e.g. a condor's cash
-  // settlement booked the next business day isn't folded into history yet). Anchor TODAY's points to the live equity
-  // so the line ends at the real number; the shape is unchanged. Reported to the page so it's never silent.
+  // settlement booked the next business day isn't folded into history yet). Dec 17 fix (Connor: Friend 1's flat
+  // pre-trade line wobbled 991 -> 993): the shift used to be the gap at the LAST history point, which moves every
+  // refresh with the open condor's mark and the history's few-minute lag, so the whole day slid up and down. Now the
+  // shift is fixed: yesterday's closing equity (account.last_equity) minus the history's own last point of the
+  // previous session -- a pure bookkeeping gap (pending settlement), no market move in it. The live value is added as
+  // the final point, so the line still ends at the real number.
   let intra_adjust = 0;
   const todays = intra.filter((p) => p.d === today);
-  if (todays.length && eqNow > 0) {
-    const gap = eqNow - todays[todays.length - 1].equity;
-    if (Math.abs(gap) / eqNow > 0.005) { intra_adjust = gap; todays.forEach((p) => (p.equity += gap)); }
+  const prevPts = intra.filter((p) => p.d < today);
+  const lastEq = +acct.last_equity;
+  if (todays.length && prevPts.length && lastEq > 0) {
+    const gap = lastEq - prevPts[prevPts.length - 1].equity;
+    if (Math.abs(gap) / lastEq > 0.005) { intra_adjust = gap; todays.forEach((p) => (p.equity += gap)); }
+  }
+  if (todays.length && eqNow > 0 && clock?.is_open) {
+    const tNow = etTime(Date.now() / 1000);
+    if (tNow > todays[todays.length - 1].t) intra.push({ d: today, t: tNow, equity: eqNow, live: true });
   }
 
   // condor record from the public ledger (ratios only)
