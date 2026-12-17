@@ -1,5 +1,5 @@
 {
- "since": "2026-12-16T16:21:33-05:00",
+ "since": "2026-12-16T17:30:16-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -4377,6 +4377,56 @@
    "decided": "2026-12-16T16:23:23.525482-05:00",
    "event_type": "litigation",
    "summary": "Stockholder litigation challenging merger proxy disclosures; company defending and issuing supplemental disclosures.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "GVAI",
+   "accession": "0001493152-26-057073",
+   "decided": "2026-12-17T02:30:48.238128-05:00",
+   "event_type": "acquisition",
+   "summary": "SPAC merger closes; Goodvision shareholders receive 18M shares plus 3.6M earnout. $9M financing.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BHF",
+   "accession": "0001193125-26-499562",
+   "decided": "2026-12-17T02:30:50.788641-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company secures $750M delayed-draw term loan to refinance June 2027 notes maturing debt.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HURA",
+   "accession": "0001193125-26-499513",
+   "decided": "2026-12-17T02:30:55.303877-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company drew $1.2M from $50M revolving credit facility; affiliate lender raises governance concerns.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "XMAX",
+   "accession": "0001493152-26-057042",
+   "decided": "2026-12-17T02:31:07.673631-05:00",
+   "event_type": "contract_win",
+   "summary": "Company secures GPU computing capacity via $8.1M cash security deposit to kt cloud.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "XMAX",
+   "accession": "0001493152-26-057042",
+   "decided": "2026-12-17T02:31:07.673631-05:00",
+   "event_type": "contract_win",
+   "summary": "Company secures GPU computing capacity via $8.1M cash security deposit to kt cloud.",
    "entry_date": null,
    "entry": null
   }
