@@ -59,14 +59,14 @@ for name, s in sleeves.items():
     for per, lo, hi in (("dev", "2018-01-01", "2023-12-31"), ("hold", "2024-01-01", "2026-12-31")):
         st = stats(comb[lo:hi][comb[lo:hi].index >= (first or pd.Timestamp(lo))]); so = stats(s[lo:hi][s[lo:hi].index >= (first or pd.Timestamp(lo))])
         if st: rows.append(dict(sleeve=name, per=per, comb_sharpe=st["sharpe"], comb_cagr=st["cagr"], comb_mdd=st["mdd"],
-                               sleeve_cagr=so["cagr"] if so else np.nan, sleeve_mdd=so["mdd"] if so else np.nan, corr=s[lo:hi].corr(condor[lo:hi])))
+                               sleeve_cagr=so["cagr"] if so else np.nan, sleeve_mdd=so["mdd"] if so else np.nan, rho=s[lo:hi].corr(condor[lo:hi])))
 T = pd.DataFrame(rows)
 base = T[T.sleeve == "BIL"].set_index("per")
 for per in ("dev", "hold"):
     t = T[T.per == per].sort_values("comb_sharpe", ascending=False)
     print(f"::notice::==== {per} ({'2018-23' if per == 'dev' else '2024-26'}) combined account (condor 30% + sleeve 70%) ====")
     for _, r in t.iterrows():
-        print(f"::notice::{r.sleeve:20} Sharpe {r.comb_sharpe:5.2f} | CAGR {r.comb_cagr*100:+6.1f}% | maxDD {r.comb_mdd*100:6.1f}% || sleeve alone CAGR {r.sleeve_cagr*100:+5.1f}% DD {r.sleeve_mdd*100:6.1f}% corr w/ condor {r.corr:+.2f}")
+        print(f"::notice::{r.sleeve:20} Sharpe {r.comb_sharpe:5.2f} | CAGR {r.comb_cagr*100:+6.1f}% | maxDD {r.comb_mdd*100:6.1f}% || sleeve alone CAGR {r.sleeve_cagr*100:+5.1f}% DD {r.sleeve_mdd*100:6.1f}% corr w/ condor {r.rho:+.2f}")
 ok = []
 for name in sleeves:
     d = T[(T.sleeve == name)].set_index("per")
