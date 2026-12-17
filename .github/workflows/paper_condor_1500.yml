@@ -102,13 +102,13 @@ jobs:
 
   # Friends' SEPARATE Alpaca accounts (Dec 9, numbered Dec 14). Friend N = secrets ALPACA_FRIEND<N>_KEY /
   # ALPACA_FRIEND<N>_SECRET / NTFY_CHANNEL_FRIEND<N>, variables CONDOR_LIVE_FRIEND<N> ("yes" = live, else dry run) and
-  # CONDOR_FLOOR_FRIEND<N> (optional, default $180). A slot with no key skips in seconds. Runs after the main account;
+  # CONDOR_FLOOR_FRIEND<N> (optional, default $180). A slot with no key skips in seconds. Runs alongside the main account;
   # friends run side by side (separate accounts, 1-2 contracts each: no real competition, and one-at-a-time could push
   # a third friend past the entry window). Same stake / slots / skips / tiers, own ledger.
   # Add a friend beyond 3: extend the matrix list.
   live-friend:
-    needs: live
-    if: always()
+    # Dec 17 (Connor): no longer waits for the main account -- separate accounts and runners, 1-2 contracts each,
+    # so running at the same time can't touch the main order; friends now enter at the tested time, not minutes later.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
