@@ -4051,3 +4051,22 @@ its neighbours' (+/-1-2 strikes, same type); crowding = its volume so far today.
 down (negative rank correlation). Pass: mean correlation t <= -2 over >= 40 snapshots -> pre-register 'sell the
 less-crowded neighbour strike' in the counterfactual. First look (Dec 8-16, 12 snapshots): puts -0.15 (t -1.2),
 calls -0.14 (t -1.4) -- the hypothesised direction, not yet significant.
+
+## P2 — what should the non-condor money hold? (PRE-REGISTERED Dec 16 2026, research/probes/sleeves.py)
+Goal (Connor): raise the COMBINED account's Sharpe -- more return AND less risk, not one at the other's expense.
+Account model: condor at the live 30% stake (15% per slot, backtest per-trade return on risk, live rules, $2 wings,
+natural fills: research/results/condor_daily_ror.csv) + its 30% cash reserve earning T-bills (BIL) + 70% in the sleeve.
+Daily, 2018-01..2026-10. Dev 2018-23 picks; holdout 2024-26 confirms. Data: Alpaca daily bars, dividend-adjusted.
+Candidates (~30 trials, all fixed now):
+- Static: BIL (cash), SPY, QQQ, RSP, IWM, IEF, TLT, GLD, USMV, QUAL, MTUM, BTAL, DBMF, JEPI*, QYLD, XYLD
+  (*JEPI from 2020: compared on its own window only); mixes SPY/IEF 60/40, SPY/GLD 80/20, SPY/TLT/GLD 1/3 each.
+- Rules (monthly rebalance on the last trading day, signal from that day's close, applied from the next day):
+  T1 trend: SPY when SPY > its 200-day average, else BIL.
+  T2 dual momentum: SPY if its 12-month return > BIL's, else IEF.
+  S1 sector momentum: top 3 of the 10 SPDR sectors (XLB XLE XLF XLI XLK XLP XLU XLV XLY XLRE) by 6-month return.
+  S2 sector regime: SPY > 200-day -> cyclicals (XLK XLY XLF XLI), else defensives (XLP XLU XLV).
+  S3 S1 when SPY > 200-day, else defensives.
+  S4 volatility regime: 20-day realised vol < 15% -> cyclicals; > 25% -> defensives + BIL (50/50); else SPY.
+Pass: beats the BIL sleeve (the do-nothing default) on combined Sharpe in BOTH periods AND has a combined max drawdown
+no worse than the BIL sleeve's + 5 points in both. Among passers, prefer the higher holdout Sharpe; ~30 trials, so a
+small Sharpe edge (< 0.1) is treated as a tie.
