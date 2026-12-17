@@ -4059,3 +4059,5 @@
 {"timestamp": "2026-12-17T21:10:59.680655+00:00", "workflow": "alpaca_monitor", "status": "success", "message": "Session: 2 upgrades, 0 stops placed", "metrics": {"polls": 69, "upgrades": 2, "stops_placed": 0, "poll_errors": 0}, "errors": []}
 {"timestamp": "2026-12-17T23:07:21.891765+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-17T23:07:21.894272+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected friday)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-17T23:56:02.740491+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-17T23:56:02.742325+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected friday)", "metrics": {}, "errors": []}
