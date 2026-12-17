@@ -32,8 +32,40 @@ def ms_of(hhmm):
     h, m = map(int, hhmm.split(":")); return (h * 60 + m) * 60000
 
 
+def pull_window():
+    """Dec 17: the old raw cache expired. Re-pull SPY same-day quotes for 14:00-15:00 ET only (15-minute grid), into
+    their own folder so the full-day cache layout is never mixed with this partial one. Resumable within the budget."""
+    import sys, datetime as dt
+    sys.path.insert(0, os.path.dirname(__file__))
+    import options_theta_full as F
+    F.RAW = f"{RAW}/collision"; os.makedirs(F.RAW, exist_ok=True)
+    F.START = dt.date(2018, 1, 1)
+    base = F.quotes_day
+    def window(und, d, s0):
+        ds = d.strftime("%Y%m%d")
+        rows = F.OT.get_v2("/v2/bulk_hist/option/quote", root=und, exp=ds, start_date=ds, end_date=ds, ivl=900000,
+                           start_time=ms_of("14:00"), end_time=ms_of("15:00"), use_csv="false")
+        if not rows:
+            return None
+        df = pd.DataFrame(rows); low = {c.lower(): c for c in df.columns}
+        q = pd.DataFrame({"strike": pd.to_numeric(df[low["strike"]], errors="coerce"),
+                          "right": df[low["right"]].astype(str).str[0].str.upper(),
+                          "ms": pd.to_numeric(df[low["ms_of_day"]], errors="coerce"),
+                          "bid": pd.to_numeric(df[low["bid"]], errors="coerce"), "ask": pd.to_numeric(df[low["ask"]], errors="coerce")})
+        if q.strike.median() > 5000:
+            q["strike"] /= 1000
+        q = q[(q.strike >= s0 * 0.97) & (q.strike <= s0 * 1.03) & q.ms.isin([ms_of("14:00"), ms_of("15:00")])]
+        return q.assign(d=pd.Timestamp(d)).astype({"strike": "float32", "bid": "float32", "ask": "float32", "ms": "int32"})
+    F.quotes_day = window
+    F.pull("SPY")
+    return f"{F.RAW}/spy_q5.parquet"
+
+
 def main():
-    q = pd.read_parquet(f"{RAW}/spy_q5.parquet")
+    path = f"{RAW}/spy_q5.parquet"
+    if not os.path.exists(path):
+        path = pull_window()
+    q = pd.read_parquet(path)
     q["d"] = pd.to_datetime(q.d); q = q[q.d >= "2018-01-01"]
     q = q[(q.ask > 0) & (q.ask >= q.bid) & (q.bid >= 0) & q.ms.isin([ms_of("14:00"), ms_of("15:00")])]
     b = pd.read_parquet(f"{RD}/results/spy_15m_raw_2016.parquet")
