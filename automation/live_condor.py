@@ -79,7 +79,9 @@ SLOTS = {14: dict(start=dt.time(13, 58), end=dt.time(14, 30), k=1.0, cut=1.4),
          15: dict(start=dt.time(14, 58), end=dt.time(15, 20), k=0.5, cut=1.5)}
 # Floor rule (Connor, Nov 24): below this account equity one contract is far above the ~30% stake -> pause and ask.
 FLOOR = float(os.environ.get("CONDOR_FLOOR") or 180)
-STEP, WAIT_S, MAX_STEPS = 0.01, 45, 12
+# Dec 17 (Connor): 15 s per step (was 45 s) and up to 24 steps (~6 min, was ~9): reach the fill price sooner, closer
+# to the tested entry time.
+STEP, WAIT_S, MAX_STEPS = 0.01, 15, 24
 # Dec 2: Alpaca's free (indicative) quotes show much wider spreads than the real market on calm days (natural $0.05
 # vs a real fill of $0.15, above the $0.14 mid). The thin-credit and bad-quote checks therefore use the MID credit,
 # and the order never steps more than MAX_GIVE below the mid (nor below the natural or MIN_NAT).
@@ -289,7 +291,7 @@ def credit_of(st):
 
 
 def work_order(e, qty):
-    """Mid -> natural in $0.01 steps; returns (status, credit, steps)."""
+    """Mid -> down in $0.01 steps every WAIT_S, floor = max(natural, CURRENT mid - MAX_GIVE, MIN_NAT); returns (status, credit, steps)."""
     price, steps = max(e["mid"], e["natural"]), 0
     e["mid0"] = e["mid"]
     while True:
@@ -315,13 +317,20 @@ def work_order(e, qty):
             q, _ = option_quotes(list(e["legs"].values()))
             L = e["legs"]
             e["natural"] = round(q[L["short_put"]][0] + q[L["short_call"]][0] - q[L["long_put"]][1] - q[L["long_call"]][1], 2)
+            # Dec 17 (Connor): the floor follows the CURRENT mid, not the first one. Friend 1's first quote (mid 0.27,
+            # a stale spike from the free feed; the main account's quote seconds earlier was 0.15) fixed his floor at
+            # 0.22 and he never filled. Still never more than MAX_GIVE under a fresh fair price, nor below MIN_NAT.
+            fresh_mid = round((q[L["short_put"]][0] + q[L["short_put"]][1] + q[L["short_call"]][0] + q[L["short_call"]][1]
+                               - q[L["long_put"]][0] - q[L["long_put"]][1] - q[L["long_call"]][0] - q[L["long_call"]][1]) / 2, 2)
+            if fresh_mid > 0:
+                e["mid"] = fresh_mid
         except Exception:
             pass
-        floor = max(e["natural"], e["mid0"] - MAX_GIVE, MIN_NAT)
-        nxt = round(max(floor, price - STEP), 2)
-        if steps > MAX_STEPS or nxt == price:
-            return "no fill (stopped $0.05 below the mid)", None, steps
-        price = nxt
+        floor = max(e["natural"], e["mid"] - MAX_GIVE, MIN_NAT)
+        nxt = round(max(floor, min(price - STEP, e["mid"])), 2)   # above a fresh mid? drop straight to it
+        if steps > MAX_STEPS:
+            return "no fill (stayed within $0.05 of the mid)", None, steps
+        price = nxt                      # at the floor it re-rests there; the floor moves with the fresh mid
 
 
 # ------------------------------------------------------------------ reconcile (ratios only)
