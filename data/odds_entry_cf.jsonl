@@ -9,3 +9,5 @@
 {"date": "2026-12-14", "slot": 15, "event": "", "p_mkt": 0.5566, "won": false}
 {"date": "2026-12-15", "slot": 14, "event": "", "p_mkt": 0.6804, "won": false}
 {"date": "2026-12-15", "slot": 15, "event": "", "p_mkt": 0.4439, "won": false}
+{"date": "2026-12-16", "slot": 14, "event": "", "p_mkt": 0.6075, "won": true}
+{"date": "2026-12-16", "slot": 15, "event": "", "p_mkt": 0.3481, "won": false}
