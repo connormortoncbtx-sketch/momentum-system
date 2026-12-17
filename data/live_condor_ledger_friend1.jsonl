@@ -1,2 +1,3 @@
 {"date": "2026-12-16", "mode": "dry", "slot": 14, "range_ratio": 0.614, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.16, "credit_frac_mid": 0.19, "feed": "live-key/indicative", "status": "skipped: not enough options buying power"}
 {"date": "2026-12-16", "mode": "yes", "slot": 15, "range_ratio": 0.85, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.44, "credit_frac_mid": 0.47, "feed": "live-key/indicative", "status": "skipped: not enough options buying power"}
+{"date": "2026-12-17", "mode": "yes", "slot": 14, "range_ratio": 1.024, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.23, "credit_frac_mid": 0.27, "feed": "live-key/indicative", "status": "no fill (stopped $0.05 below the mid)", "steps": 13, "credit_frac": null}
