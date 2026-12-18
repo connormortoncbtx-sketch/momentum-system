@@ -21,7 +21,112 @@
   "trio_skipfed_natural": 98852.86616720082,
   "trio_skipfed_mid": 98982.2999799142
  },
- "open": {},
+ "open": {
+  "2026-12-18": {
+   "3pm": {
+    "SPY": {
+     "und": "SPY",
+     "struct": "condor",
+     "entered_at": "2026-12-18T15:29:15-05:00",
+     "spot": 726.78,
+     "quote_feed": "indicative",
+     "implied_move": 1.06,
+     "width": 5,
+     "put_strikes": [
+      726,
+      721
+     ],
+     "call_strikes": [
+      728,
+      733
+     ],
+     "legs": {
+      "short_put": "SPY261218P00726000",
+      "long_put": "SPY261218P00721000",
+      "short_call": "SPY261218C00728000",
+      "long_call": "SPY261218C00733000"
+     },
+     "quotes": {
+      "short_put": {
+       "bid": 0.22,
+       "ask": 0.23,
+       "t": "2026-12-18T20:29:16.978200+00:00"
+      },
+      "long_put": {
+       "bid": 0.01,
+       "ask": 0.02,
+       "t": "2026-12-18T20:29:16.181333+00:00"
+      },
+      "short_call": {
+       "bid": 0.14,
+       "ask": 0.15,
+       "t": "2026-12-18T20:29:16.044082+00:00"
+      },
+      "long_call": {
+       "bid": 0.06,
+       "ask": 0.07,
+       "t": "2026-12-18T20:29:16.111662+00:00"
+      }
+     },
+     "credit": {
+      "natural": 0.27,
+      "mid": 0.29
+     },
+     "range_ratio": 1.052
+    },
+    "QQQ": {
+     "und": "QQQ",
+     "struct": "condor",
+     "entered_at": "2026-12-18T15:29:15-05:00",
+     "spot": 676.5,
+     "quote_feed": "indicative",
+     "implied_move": 1.55,
+     "width": 5,
+     "put_strikes": [
+      675,
+      670
+     ],
+     "call_strikes": [
+      678,
+      683
+     ],
+     "legs": {
+      "short_put": "QQQ261218P00675000",
+      "long_put": "QQQ261218P00670000",
+      "short_call": "QQQ261218C00678000",
+      "long_call": "QQQ261218C00683000"
+     },
+     "quotes": {
+      "short_put": {
+       "bid": 0.25,
+       "ask": 0.26,
+       "t": "2026-12-18T20:29:17.234912+00:00"
+      },
+      "long_put": {
+       "bid": 0.01,
+       "ask": 0.02,
+       "t": "2026-12-18T20:29:17.618387+00:00"
+      },
+      "short_call": {
+       "bid": 0.29,
+       "ask": 0.3,
+       "t": "2026-12-18T20:29:17.216931+00:00"
+      },
+      "long_call": {
+       "bid": 0.04,
+       "ask": 0.05,
+       "t": "2026-12-18T20:29:17.643883+00:00"
+      }
+     },
+     "credit": {
+      "natural": 0.47,
+      "mid": 0.49
+     },
+     "range_ratio": 0.83
+    }
+   }
+  }
+ },
  "done_days": [
   "2026-11-25",
   "2026-11-27",
