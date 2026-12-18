@@ -29,6 +29,16 @@ def main():
     b["d"] = pd.to_datetime(b.ts.dt.date); b["tm"] = b.ts.dt.strftime("%H:%M")
     op = b.pivot_table(index="d", columns="tm", values="open"); cl = b.groupby("d").close.last()
     days = sorted(set(X.d) & set(S_.d) & set(cl.index))
+    # Dec 17: XSP settles at the OFFICIAL S&P 500 close / 10 -- use FRED's SP500 series (official daily close) where it
+    # has the day, instead of the SPY-close approximation; report how far the approximation was off.
+    try:
+        import io, urllib.request
+        raw = urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500", timeout=60).read()
+        f = pd.read_csv(io.BytesIO(raw)); f.columns = ["d", "v"]; f["d"] = pd.to_datetime(f.d)
+        spx = pd.to_numeric(f.v, errors="coerce").groupby(f.d).last().dropna()
+    except Exception as e:
+        print(f"::warning::FRED SP500 unavailable ({e}); using the SPY approximation"); spx = pd.Series(dtype=float)
+    approx_err = []
     print(f"::notice::overlap days: {len(days)} ({days[0]:%Y-%m-%d} .. {days[-1]:%Y-%m-%d})")
     xg, sg = dict(tuple(X.groupby("d"))), dict(tuple(S_.groupby("d")))
     rows = []
@@ -49,6 +59,8 @@ def main():
             if s15 is None:
                 continue
             settle = float(cl[d]) * (s15 / float(op.at[d, "15:00"]) if und == "XSP" else 1.0)
+            if und == "XSP" and d in spx.index:
+                approx_err.append(settle - spx[d] / 10); settle = float(spx[d]) / 10
             for et, k in SLOTS.items():
                 t = ms_of(et); S = parity(t)
                 if S is None:
@@ -69,6 +81,9 @@ def main():
                 rows.append(dict(d=d, und=und, slot=et, S=S, M_pct=M / S * 100, mid=mid, nat=nat, spread=spread, pay=pay,
                                  dist_pct=(cs - ps) / S * 100))
     R = pd.DataFrame(rows)
+    if approx_err:
+        e = pd.Series(approx_err)
+        print(f"::notice::XSP settlement: official S&P close on {len(e)} days; old SPY-based estimate was off by {e.mean():+.3f} on average (abs {e.abs().mean():.3f})")
     R = R[(R.mid > 0.02) & (R.mid < 0.6)]
     R["ror_mid_gross"] = (R.mid - R.pay) / (1 - R.mid)
     R["ror_mid"] = R.ror_mid_gross - FEE / RISK
