@@ -1,5 +1,5 @@
 {
- "since": "2026-12-17T11:33:09-05:00",
+ "since": "2026-12-17T17:27:41-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -3997,7 +3997,7 @@
    "event_type": "exec_appointment",
    "summary": "COO appointed; CEO outlines turnaround strategy targeting $800M sales, US manufacturing, margin expansion.",
    "entry_date": "2026-12-16",
-   "entry": 53.53
+   "entry": 53.45
   },
   {
    "book": "short_bad_news",
@@ -4307,6 +4307,166 @@
    "decided": "2026-12-17T13:03:14.260193-05:00",
    "event_type": "acquisition",
    "summary": "Company acquiring Pritchard Electric and McDaniel Electric for up to $10M in stock with earnout provisions.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MUX",
+   "accession": "0001104659-26-138569",
+   "decided": "2026-12-18T01:54:56.798973-05:00",
+   "event_type": "debt_financing",
+   "summary": "El Gallo mine $35M non-dilutive gold prepayment financing; Q4 2027 production target.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MOVE",
+   "accession": "0001213900-26-130574",
+   "decided": "2026-12-18T01:55:03.535730-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company secures $38.25M equipment financing for GPU servers at 15% interest with strict covenants.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "OPHC",
+   "accession": "0001493152-26-057241",
+   "decided": "2026-12-18T01:55:08.703895-05:00",
+   "event_type": "acquisition",
+   "summary": "Company acquires Florida Bancshares for ~$26.6M in all-stock/cash deal; pending litigation risks disclosed.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FWDI",
+   "accession": "0001683168-26-009621",
+   "decided": "2026-12-18T01:55:11.438867-05:00",
+   "event_type": "prelim_results_good",
+   "summary": "FY2026 results: 33% SOL per share growth; 8.5M SOL holdings; debt refinancing reduces interest expense.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ELDN",
+   "accession": "0001193125-26-501509",
+   "decided": "2026-12-18T01:55:18.108443-05:00",
+   "event_type": "other",
+   "summary": "Terminated $75M ATM offering; positive islet transplant trial data with tegoprubart immunosuppressant.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NEXT",
+   "accession": "0001612720-26-000066",
+   "decided": "2026-12-18T01:55:38.176038-05:00",
+   "event_type": "equity_financing",
+   "summary": "TotalEnergies affiliate to invest $121M for 22.8% stake; supports LNG Train 6 development",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CHMI",
+   "accession": "0001140361-26-048584",
+   "decided": "2026-12-18T01:55:42.662242-05:00",
+   "event_type": "acquisition",
+   "summary": "Stockholders approve merger with TPG Mortgage Investment Trust; closing expected December 21, 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "QSEA",
+   "accession": "0001829126-26-013564",
+   "decided": "2026-12-18T01:55:46.922227-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Nasdaq notification of non-compliance with annual meeting requirement; compliance plan due January 28, 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BNC",
+   "accession": "0001482541-26-000103",
+   "decided": "2026-12-18T01:55:55.272458-05:00",
+   "event_type": "strategic_review",
+   "summary": "YZiLabs granted consent to acquire additional 487k shares; fiscal year end changed to Dec 31.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "PRLD",
+   "accession": "0001193125-26-501323",
+   "decided": "2026-12-18T01:55:58.177341-05:00",
+   "event_type": "clinical_positive",
+   "summary": "Precision oncology company initiates PRT811+daraxonrasib combo trial for RAS-mutant pancreatic cancer in 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "AVO",
+   "accession": "0001802974-26-000053",
+   "decided": "2026-12-18T01:56:01.083602-05:00",
+   "event_type": "prelim_results_good",
+   "summary": "Q4 fiscal 2026 earnings announcement with updated investor presentation; Calavo acquisition integration ongoing.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NHP",
+   "accession": "0001140361-26-048570",
+   "decided": "2026-12-18T01:56:07.049707-05:00",
+   "event_type": "equity_financing",
+   "summary": "Completed $147.2M acquisition via stock + 14.95M share equity offering with forward sale agreements.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ADV",
+   "accession": "0001193125-26-501307",
+   "decided": "2026-12-18T01:56:09.346269-05:00",
+   "event_type": "exec_departure",
+   "summary": "CFO Christopher Growe departs Jan 1, 2027; Kenneth Hannah appointed replacement with significant severance protections.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ENTA",
+   "accession": "0001193125-26-501292",
+   "decided": "2026-12-18T01:56:13.523760-05:00",
+   "event_type": "exec_departure",
+   "summary": "Principal financial officer Harry Trout resigns; internal promotion of Controller Katie Capps as replacement.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SION",
+   "accession": "0001193125-26-501277",
+   "decided": "2026-12-18T01:56:20.225411-05:00",
+   "event_type": "exec_appointment",
+   "summary": "Board approves retention awards for CFO and CEO due to stock decline; retention risk signal.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BCBP",
+   "accession": "0001193125-26-501217",
+   "decided": "2026-12-18T01:56:24.775990-05:00",
+   "event_type": "exec_appointment",
+   "summary": "Wilbur Ross appointed to board; change of control agreements signed with 4 executives.",
    "entry_date": null,
    "entry": null
   }

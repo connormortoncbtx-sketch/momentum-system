@@ -4061,3 +4061,4 @@
 {"timestamp": "2026-12-17T23:07:21.894272+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected friday)", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-17T23:56:02.740491+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-17T23:56:02.742325+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected friday)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-18T06:56:30.716758+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 42 judged-eligible, new long 0, new short 16, open trades 446, diversified-book NAV 81.92", "metrics": {}, "errors": []}
