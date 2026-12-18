@@ -4080,3 +4080,18 @@ small Sharpe edge (< 0.1) is treated as a tie.
   2018-23, lower again 2024-26). Covered-call ETFs (QYLD/XYLD/JEPI): lower returns than SPY. Rejected as not worth the complexity.
 - Takeaway: to cut ACCOUNT risk the lever is the condor stake, not the sleeve. For the sleeve itself, a plain index (SPY or
   80/20 SPY/GLD) is the simple, robust choice; the 1/3 SPY/TLT/GLD mix had the smallest sleeve drawdown in holdout.
+
+## Collision rule test, SPY real quotes (Dec 17, 2026) -- research/condor_collision.py
+
+Pre-registered (in the script header). ThetaData SPY same-day quotes at 14:00 / 15:00 ET, 2018 - Oct 2026; live rules
+with $1 wings; collision = 3pm short lands on the 2pm long wing. A = tested strikes, B = shift that side out (live since Dec 14).
+
+| period | collision days | 3pm slot on them, mid (A vs B) | natural (A vs B) | t (A-B, mid / nat) | account growth A vs B (mid) |
+|---|---|---|---|---|---|
+| dev 2018-23 | 71 of 850 (8%) | +7.2% vs +9.4% | +5.9% vs +5.7% | -0.43 / 0.04 | 216% vs 281% |
+| holdout 2024-26 | 28 of 357 (8%) | +12.1% vs +6.7% | +12.8% vs +3.3% | 0.66 / 1.39 | 55,041% vs 50,630% |
+
+Decision rule (keep B only if it beats A in BOTH periods at mid): **switch to A when sizes match.** No difference is
+statistically significant; B wins the 3pm leg more often (69-71% vs 59-64%) but A earns more when it wins. The account-level
+growth/drawdown levels in this script are NOT comparable with the main backtest ($1 SPY wings, simplified fee/risk model)
+-- only the A-vs-B comparison is the result. 529 listed expiries returned no quotes.
