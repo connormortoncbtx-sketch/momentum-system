@@ -4111,3 +4111,19 @@ bid/ask spread is 3-5x SPY's (0.11-0.21 vs 0.04). Per slot, 2024-26, return on r
 3 DELAY: no flag; a 1-2 minute slip costs little (if anything later entries were slightly better at mid).
 Not acted on: the collision change was approved conditionally, but (1) changes the picture; live stake/pausing is
 Connor's decision. Open: SPX (SPXW) on the same test -- SPX liquidity is SPY-like, XSP is thin.
+
+## Dec 17-18, 2026 follow-ups (SPX, live fills, December, widened, SPY closed early)
+
+- live_fills.py: 19 real XSP fills vs ThetaData at the fill minute: fill = real mid - 0.010 on average (median -0.010),
+  +0.021 above natural. ThetaData's mid matched several fills to the cent; Alpaca's indicative feed was off by up to 0.12.
+- xsp_vs_spy.py with official S&P closes (FRED SP500): XSP implied move 12-15% below SPY's every year 2019-2026; per
+  trade at mid after fees 2024-26: SPY +8.7% / +17.7%, XSP +2.1% / -4.0% (2pm / 3pm ET).
+- spx_check.py: SPX implied move is like XSP's (SPY - 0.037 pts), so SPY's richness is SPY-specific; but SPX spreads are
+  SPY-tight and fees ~0.6% of risk -> 10-point wings per trade at mid: 2019-23 +1.4% / +5.9%, 2024-26 +5.6% / +0.5%;
+  account growth at 10% stake +91% / +61% per yr, 30% stake +11% / -39%.
+- dec_gap.py: December 2026, all 26 live entry minutes: XSP implied move below SPY's every time (avg -13.6%); XSP spreads
+  now 0.04-0.08 (near SPY's 0.04). December was a losing month on both (SPY wins 14/26, XSP 16/26).
+- xsp_widen.py: shorts $1 further out: wins 85-90% but credit ~0.10-0.13; still negative after fees.
+- spy_close_early.py (pre-registered): SPY condors bought back at 15:55 (small-account SPY): buyback costs nearly the whole
+  credit (2024-26 2pm-ET: credit 0.246, buyback 0.231), per trade -3% to -8% after doubled fees -> NOT viable. The SPY
+  edge is earned in the final minutes.
