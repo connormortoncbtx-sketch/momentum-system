@@ -4127,3 +4127,11 @@ Connor's decision. Open: SPX (SPXW) on the same test -- SPX liquidity is SPY-lik
 - spy_close_early.py (pre-registered): SPY condors bought back at 15:55 (small-account SPY): buyback costs nearly the whole
   credit (2024-26 2pm-ET: credit 0.246, buyback 0.231), per trade -3% to -8% after doubled fees -> NOT viable. The SPY
   edge is earned in the final minutes.
+
+## Pre-registered forward checks (Dec 18, 2026) -- automation/forward_check.py, in the weekly stake report
+
+1 GAP TRACKER (Connor's thesis: XSP may start pricing like SPY): XSP vs SPY implied move at 14:00/15:00 ET from the chain
+  logger. Trigger: daily median gap above -5% on 20 consecutive logged days -> re-test XSP with fresh quotes. Calibration:
+  December logger -11.5% vs ThetaData -13.6%.
+2 FORWARD TEST: from Dec 18 the live account trades XSP 1pm-CT only, 1 contract. After 40 settled trades: average
+  return on risk after fees > +3% per trade -> scale up; otherwise stop XSP until SPX size.

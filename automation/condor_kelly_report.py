@@ -87,6 +87,11 @@ def main():
         lines += odds_report(lines_only=True)
     except Exception as e:
         print(f"odds calibration unavailable: {e}")
+    try:                                                   # Dec 18: XSP pricing-gap tracker + forward test (forward_check.py)
+        from automation.forward_check import report as fwd_report
+        lines += fwd_report()
+    except Exception as e:
+        print(f"forward check unavailable: {e}")
     msg = "\n".join(lines)
     print(msg)
     print("::notice::condor stake report: " + msg.replace("\n", " || "))
