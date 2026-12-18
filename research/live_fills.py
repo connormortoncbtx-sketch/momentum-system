@@ -48,11 +48,11 @@ def main():
             q4 = []
             for (root, exp, right, k), side, _ in L:
                 r = OT.get_v2("/v2/hist/option/quote", root="XSP", exp=ds, strike=int(round(k * 1000)), right=right,
-                              start_date=ds, end_date=ds, ivl=60000, start_time=ms, end_time=ms, use_csv="false")
+                              start_date=ds, end_date=ds, ivl=60000, start_time=ms, end_time=ms + 120000, use_csv="false")
                 if not r:
                     q4 = None; break
                 df = pd.DataFrame(r); low = {c.lower(): c for c in df.columns}
-                b, a = float(df[low["bid"]].iloc[-1]), float(df[low["ask"]].iloc[-1])
+                b, a = float(df[low["bid"]].iloc[0]), float(df[low["ask"]].iloc[0])     # the bar at the fill minute
                 q4.append((side, b, a))
             if q4:
                 mid = sum(((b + a) / 2) * (1 if s == "sell" else -1) for s, b, a in q4)
