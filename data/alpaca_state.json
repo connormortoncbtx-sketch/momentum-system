@@ -1,27 +1,5 @@
 {
-  "week_open_value": 61224.79,
-  "positions": {
-    "DFTX": {
-      "shares": 193,
-      "entry_price_est": 30.9,
-      "hard_stop_pct": 7.0,
-      "activation_pct": 5.4,
-      "trail_pct": 4.5,
-      "alpha_score": 0.9904259999999999,
-      "weekly_vol": 9.06,
-      "composite_rank": 8,
-      "is_fallback": false,
-      "phase": 2,
-      "high_water_mark": 36.36,
-      "order_id": "6e235649-716f-4194-a950-f6faace48df8",
-      "hard_stop_order_id": null,
-      "hard_stop_price": null,
-      "entry_price_actual": 31.54,
-      "trail_order_id": "fe98041c-dae1-47a7-8f6f-9c9dc245d962",
-      "trail_qty": 193,
-      "upgrade_in_progress": false,
-      "reconciled_at": "2026-12-15T20:02:07.298703"
-    }
-  },
-  "entry_date": "2026-12-14"
+  "week_open_value": null,
+  "positions": {},
+  "entry_date": null
 }
