@@ -1,0 +1,26 @@
+name: Probe - today's condor results, all accounts (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      day: {description: 'YYYY-MM-DD (blank = today)', default: ''}
+      xsp_ref: {description: 'XSP price at the reference time (for the estimate if FRED has no close yet)', default: ''}
+      ref_time: {description: 'reference time, UTC HH:MM', default: '19:00'}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          DAY: ${{ inputs.day }}
+          XSP_REF: ${{ inputs.xsp_ref }}
+          XSP_REF_TIME: ${{ inputs.ref_time }}
+          MAIN_K: ${{ secrets.ALPACA_LIVE_KEY }}
+          MAIN_S: ${{ secrets.ALPACA_LIVE_SECRET }}
+          F1_K: ${{ secrets.ALPACA_FRIEND1_KEY }}
+          F1_S: ${{ secrets.ALPACA_FRIEND1_SECRET }}
+          F2_K: ${{ secrets.ALPACA_FRIEND2_KEY }}
+          F2_S: ${{ secrets.ALPACA_FRIEND2_SECRET }}
+        run: python automation/probes/day_check.py
