@@ -64,7 +64,15 @@ jobs:
       group: live-condor-1500
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - id: co        # Dec 18: GitHub's own network failed this checkout once (no trade, no message) -- retry once
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: main
+      - if: steps.co.outcome == 'failure'
+        run: sleep 20
+      - if: steps.co.outcome == 'failure'
+        uses: actions/checkout@v4
         with:
           ref: main
       - uses: actions/setup-python@v5
@@ -99,6 +107,13 @@ jobs:
             sleep $((RANDOM % 5 + 2))
           done
 
+      - name: Alert if this slot's job failed
+        if: failure()
+        env:
+          NTFY: ${{ secrets.NTFY_CHANNEL }}
+        run: |
+          [ -n "$NTFY" ] && curl -s -d "Condor job FAILED (main account, ${{ github.workflow }}) -- if it failed before the order, no trade was placed. Check GitHub Actions." "https://ntfy.sh/$NTFY" || true
+
 
   # Friends' SEPARATE Alpaca accounts (Dec 9, numbered Dec 14). Friend N = secrets ALPACA_FRIEND<N>_KEY /
   # ALPACA_FRIEND<N>_SECRET / NTFY_CHANNEL_FRIEND<N>, variables CONDOR_LIVE_FRIEND<N> ("yes" = live, else dry run) and
@@ -106,6 +121,7 @@ jobs:
   # friends run side by side (separate accounts, 1-2 contracts each: no real competition, and one-at-a-time could push
   # a third friend past the entry window). Same stake / slots / skips / tiers, own ledger.
   # Add a friend beyond 3: extend the matrix list.
+
   live-friend:
     # Dec 17 (Connor): no longer waits for the main account -- separate accounts and runners, 1-2 contracts each,
     # so running at the same time can't touch the main order; friends now enter at the tested time, not minutes later.
@@ -120,7 +136,15 @@ jobs:
       group: live-condor-friend${{ matrix.n }}-1500
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - id: co        # Dec 18: GitHub's own network failed this checkout once (no trade, no message) -- retry once
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: main
+      - if: steps.co.outcome == 'failure'
+        run: sleep 20
+      - if: steps.co.outcome == 'failure'
+        uses: actions/checkout@v4
         with:
           ref: main
       - uses: actions/setup-python@v5
@@ -155,6 +179,12 @@ jobs:
             [ $attempt -eq 5 ] && exit 1
             sleep $((RANDOM % 5 + 2))
           done
+      - name: Alert if this slot's job failed
+        if: failure()
+        env:
+          NTFY: ${{ secrets[format('NTFY_CHANNEL_FRIEND{0}', matrix.n)] }}
+        run: |
+          [ -n "$NTFY" ] && curl -s -d "Condor job FAILED (friend ${{ matrix.n }}, ${{ github.workflow }}) -- if it failed before the order, no trade was placed. Check GitHub Actions." "https://ntfy.sh/$NTFY" || true
 
   n1-shadow:
     # Dec 7: SHADOW ONLY -- logs what the N1 late-move model would say about today's condor slots (no trading effect)
