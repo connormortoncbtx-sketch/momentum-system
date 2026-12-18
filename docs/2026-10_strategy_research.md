@@ -4135,3 +4135,13 @@ Connor's decision. Open: SPX (SPXW) on the same test -- SPX liquidity is SPY-lik
   December logger -11.5% vs ThetaData -13.6%.
 2 FORWARD TEST: from Dec 18 the live account trades XSP 1pm-CT only, 1 contract. After 40 settled trades: average
   return on risk after fees > +3% per trade -> scale up; otherwise stop XSP until SPX size.
+
+## index_check.py (Dec 18, 2026) -- other small cash-settled index options (pre-registered)
+
+Entry mid - 0.01, $2.21 fees, official closes where FRED has them (MRUT: parity at 15:59), SPY range skip, smallest wing.
+- XSP (reference): 2019-23 -0.3%/trade, 2024-26 -0.4%/trade after fees (wins 73% / 59-65%); 10% stake -29%/yr -> no edge.
+- XND: only 40 scorable days of 1,037 pulled; 4-leg spread 0.46-1.59 of the wing (XSP 0.10-0.27); -7.9% to -22%/trade.
+  Too few trades to judge; too illiquid to trade either way.
+- MRUT: 45 scorable days of 1,144; spread 0.31-2.55 of the wing; -17%/trade. Too few to judge; too illiquid.
+- DJX: no scorable trades (daily expiries only since May 2026; quotes too thin).
+Conclusion: none of the small cash-settled index options is a better home than XSP; among them XSP is the most liquid.
