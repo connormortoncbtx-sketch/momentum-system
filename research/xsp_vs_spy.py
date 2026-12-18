@@ -82,6 +82,14 @@ def main():
                 print(f"::notice::{per} {slot} {und} n={len(g)}: implied move {g.M_pct.mean():.3f}% | short-strike gap {g.dist_pct.mean():.2f}% | "
                       f"credit mid {g.mid.mean():.3f} nat {g.nat.mean():.3f} (4-leg spread {g.spread.mean():.3f}) | paid at close {g.pay.mean():.3f} | "
                       f"wins {(g.pay < g.mid).mean()*100:.0f}% | RoR mid gross {g.ror_mid_gross.mean()*100:+.1f}% net {g.ror_mid.mean()*100:+.1f}% | nat net {g.ror_nat.mean()*100:+.1f}%")
+    # by year (Dec 17: live XSP spreads in Dec 2026 looked far tighter than the 2019-26 average -- has XSP converged?)
+    for y, g in R.groupby(R.d.dt.year):
+        line = []
+        for und in ("SPY", "XSP"):
+            h = g[g.und == und]
+            if len(h):
+                line.append(f"{und} n={len(h)} move {h.M_pct.mean():.3f}% spread {h.spread.mean():.3f} RoR mid net {h.ror_mid.mean()*100:+.1f}% nat {h.ror_nat.mean()*100:+.1f}%")
+        print(f"::notice::{y} (both slots): " + " | ".join(line))
     # same-day pairs
     P = R.pivot_table(index=["d", "slot"], columns="und", values=["mid", "pay", "M_pct", "S"]).dropna()
     print(f"::notice::paired same-day slots: {len(P)}; XSP/SPY price ratio {(P.S.XSP/P.S.SPY).mean():.4f}; implied move XSP-SPY {(P.M_pct.XSP-P.M_pct.SPY).mean():+.4f} pts; "
