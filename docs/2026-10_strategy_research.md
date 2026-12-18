@@ -4095,3 +4095,19 @@ Decision rule (keep B only if it beats A in BOTH periods at mid): **switch to A 
 statistically significant; B wins the 3pm leg more often (69-71% vs 59-64%) but A earns more when it wins. The account-level
 growth/drawdown levels in this script are NOT comparable with the main backtest ($1 SPY wings, simplified fee/risk model)
 -- only the A-vs-B comparison is the result. 529 listed expiries returned no quotes.
+
+## XSP check (Dec 17, 2026) -- research/xsp_check.py + research/xsp_vs_spy.py -- IMPORTANT
+
+ThetaData XSP same-day quotes, 1-minute, 14:00-14:05 / 15:00-15:05 ET, 2019 - Oct 2026 (761 usable expiry days; 918
+listed expiries had no quotes). Live rules, $1 wings, fees $2.21/condor. Settlement approximated from SPY's close.
+
+1 BASE: the live condor LOSES on XSP at the live 30% stake: account growth/yr -74% (2019-23) / -57% (2024-26) at mid
+fills, -99% at natural; SPY backtest on the same dates +749% / +12,194%.
+Why (xsp_vs_spy, same days, same rules): XSP's implied move is ~10-13% LOWER than SPY's on the same day (2024-26 2pm:
+0.222% vs 0.255%), so XSP pays less (credit -0.018) for strikes that sit closer (paid at close +0.030); and XSP's 4-leg
+bid/ask spread is 3-5x SPY's (0.11-0.21 vs 0.04). Per slot, 2024-26, return on risk at mid after fees: SPY 2pm +8.7%,
+3pm +17.7%; XSP 2pm +1.9%, 3pm -1.8%. XSP growth/yr at stake 5/10/15/30%: 2019-23 +14/+13/-3/-77%; 2024-26 -6/-22/-44/-92%.
+2 COLL (XSP): dev A -74% vs B -61% account growth; holdout A -57% vs B -80% -> rule says A; secondary given (1).
+3 DELAY: no flag; a 1-2 minute slip costs little (if anything later entries were slightly better at mid).
+Not acted on: the collision change was approved conditionally, but (1) changes the picture; live stake/pausing is
+Connor's decision. Open: SPX (SPXW) on the same test -- SPX liquidity is SPY-like, XSP is thin.
