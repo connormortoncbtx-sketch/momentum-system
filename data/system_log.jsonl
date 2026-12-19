@@ -4070,3 +4070,4 @@
 {"timestamp": "2026-12-18T23:05:53.074735+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-18T23:56:04.132166+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-19T00:49:27.149662+00:00", "workflow": "health_check", "status": "warning", "message": "Weekly health check complete", "metrics": {"entries_reviewed": 137, "workflows_covered": 26, "errors_in_period": 3, "warnings_in_period": 1, "result": "issues_found"}, "errors": []}
+{"timestamp": "2026-12-19T01:28:43.660968+00:00", "workflow": "health_check", "status": "info", "message": "Skipped: already ran 0.7h ago", "metrics": {}, "errors": []}
