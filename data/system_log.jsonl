@@ -4119,3 +4119,4 @@
 {"timestamp": "2026-12-19T06:37:41.097503+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Starting Stage 06: Report generator", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-19T06:37:41.570832+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Stage 06: Report generator complete", "metrics": {"stage": "06", "elapsed_sec": 0.5}, "errors": []}
 {"timestamp": "2026-12-19T06:37:41.571944+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Pipeline complete (40.1 min)", "metrics": {"elapsed_min": 40.1, "stages_run": 6}, "errors": []}
+{"timestamp": "2026-12-19T06:41:16.351621+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 42 judged-eligible, new long 0, new short 28, open trades 462, diversified-book NAV 81.83", "metrics": {}, "errors": []}
