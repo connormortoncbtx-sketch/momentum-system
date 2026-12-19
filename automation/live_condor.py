@@ -86,6 +86,11 @@ STEP, WAIT_S, MAX_STEPS = 0.01, 15, 24
 # vs a real fill of $0.15, above the $0.14 mid). The thin-credit and bad-quote checks therefore use the MID credit,
 # and the order never steps more than MAX_GIVE below the mid (nor below the natural or MIN_NAT).
 MAX_GIVE = 0.05
+# Dec 18 (Connor: "Do it"): start ABOVE the quoted mid. Alpaca's free feed is often stale-LOW (Dec 18: showed 0.21, real
+# mid 0.295), so a limit at that mid sits under the market and fills instantly at the bid (0.27) -- money left on the
+# table. Starting START_PAD above and stepping down lets the order find the real price (ThetaData check: 20 live fills
+# averaged real mid - 0.010; Dec 18 was -0.025). The entry-delay test showed a 1-2 minute later entry costs nothing.
+START_PAD = 0.08    # Dec 18: the feed was 0.085 low that day; 0.08 above, then 0.01 every 15 s (mid within ~2 min)
 
 
 # ------------------------------------------------------------------ http
@@ -291,8 +296,9 @@ def credit_of(st):
 
 
 def work_order(e, qty):
-    """Mid -> down in $0.01 steps every WAIT_S, floor = max(natural, CURRENT mid - MAX_GIVE, MIN_NAT); returns (status, credit, steps)."""
-    price, steps = max(e["mid"], e["natural"]), 0
+    """Mid + START_PAD -> down in $0.01 steps every WAIT_S, floor = max(natural, CURRENT mid - MAX_GIVE, MIN_NAT);
+    returns (status, credit, steps)."""
+    price, steps = round(max(e["mid"], e["natural"]) + START_PAD, 2), 0
     e["mid0"] = e["mid"]
     while True:
         o = place(e["legs"], qty, price)
@@ -327,7 +333,7 @@ def work_order(e, qty):
         except Exception:
             pass
         floor = max(e["natural"], e["mid"] - MAX_GIVE, MIN_NAT)
-        nxt = round(max(floor, min(price - STEP, e["mid"])), 2)   # above a fresh mid? drop straight to it
+        nxt = round(max(floor, min(price - STEP, e["mid"] + START_PAD)), 2)   # far above a fresh mid? drop to mid + pad
         if steps > MAX_STEPS:
             return "no fill (stayed within $0.05 of the mid)", None, steps
         price = nxt                      # at the floor it re-rests there; the floor moves with the fresh mid
