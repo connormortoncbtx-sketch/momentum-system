@@ -97,6 +97,7 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
           DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+          DB_CAP_USD: '11'
           SIDE: ${{ inputs.mode }}
           ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
           RESEARCH_DATA: research_data
