@@ -1,0 +1,14 @@
+name: Probe - Databento cost estimate (free, no purchase)
+on: workflow_dispatch
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q databento
+      - env:
+          DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+        run: python research/probes/databento_cost.py
