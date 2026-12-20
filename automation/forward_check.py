@@ -69,8 +69,58 @@ def forward_lines():
     return [line]
 
 
+# 3 VOLUME WATCH (Dec 19, Connor: "nearly 3 years of trading is not insignificant"). Backtest: on the 1pm-CT slot,
+#   2024-26 trades on high- or low-volume days (SPY volume 10:30 -> 14:00 ET vs its prior-20-day average; tails = <= 0.74x
+#   or >= 1.14x, the dev-period 20th/80th percentiles) beat middling days by +4.7 pts/trade (t ~0.6), but 2019-23 showed
+#   the opposite. Watch item only: each live trade is tagged with its bucket; compared at the 40-trade review. No rule.
+VOL_LO, VOL_HI = 0.74, 1.14
+
+
+def volume_buckets(dates):
+    import os, json as _j, urllib.request as U, urllib.parse as P
+    import pandas as pd
+    k, s_ = os.environ.get("ALPACA_API_KEY"), os.environ.get("ALPACA_SECRET_KEY")
+    if not k or not dates:
+        return {}
+    start = (pd.Timestamp(min(dates)) - pd.Timedelta(days=45)).strftime("%Y-%m-%d")
+    out, tok = [], None
+    while True:
+        q = dict(timeframe="5Min", start=start, limit=10000, feed="iex" if os.environ.get("VOL_FEED") == "iex" else "sip")
+        if tok:
+            q["page_token"] = tok
+        js = _j.loads(U.urlopen(U.Request("https://data.alpaca.markets/v2/stocks/SPY/bars?" + P.urlencode(q),
+                                          headers={"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s_}), timeout=60).read())
+        out += js.get("bars") or []; tok = js.get("next_page_token")
+        if not tok:
+            break
+    b = pd.DataFrame(out)
+    b["ts"] = pd.to_datetime(b.t).dt.tz_convert("America/New_York")
+    b["d"] = b.ts.dt.strftime("%Y-%m-%d"); b["tm"] = b.ts.dt.strftime("%H:%M")
+    v = b[(b.tm >= "10:30") & (b.tm < "14:00")].groupby("d").v.sum()
+    rv = v / v.shift(1).rolling(20, min_periods=15).mean()
+    return {d: ("low" if x <= VOL_LO else "high" if x >= VOL_HI else "middle") for d, x in rv.dropna().items() if d in dates}
+
+
+def volume_lines():
+    p = ROOT / "data/live_condor_ledger.jsonl"
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    r = {x["date"]: x["ror"] for x in rows if "ror" in x and x.get("date", "") >= START}
+    try:
+        bk = volume_buckets(set(r))
+    except Exception as e:
+        return [f"Volume watch: unavailable ({str(e)[:80]})"]
+    if not bk:
+        return ["Volume watch (high/low vs middling SPY volume): no tagged trades yet"]
+    grp = {}
+    for d, x in r.items():
+        if d in bk:
+            grp.setdefault("tails" if bk[d] != "middle" else "middle", []).append(x)
+    f = lambda g: f"{len(grp.get(g, []))} trades, avg {sum(grp[g]) / len(grp[g]) * 100:+.1f}%" if grp.get(g) else "0 trades"
+    return [f"Volume watch (no rule): high/low-volume days {f('tails')} | middling days {f('middle')} -- backtest 2024-26 said tails +4.7 pts better (weak)"]
+
+
 def report():
-    return gap_lines() + forward_lines()
+    return gap_lines() + forward_lines() + volume_lines()
 
 
 if __name__ == "__main__":

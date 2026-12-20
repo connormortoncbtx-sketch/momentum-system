@@ -19,6 +19,8 @@ jobs:
         env:
           NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL }}
           CONDOR_STAKE_PCT: ${{ vars.CONDOR_STAKE_PCT }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python automation/condor_kelly_report.py
       - name: Commit (ratios only)
         run: |
