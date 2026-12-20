@@ -4162,3 +4162,12 @@ A (trade only middling days): middle beat the tails by +10.7 / +6.9 pts in 2019-
 B1 (shorts +$1 on middling days): wins 85-90% but -5.0 / -1.9 pts (14:00) and -0.2 / +5.0 pts (15:00) -> fails.
 B2 ($2 wings on middling days): -1.3 / +0.9 pts (14:00); +1.8 / +5.4 pts (15:00) -> fails the +2 bar in dev, but it is the
   only variant positive in both periods. Near miss only; not adopted. Volume closed as a line of research.
+
+## Live changes Dec 19, 2026 (Connor's call)
+
+- 15:00 ET slot RETIRED in code (CONDOR_ALLOW_15=yes re-enables). The 14:00 slot's size is unchanged (stake still divided by
+  the slots listed in CONDOR_SLOTS).
+- VOLUME RULE on the 14:00 slot: skip when SPY volume 10:30 -> entry is middling (0.74x-1.14x its 20-day norm). This FAILED
+  its pre-registered test (volume_skip.py / volume_mid.py) and is adopted on Connor's judgement, judged forward: skipped days
+  are logged as shadow trades and scored in the weekly report (automation/forward_check.py) against the traded days.
+  CONDOR_VOLUME_RULE=off disables. Applies to the friends' accounts too (same code and variables).

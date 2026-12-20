@@ -161,6 +161,37 @@ def range_ratio(today):
     return (max(b["h"] for b in m) - min(b["l"] for b in m)) / mean_rng
 
 
+# Dec 19 (Connor: "Drop the 2pm entirely, and implement the middling rule"): skip the 14:00 ET entry when SPY's volume
+# since 10:30 is MIDDLING vs its prior-20-day norm for the same window (between VOL_LO and VOL_HI = the backtest's dev
+# 20th/80th percentiles), i.e. trade only unusually quiet or unusually busy afternoons. NOTE: this FAILED its pre-
+# registered test (research/volume_skip.py, volume_mid.py: 2019-23 -6%/trade on the traded days, 2024-26 +3 to +5%;
+# t ~0.6-1.3). Adopted on Connor's call; skipped days are logged as SHADOW trades (planned strikes + credit) so
+# automation/forward_check.py scores live-traded vs skipped days on real settlements. CONDOR_VOLUME_RULE=off disables.
+VOL_LO, VOL_HI = 0.74, 1.14
+
+
+def volume_ratio(today):
+    """SPY volume 10:30 ET -> the latest bar available now, vs the same clock window on the prior 20 sessions."""
+    b = stock_bars(PROXY, "5Min", dt.datetime.combine(today - dt.timedelta(days=45), dt.time(0, 0), ET).isoformat())
+    if not b:
+        return None
+    rows = []
+    for x in b:
+        t = dt.datetime.fromisoformat(x["t"].replace("Z", "+00:00")).astimezone(ET)
+        rows.append((t.date(), t.strftime("%H:%M"), float(x["v"])))
+    todays = [r for r in rows if r[0] == today and r[1] >= "10:30"]
+    if not todays:
+        return None
+    cut = max(r[1] for r in todays)                      # last bar we can see (the free feed lags ~15 min)
+    def win(d):
+        return sum(v for dd, tm, v in rows if dd == d and "10:30" <= tm <= cut)
+    prior = sorted({r[0] for r in rows if r[0] < today})[-20:]
+    hist = [win(d) for d in prior if win(d) > 0]
+    if len(hist) < 15:
+        return None
+    return win(today) / (sum(hist) / len(hist))
+
+
 def contracts_today(today):
     out, tok = {}, None
     while True:
@@ -412,6 +443,11 @@ def main():
     slot = next((h for h in slots if SLOTS[h]["start"] <= now.time() <= SLOTS[h]["end"]), None)
     if slot is None:
         print(f"::notice::live condor: outside the entry windows {slots} ({now:%H:%M} ET) -- reconcile only"); return
+    if slot == 15 and (os.environ.get("CONDOR_ALLOW_15") or "").lower() != "yes":
+        # Dec 19 (Connor: "Drop the 2pm entirely"): the 15:00 ET slot is retired (real-quote XSP backtest about -4% to -6%
+        # per trade in 2024-26). Sizing of the 14:00 slot is NOT changed: the stake is still divided by the slots listed in
+        # CONDOR_SLOTS, so each trade keeps its old size. CONDOR_ALLOW_15=yes re-enables it.
+        print("::notice::live condor: 15:00 ET slot retired (Dec 19) -- nothing to do"); return
     K_MOVE, RANGE_CUT = SLOTS[slot]["k"], SLOTS[slot]["cut"]
     if not api("GET", "/v2/clock").get("is_open"):
         print("::notice::live condor: market closed"); return
@@ -449,6 +485,12 @@ def main():
         print("::notice::live condor: paused -- account below the floor rule"); return
     rr = range_ratio(now.date())
     row["range_ratio"] = round(rr, 3) if rr is not None else None
+    vol_on = slot == 14 and (os.environ.get("CONDOR_VOLUME_RULE") or "on").lower() != "off"
+    try:
+        vr = volume_ratio(now.date()) if vol_on else None
+    except Exception:
+        vr = None
+    row["vol_ratio"] = round(vr, 3) if vr is not None else None
     sizing_note = ""
     try:
         e = price_condor(now.date())
@@ -480,7 +522,8 @@ def main():
     plan = (f"XSP {e['spot']:.2f}, implied move {e['move']:.2f}; sell {e['ps']:g}/{e['cs']:g}, buy {e['ps'] - e['wp']:g}/"
             f"{e['cs'] + e['wc']:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(WR - e['mid']) * 100 * qty:,.0f} at mid; "
             + (f"strike collision with the earlier slot: {'; '.join(e['notes'])}; " if e["notes"] else "") +
-            f"SPY range so far {('%.2f' % rr) if rr is not None else 'n/a'}x its 20-day mean (skip >= {RANGE_CUT})" + sizing_note)
+            f"SPY range so far {('%.2f' % rr) if rr is not None else 'n/a'}x its 20-day mean (skip >= {RANGE_CUT})"
+            + (f"; SPY volume since 10:30 {vr:.2f}x normal (skip if {VOL_LO}-{VOL_HI}x)" if vol_on and vr is not None else "") + sizing_note)
     acct = api("GET", "/v2/account")
     obp = float(acct.get("options_buying_power") or 0)
     need = (WR - max(e["mid"] - MAX_GIVE, 0)) * 100 * qty
@@ -490,6 +533,11 @@ def main():
         row["status"] = f"skipped: account too small for a second slot ({pct * 100:.0f}% of the account < 1 contract)"
     elif rr is not None and rr >= RANGE_CUT:
         row["status"] = "skipped: high range day"
+    elif vol_on and vr is not None and VOL_LO < vr < VOL_HI:
+        row["status"] = "skipped: middling volume"
+        # shadow trade (strikes and per-$1 credits only -- no quantities): scored later by automation/forward_check.py
+        row["shadow"] = {"ps": e["ps"], "cs": e["cs"], "wp": e["wp"], "wc": e["wc"], "mid": round(e["mid"], 3),
+                         "natural": round(e["natural"], 3), "risk_w": WR}
     elif e["mid"] < MIN_NAT * W:
         row["status"] = "skipped: credit too small"
     elif obp < need:
