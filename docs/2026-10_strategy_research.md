@@ -4173,3 +4173,18 @@ B2 ($2 wings on middling days): -1.3 / +0.9 pts (14:00); +1.8 / +5.4 pts (15:00)
   CONDOR_VOLUME_RULE=off disables. Applies to the friends' accounts too (same code and variables).
 - Dec 19 evening (Connor: "too few trades"): volume rule turned OFF by default (CONDOR_VOLUME_RULE=on re-enables); the
   ratio is still logged on every 1pm trade for the weekly volume watch. The 15:00 slot stays retired.
+
+## COMPLETE 2024-26 XSP data (Dec 19, 2026) -- Databento fills ThetaData's Jul 2024 - Apr 2026 hole
+
+Databento cross-check (59 days, contract by contract at 14:00 ET): identical to ThetaData (median |mid diff| $0.000;
+both are the OPRA record). Gap pull: 454 of 460 days, $8.46 (+$1.18 cross-check). Settlement: SPY-based estimate
+(FRED unreachable). rules_now.py, live rules (1pm-CT only, range skip), 590 trades 2024-01 .. 2026-10:
+- volume rule OFF: win 72%; per trade after fees -0.4% at real fills (mid - 0.01), +0.9% at mid; t -0.20.
+  By year: 2024 -0.8%, 2025 -1.6%, 2026 +1.5% per trade. Growth at 15%/trade: -53%/yr at fills, -29%/yr at mid
+  (max drawdown -93% / -85%); at 10%: -30% / -8% per yr.
+- volume rule ON: 271 trades, win 68%, -3.4%/trade at fills (t -1.06): worse; the earlier +3% came from the partial data.
+xsp_trends.py, 34 months: credit minus payout per $1 before fees 0.018 (2024) -> 0.031 (2026), t +0.70; win 71% -> 73%;
+spread 0.185 -> 0.126 (t -1.2); XSP vs SPY implied move -9.8% -> -12.3% (t -2.8, months with SPY quotes only).
+Quarterly edge per $1 before fees ($0.022 fees): 24Q1 -0.013, Q2 +0.058, Q3 +0.016, Q4 +0.008, 25Q1 +0.036, Q2 +0.014,
+Q3 +0.007, Q4 +0.063, 26Q1 -0.002, Q2 +0.001, Q3 +0.061, Q4(16d) +0.150. No significant trend; recent quarters strong
+but 2026 Q1-Q2 were flat.
