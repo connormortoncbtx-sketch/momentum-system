@@ -31,7 +31,15 @@ def main():
     gg = f5.groupby("d"); DD = pd.DataFrame({"o": gg.open.first(), "h": gg.high.max(), "l": gg.low.min()})
     rng20 = ((DD.h - DD.l) / DD.o).shift(1).rolling(20, min_periods=15).mean()
     rr = {et: (lambda pr: (pr.high.max() - pr.low.min()) / DD.o / rng20)(f5[f5.tm < et].groupby("d")) for et in SLOTS}
-    raw = urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500", timeout=60).read()
+    import time
+    for i in range(4):                     # FRED sometimes 403s bare scripted requests: send a browser UA, retry
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+                                         headers={"User-Agent": "Mozilla/5.0 (research script)"}), timeout=60).read(); break
+        except Exception:
+            if i == 3:
+                raise
+            time.sleep(10 * (i + 1))
     fr = pd.read_csv(io.BytesIO(raw)); fr.columns = ["d", "v"]; fr["d"] = pd.to_datetime(fr.d)
     spx = pd.to_numeric(fr.v, errors="coerce").groupby(fr.d).last().dropna()
     X = pd.read_parquet(f"{RAW}/xsp_1m.parquet"); X["d"] = pd.to_datetime(X.d)
