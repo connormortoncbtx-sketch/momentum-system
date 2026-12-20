@@ -4188,3 +4188,14 @@ spread 0.185 -> 0.126 (t -1.2); XSP vs SPY implied move -9.8% -> -12.3% (t -2.8,
 Quarterly edge per $1 before fees ($0.022 fees): 24Q1 -0.013, Q2 +0.058, Q3 +0.016, Q4 +0.008, 25Q1 +0.036, Q2 +0.014,
 Q3 +0.007, Q4 +0.063, 26Q1 -0.002, Q2 +0.001, Q3 +0.061, Q4(16d) +0.150. No significant trend; recent quarters strong
 but 2026 Q1-Q2 were flat.
+
+## xsp_search.py (Dec 19, 2026) -- pre-registered parameter search, 420 variants
+
+Selection on DEV (2024-01..2025-06) only; judged on HOLDOUT A (2025-07..2026-10) and HOLDOUT B (2019-2023).
+SELECTED: CONDOR, shorts at 0.5 x the implied move both sides, $2 wings, range skip >= 1.4:
+  DEV +5.1%/trade (n 314) | HOLDOUT A +3.8% (n 263) | HOLDOUT B +0.1% (n 424) -> PASSES (A >= +3%, B >= 0).
+  Growth in A: 5%/trade +36%/yr, 10% +61%/yr, 15% +64%/yr. In B: -3% / -11% / -24% per yr (break-even edge, swings).
+The dev top 10 is one region (k 0.5-0.75, $2-3 wings, skip 1.2-1.4): holdout A +1.8 to +4.0%, B -2.3 to +1.0%.
+Across all 420 variants dev rank barely predicts holdout (rank corr +0.18): the region, not the exact pick, is the finding.
+Read: closer shorts + $2 wings works after 2024; 2019-23 is about break-even. Settlement = SPY-based estimate (bias ~0.3
+pts/trade against short options, a bit larger for closer strikes). Fill = mid - 0.01.
