@@ -4145,3 +4145,11 @@ Entry mid - 0.01, $2.21 fees, official closes where FRED has them (MRUT: parity 
 - MRUT: 45 scorable days of 1,144; spread 0.31-2.55 of the wing; -17%/trade. Too few to judge; too illiquid.
 - DJX: no scorable trades (daily expiries only since May 2026; quotes too thin).
 Conclusion: none of the small cash-settled index options is a better home than XSP; among them XSP is the most liquid.
+
+## volume_skip.py (Dec 19, 2026) -- lingering volume as a skip signal (pre-registered)
+
+XSP condor, live rules after the range skip, real quotes, official settlement, mid - 0.01, fees. SPY relative volume
+10:30->entry (RV_SESSION) and last hour before entry (RV_LASTHR) vs the prior 20 days; skip top 20% (dev cutoff).
+2019-23: high-volume trades did worse (gap -6 to -10 pts). 2024-26: they did BETTER (gap +3.5 to +12.6 pts).
+Rank correlation of volume with the late move relative to the implied move: -0.03 to +0.13 (about zero).
+All 4 candidate rules fail (must pass both periods). Busy days are already priced in by the options.
