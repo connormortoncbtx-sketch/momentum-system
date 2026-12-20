@@ -66,6 +66,9 @@ def main():
                     r["status"] = "skip: no quotes"
                 else:
                     mid = sum(-s * sum(x) / 2 for x, (_, _, s) in zip(qq, L))
+                    # the live code's own guards: max loss must be 40-98% of the wing, credit >= $0.05
+                    if not (0.02 <= mid <= 0.60) or mid < 0.05:
+                        r["status"] = "skip: bad quotes / credit too small"; rows.append(r); continue
                     pay = sum(-s * (max(settle - kk, 0) if rt == "C" else max(kk - settle, 0)) for kk, rt, s in L)
                     for tag, cr in (("live", mid - 0.01), ("mid", mid)):
                         r[tag] = max((cr - pay) / (1 - cr), -1) - 2.21 / (100 * (1 - cr))
