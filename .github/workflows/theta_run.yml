@@ -20,6 +20,10 @@ on:
         description: 'Start the Theta Terminal (no = cached raw data only)'
         required: false
         default: 'yes'
+      save:
+        description: 'Save the raw cache even without the terminal (yes = e.g. a Databento pull)'
+        required: false
+        default: 'no'
 
 permissions:
   contents: write
@@ -38,7 +42,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install
-        run: pip install "pandas>=2.0" pyarrow alpaca-py anthropic scipy requests
+        run: pip install "pandas>=2.0" pyarrow alpaca-py anthropic scipy requests databento
       - uses: actions/setup-java@v5
         if: inputs.terminal != 'no'
         with:
@@ -92,6 +96,7 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+          DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
           SIDE: ${{ inputs.mode }}
           ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
           RESEARCH_DATA: research_data
@@ -100,7 +105,7 @@ jobs:
           RAW_DIR: ${{ runner.temp }}/theta_raw
         run: python "research/${{ inputs.script }}.py"
       - name: Save raw ThetaData cache
-        if: always() && inputs.terminal != 'no'
+        if: always() && (inputs.terminal != 'no' || inputs.save == 'yes')
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/theta_raw
