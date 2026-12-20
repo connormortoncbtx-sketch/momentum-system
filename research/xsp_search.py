@@ -112,12 +112,30 @@ def main():
     corr = S_[["mean_DEV", "mean_A"]].dropna().corr(method="spearman").iloc[0, 1]
     print(f"::notice::does dev ranking predict holdout? rank corr across variants DEV vs A: {corr:+.2f}")
     sel = R[R.v == best].set_index("d").ror
+    stake_table(sel, pd.to_datetime(pd.Series(sorted(set(R.d)))))
     days = pd.Series(1.0, index=pd.to_datetime(sorted(set(R.d))))
     for p, lo, hi in (("HOLDOUT A", "2025-07-01", "2026-12-31"), ("HOLDOUT B", "2019-01-01", "2023-12-31")):
         x = sel[(sel.index >= lo) & (sel.index <= hi)]; idx = days[(days.index >= lo) & (days.index <= hi)].index
         yrs = max((idx.max() - idx.min()).days / 365.25, 0.1)
         print(f"::notice::{p} growth for the selected variant: " + " | ".join(
             f"{int(st*100)}%/trade {((1 + st * x).prod() ** (1 / yrs) - 1) * 100:+.0f}%/yr" for st in (0.05, 0.10, 0.15)) + f" ({len(x)} trades)")
+
+
+def stake_table(sel, all_days):
+    """Dec 19 (Connor: "what is the optimal stake... did you test 30%?"): growth by stake per period + the growth-
+    maximising (Kelly) stake, with drawdown. Stake = share of the account at risk per trade."""
+    for p, lo, hi in (("DEV 2024-01..2025-06", "2024-01-01", "2025-06-30"), ("HOLDOUT A 2025-07..2026-10", "2025-07-01", "2026-12-31"),
+                      ("HOLDOUT B 2019-23", "2019-01-01", "2023-12-31"), ("ALL 2024-26", "2024-01-01", "2026-12-31")):
+        x = sel[(sel.index >= lo) & (sel.index <= hi)]
+        idx = all_days[(all_days >= lo) & (all_days <= hi)]
+        yrs = max((idx.max() - idx.min()).days / 365.25, 0.1)
+        grid = np.arange(0.01, 0.61, 0.01)
+        lg = [np.log1p(st * x).sum() for st in grid]; kel = grid[int(np.argmax(lg))]
+        line = []
+        for st in (0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50):
+            eq = (1 + st * x).cumprod(); dd = (eq / eq.cummax() - 1).min()
+            line.append(f"{int(st*100)}%: {(eq.iloc[-1] ** (1 / yrs) - 1) * 100:+.0f}%/yr (DD {dd*100:.0f}%)")
+        print(f"::notice::STAKES {p} ({len(x)} trades): Kelly-optimal {kel*100:.0f}% | " + " | ".join(line))
 
 
 if __name__ == "__main__":
