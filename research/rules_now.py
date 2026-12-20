@@ -78,14 +78,20 @@ def main():
                     # the live code's own guards: max loss must be 40-98% of the wing, credit >= $0.05
                     if not (0.02 <= mid <= 0.60) or mid < 0.05:
                         r["status"] = "skip: bad quotes / credit too small"; rows.append(r); continue
-                    pay = sum(-s * (max(settle - kk, 0) if rt == "C" else max(kk - settle, 0)) for kk, rt, s in L)
+                    # Dec 19 sensitivity test: LIMIT=<sd> adds N(0, sd) noise to the settlement (averaged over 200 draws)
+                    # to measure how much settlement error biases results (short-option payout is convex near strikes)
+                    sd = float(os.environ.get("LIMIT") or 0)
+                    sets = settle + (np.random.default_rng(abs(hash(str(d))) % 2**32).normal(0, sd, 200) if sd > 0 else np.zeros(1))
+                    pays = np.array([sum(-s * (max(st - kk, 0) if rt == "C" else max(kk - st, 0)) for kk, rt, s in L) for st in sets])
+                    pay = float(pays.mean())
                     for tag, cr in (("live", mid - 0.01), ("mid", mid)):
-                        r[tag] = max((cr - pay) / (1 - cr), -1) - 2.21 / (100 * (1 - cr))
+                        r[tag] = float(np.mean([max((cr - p_) / (1 - cr), -1) for p_ in pays])) - 2.21 / (100 * (1 - cr))
                     r["win"] = pay < mid - 0.01
         rows.append(r)
     R = pd.DataFrame(rows).set_index("d")
     T = R[R.status == "traded"]
     yrs = (R.index.max() - R.index.min()).days / 365.25
+    print(f"::notice::extra settlement noise sd {os.environ.get('LIMIT') or 0}")
     print(f"::notice::volume rule {'ON' if VOL else 'OFF'}; by year: " + ", ".join(f"{y}: {n} trades, {T[T.index.year == y].live.mean()*100:+.1f}%/trade, wins {T[T.index.year == y].win.mean()*100:.0f}%" for y, n in T.index.year.value_counts().sort_index().items()))
     print(f"::notice::{len(R)} expiry days {R.index.min():%Y-%m-%d}..{R.index.max():%Y-%m-%d}: " + ", ".join(f"{k} {v}" for k, v in R.status.value_counts().items()))
     print(f"::notice::traded {len(T)} ({len(T)/yrs:.0f}/yr, {len(T)/yrs/52:.1f}/wk) | win rate {T.win.mean()*100:.0f}% | "
