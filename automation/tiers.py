@@ -15,7 +15,9 @@ runs and dry spells by rule, not by mood).
 import json, math, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TIER2_EQUITY = float(os.environ.get("CONDOR_TIER2_EQUITY") or 1100)
+# Dec 19 (Connor: accepts 15% per trade): $2 wings once one $2 condor (~$130 max loss at 0.5x-move shorts) is <= ~15%
+# of the account -> $870 (was $1,100). Back to $1 below 80% of that ($696).
+TIER2_EQUITY = float(os.environ.get("CONDOR_TIER2_EQUITY") or 870)
 WING_PCTS = {1: 0.15, 2: 0.27}
 MILESTONES = [(2000, "Account has held above ~$2,000 for 10 trading days: time to check the Tradier move (margin "
                      "account, Level 3, funding from Kelly) -- see the Tradier transition plan."),

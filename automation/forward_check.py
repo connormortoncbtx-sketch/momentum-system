@@ -19,7 +19,7 @@ import glob, json, re, statistics as stt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-START = "2026-12-18"
+START = "2026-12-21"     # Dec 19: restarted for the new setup (0.5x-move shorts, $2 wings at $870+)
 N_DECIDE, BAR = 40, 0.03
 GAP_TRIGGER, GAP_DAYS = -5.0, 20
 

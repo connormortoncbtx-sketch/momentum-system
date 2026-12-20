@@ -75,7 +75,9 @@ RANGE_CUT, MIN_NAT = 1.4, 0.05
 # 15: 3pm, shorts 0.5 implied moves out (the 3pm paper account's tested setup), skip when range >= 1.5x (top ~10%
 #     by 3pm in the 2020-26 skip study). Each slot gets CONDOR_STAKE_PCT / (number of slots); the 2pm slot always
 #     trades at least 1 contract, any other slot SKIPS when its share can't cover one contract.
-SLOTS = {14: dict(start=dt.time(13, 58), end=dt.time(14, 30), k=1.0, cut=1.4),
+# Dec 19 (Connor, after research/xsp_search.py passed its pre-registered holdouts): 14:00 shorts at 0.5 x the implied move
+# (was 1.0); $2 wings via the tier rule once one $2 condor is <= ~15% of the account (tiers.TIER2_EQUITY $870).
+SLOTS = {14: dict(start=dt.time(13, 58), end=dt.time(14, 30), k=0.5, cut=1.4),
          15: dict(start=dt.time(14, 58), end=dt.time(15, 20), k=0.5, cut=1.5)}
 # Floor rule (Connor, Nov 24): below this account equity one contract is far above the ~30% stake -> pause and ask.
 FLOOR = float(os.environ.get("CONDOR_FLOOR") or 180)

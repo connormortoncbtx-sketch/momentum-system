@@ -4199,3 +4199,11 @@ The dev top 10 is one region (k 0.5-0.75, $2-3 wings, skip 1.2-1.4): holdout A +
 Across all 420 variants dev rank barely predicts holdout (rank corr +0.18): the region, not the exact pick, is the finding.
 Read: closer shorts + $2 wings works after 2024; 2019-23 is about break-even. Settlement = SPY-based estimate (bias ~0.3
 pts/trade against short options, a bit larger for closer strikes). Fill = mid - 0.01.
+
+## Live change Dec 19, 2026 (Connor approved; stake 15%/trade accepted)
+- 14:00 ET shorts at 0.5 x the implied move (was 1.0), range skip 1.4 unchanged, 15:00 slot retired, volume rule off.
+- Wings: $1 until the account has closed above $870 on 10 straight days, then $2 (tiers.TIER2_EQUITY 870, was 1,100);
+  back to $1 below $696. One $2 condor then risks <= ~15% of the account.
+- Stake curve (xsp_search.py, selected variant): Kelly 13% (holdout 2025-26) / 16% (dev); 30% loses (-36%/yr in the
+  holdout). Forward test restarted Dec 21: 40 trades, bar +3%/trade after fees.
+- Bridge period ($1 wings, 0.5x shorts): search result for that cell was holdout A +2.5%, B -2.3% -- weaker than $2 wings.
