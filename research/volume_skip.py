@@ -15,6 +15,9 @@ PRE-REGISTERED (written before any result):
   pass      a rule passes only if in BOTH dev 2019-2023 and holdout 2024-Oct 2026: the skipped trades' mean return is at
             least 5 points below the kept trades', AND removing them raises the slot's mean return per trade. With 4
             candidates, one chance pass in one period is expected; it must pass both periods.
+FOLLOW-UP (Dec 19, Connor: "should we be skipping the low volume days?"), stated before running: SIDE=low skips the
+  BOTTOM 20% instead (cutoff = dev 20th percentile), same pass bar in both periods. Written after seeing the top-20%
+  results, so it is a 5th-8th look at the same data: treat a single pass with extra suspicion.
 Also reported (no decision): rank correlation of each feature with the size of the move from entry to the close.
 Aggregates only.
 """
@@ -115,15 +118,16 @@ def main():
     verdict = {}
     for slot in SLOTS:
         for feat in ("RV_SESSION", "RV_LASTHR"):
-            cut = R[dev & (R.slot == slot)][feat].quantile(0.80)
+            low = os.environ.get("SIDE") == "low"
+            cut = R[dev & (R.slot == slot)][feat].quantile(0.20 if low else 0.80)
             ok = []
             for per, m in (("2019-23", dev), ("2024-26", ~dev)):
                 Y = R[m & (R.slot == slot)]
-                hi, lo = Y[Y[feat] >= cut], Y[Y[feat] < cut]
+                hi, lo = (Y[Y[feat] <= cut], Y[Y[feat] > cut]) if low else (Y[Y[feat] >= cut], Y[Y[feat] < cut])
                 rho = Y[feat].corr(Y.late_vs_implied, method="spearman")
                 gap = (hi.ror.mean() - lo.ror.mean()) * 100
                 ok.append(gap <= -5 and lo.ror.mean() > Y.ror.mean())
-                print(f"::notice::{slot} ET {feat} (skip >= {cut:.2f}x) {per}: skipped n={len(hi)} mean {hi.ror.mean()*100:+.1f}% "
+                print(f"::notice::{slot} ET {feat} (skip {'<=' if low else '>='} {cut:.2f}x) {per}: skipped n={len(hi)} mean {hi.ror.mean()*100:+.1f}% "
                       f"(big losses {(hi.ror <= -0.5).mean()*100:.0f}%) vs kept n={len(lo)} {lo.ror.mean()*100:+.1f}% "
                       f"(big losses {(lo.ror <= -0.5).mean()*100:.0f}%) | gap {gap:+.1f} pts | late move vs implied: rank corr {rho:+.2f}")
             verdict[(slot, feat)] = all(ok)
