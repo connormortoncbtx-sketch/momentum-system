@@ -4171,3 +4171,5 @@ B2 ($2 wings on middling days): -1.3 / +0.9 pts (14:00); +1.8 / +5.4 pts (15:00)
   its pre-registered test (volume_skip.py / volume_mid.py) and is adopted on Connor's judgement, judged forward: skipped days
   are logged as shadow trades and scored in the weekly report (automation/forward_check.py) against the traded days.
   CONDOR_VOLUME_RULE=off disables. Applies to the friends' accounts too (same code and variables).
+- Dec 19 evening (Connor: "too few trades"): volume rule turned OFF by default (CONDOR_VOLUME_RULE=on re-enables); the
+  ratio is still logged on every 1pm trade for the weekly volume watch. The 15:00 slot stays retired.

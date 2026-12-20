@@ -95,21 +95,18 @@ def shadow_ror(sh, settle):
 
 
 def volume_lines():
+    """Dec 19 evening: the volume rule is OFF; watch only. Each live 1pm trade logs vol_ratio (SPY volume 10:30 -> entry vs
+    its 20-day norm); settled results are grouped high/low (<= 0.74x or >= 1.14x) vs middling."""
     p = ROOT / "data/live_condor_ledger.jsonl"
     rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
-    rule_start = "2026-12-21"
-    traded = [x["ror"] for x in rows if "ror" in x and x.get("date", "") >= rule_start]
-    shadows = [x for x in rows if x.get("status") == "skipped: middling volume" and x.get("shadow")]
-    try:
-        spx = _spx_closes() if shadows else {}
-    except Exception:
-        spx = {}
-    sh = [shadow_ror(x["shadow"], spx[x["date"]]) for x in shadows if x["date"] in spx]
-    pend = len(shadows) - len(sh)
+    vr = {x["date"]: x["vol_ratio"] for x in rows if x.get("slot") == 14 and x.get("vol_ratio") is not None}
+    grp = {}
+    for x in rows:
+        if "ror" in x and x["date"] in vr:
+            v = vr[x["date"]]
+            grp.setdefault("tails" if (v <= 0.74 or v >= 1.14) else "middle", []).append(x["ror"])
     f = lambda v: f"{len(v)} trades, avg {sum(v) / len(v) * 100:+.1f}%" if v else "0 trades"
-    return [f"Volume rule (live since {rule_start}): traded high/low-volume days {f(traded)} | skipped middling days, shadow-scored "
-            f"{f(sh)}" + (f" ({pend} awaiting the official close)" if pend else "") +
-            " -- the rule helps only if traded days beat the shadow days"]
+    return [f"Volume watch (no rule): high/low-volume days {f(grp.get('tails', []))} | middling days {f(grp.get('middle', []))}"]
 
 
 def report():

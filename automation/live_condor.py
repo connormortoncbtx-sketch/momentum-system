@@ -485,9 +485,12 @@ def main():
         print("::notice::live condor: paused -- account below the floor rule"); return
     rr = range_ratio(now.date())
     row["range_ratio"] = round(rr, 3) if rr is not None else None
-    vol_on = slot == 14 and (os.environ.get("CONDOR_VOLUME_RULE") or "on").lower() != "off"
+    # Dec 19 evening (Connor: "too few trades... get rid of the new volume rule, but keep things in 1pm"): the rule is
+    # OFF by default (CONDOR_VOLUME_RULE=on re-enables). The volume ratio is still logged on every 1pm trade so the
+    # weekly report can keep watching high/low vs middling days without skipping anything.
+    vol_on = slot == 14 and (os.environ.get("CONDOR_VOLUME_RULE") or "off").lower() == "on"
     try:
-        vr = volume_ratio(now.date()) if vol_on else None
+        vr = volume_ratio(now.date()) if slot == 14 else None
     except Exception:
         vr = None
     row["vol_ratio"] = round(vr, 3) if vr is not None else None
@@ -523,7 +526,7 @@ def main():
             f"{e['cs'] + e['wc']:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(WR - e['mid']) * 100 * qty:,.0f} at mid; "
             + (f"strike collision with the earlier slot: {'; '.join(e['notes'])}; " if e["notes"] else "") +
             f"SPY range so far {('%.2f' % rr) if rr is not None else 'n/a'}x its 20-day mean (skip >= {RANGE_CUT})"
-            + (f"; SPY volume since 10:30 {vr:.2f}x normal (skip if {VOL_LO}-{VOL_HI}x)" if vol_on and vr is not None else "") + sizing_note)
+            + (f"; SPY volume since 10:30 {vr:.2f}x normal" + (f" (skip if {VOL_LO}-{VOL_HI}x)" if vol_on else "") if vr is not None else "") + sizing_note)
     acct = api("GET", "/v2/account")
     obp = float(acct.get("options_buying_power") or 0)
     need = (WR - max(e["mid"] - MAX_GIVE, 0)) * 100 * qty
