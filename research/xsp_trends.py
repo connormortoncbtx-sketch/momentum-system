@@ -58,6 +58,9 @@ def main():
     spy_cl = sb.groupby("d").close.last(); spy14 = sb[sb.tm == "14:00"].set_index("d").open; spy15 = sb[sb.tm == "15:00"].set_index("d").open
     print(f"::notice::settlement: {'official S&P close (FRED)' if spx is not None else 'SPY-based estimate (FRED down)'}")
     X = pd.read_parquet(f"{RAW}/xsp_1m.parquet"); X["d"] = pd.to_datetime(X.d); X = X[X.d >= "2024-01-01"]
+    if os.path.exists(f"{RAW}/xsp_db.parquet"):          # Dec 19: Databento fills Jul 2024 - Apr 2026 (14:00 ET only)
+        Z = pd.read_parquet(f"{RAW}/xsp_db.parquet"); Z["d"] = pd.to_datetime(Z.d)
+        X = pd.concat([X, Z[~Z.d.isin(set(X.d))]], ignore_index=True)
     Y = pd.read_parquet(f"{RAW}/collision/spy_q5.parquet"); Y["d"] = pd.to_datetime(Y.d); Y = Y[Y.d >= "2024-01-01"]
     yg = dict(tuple(Y.groupby("d")))
     rows = []
@@ -71,9 +74,12 @@ def main():
             settle = float(spx[d])
         else:
             a15 = atm(book(dq, t15))
-            if a15 is None or d not in spy_cl.index or d not in spy15.index:
+            if a15 is not None and d in spy_cl.index and d in spy15.index:
+                settle = float(spy_cl[d]) * a15[0] / float(spy15[d])
+            elif d in spy_cl.index and d in spy14.index:
+                settle = float(spy_cl[d]) * S / float(spy14[d])
+            else:
                 continue
-            settle = float(spy_cl[d]) * a15[0] / float(spy15[d])
         ps, cs = round(S - M), round(S + M)
         L = [(ps, "P", -1), (ps - 1, "P", 1), (cs, "C", -1), (cs + 1, "C", 1)]
         qq = [B.get((float(k), r)) for k, r, _ in L]
@@ -114,6 +120,7 @@ def main():
             y24, y26 = y24 * 100, y26 * 100
         verdict = ("SUPPORTS" if np.sign(beta[1]) == hyp[f] and abs(t) >= 2 else "AGAINST" if np.sign(beta[1]) == -hyp[f] and abs(t) >= 2 else "no clear trend")
         print(f"::notice::{label[f]}: 2024 {y24:.3f} -> 2026 {y26:.3f} | trend {beta[1]:+.4f}/yr (t {t:+.2f}) -> {verdict}")
+    print("::notice::quarterly: " + " | ".join(f"{q}: n {len(g_)} edge {g_.edge.mean():+.3f} win {g_.win.mean()*100:.0f}% spr {g_.spread.mean():.2f} cr {g_.credit.mean():.2f}" for q, g_ in R.groupby(R.index.to_period("Q"))))
     print("::notice::monthly: " + " | ".join(f"{p}: gap {r.gap:+.0f}% spr {r.spread:.2f} cr {r.credit:.2f} edge {r.edge:+.3f} win {r.win:.0f}%"
                                          for p, r in Mo.iterrows() if r.n >= 3))
 

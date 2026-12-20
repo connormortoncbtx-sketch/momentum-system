@@ -29,7 +29,12 @@ def main():
     spy_cl = sb.groupby("d").close.last(); spy15 = sb[sb.tm == "15:00"].set_index("d").open
     print(f"::notice::settlement: {'official S&P close (FRED)' if spx is not None else 'SPY-based estimate (FRED down)'}")
     X = pd.read_parquet(f"{RAW}/xsp_1m.parquet"); X["d"] = pd.to_datetime(X.d)
+    if os.path.exists(f"{RAW}/xsp_db.parquet"):          # Dec 19: Databento fills ThetaData's Jul 2024 - Apr 2026 hole
+        Z = pd.read_parquet(f"{RAW}/xsp_db.parquet"); Z["d"] = pd.to_datetime(Z.d)
+        X = pd.concat([X, Z[~Z.d.isin(set(X.d))]], ignore_index=True)
     X = X[(X.ask > 0) & (X.ask >= X.bid) & (X.bid >= 0) & (X.d >= "2024-01-01")]
+    spy14 = sb[sb.tm == "14:00"].set_index("d").open
+    VOL = os.environ.get("MODE", "off") == "on"
     rows, days_all = [], sorted(set(X.d))
     for d, dq in X.groupby("d"):
         B = {(int(t), round(float(k), 3), r): (bb, aa) for t, k, r, bb, aa in zip(dq.ms, dq.strike, dq.right, dq.bid, dq.ask)}
@@ -41,15 +46,19 @@ def main():
             settle = float(spx[d])
         else:
             p15 = spot(ms_of("15:00"))
-            if p15 is None or d not in spy_cl.index or d not in spy15.index:
-                continue
-            settle = float(spy_cl[d]) * p15 / float(spy15[d])
+            if p15 is not None and d in spy15.index and d in spy_cl.index:
+                settle = float(spy_cl[d]) * p15 / float(spy15[d])
+            else:
+                p14 = spot(ms_of("14:00"))
+                if p14 is None or d not in spy14.index or d not in spy_cl.index:
+                    continue
+                settle = float(spy_cl[d]) * p14 / float(spy14[d])
         status = "traded"
         if not rr.get(d, np.nan) < 1.4:
             status = "skip: range"
-        elif 0.74 < F.get(d, np.nan) < 1.14:
+        elif VOL and 0.74 < F.get(d, np.nan) < 1.14:
             status = "skip: middling volume"
-        elif F.get(d, np.nan) != F.get(d, np.nan):
+        elif VOL and F.get(d, np.nan) != F.get(d, np.nan):
             status = "skip: no volume data"
         r = {"d": d, "status": status}
         if status == "traded":
@@ -77,6 +86,7 @@ def main():
     R = pd.DataFrame(rows).set_index("d")
     T = R[R.status == "traded"]
     yrs = (R.index.max() - R.index.min()).days / 365.25
+    print(f"::notice::volume rule {'ON' if VOL else 'OFF'}; by year: " + ", ".join(f"{y}: {n} trades, {T[T.index.year == y].live.mean()*100:+.1f}%/trade, wins {T[T.index.year == y].win.mean()*100:.0f}%" for y, n in T.index.year.value_counts().sort_index().items()))
     print(f"::notice::{len(R)} expiry days {R.index.min():%Y-%m-%d}..{R.index.max():%Y-%m-%d}: " + ", ".join(f"{k} {v}" for k, v in R.status.value_counts().items()))
     print(f"::notice::traded {len(T)} ({len(T)/yrs:.0f}/yr, {len(T)/yrs/52:.1f}/wk) | win rate {T.win.mean()*100:.0f}% | "
           f"avg per trade (return on risk, after fees): at your fills {T.live.mean()*100:+.1f}% (median {T.live.median()*100:+.1f}%), at mid {T['mid'].mean()*100:+.1f}% | "
