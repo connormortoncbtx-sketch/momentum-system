@@ -4153,3 +4153,12 @@ XSP condor, live rules after the range skip, real quotes, official settlement, m
 2019-23: high-volume trades did worse (gap -6 to -10 pts). 2024-26: they did BETTER (gap +3.5 to +12.6 pts).
 Rank correlation of volume with the late move relative to the implied move: -0.03 to +0.13 (about zero).
 All 4 candidate rules fail (must pass both periods). Busy days are already priced in by the options.
+
+## volume_mid.py (Dec 19, 2026) -- middling volume; widening instead of skipping (pre-registered; 9th-12th volume look)
+
+Settlement fell back to SPY close x XSP/SPY at 15:00 (FRED unreachable). MIDDLE = dev 20th-80th pct of RV_SESSION.
+A (trade only middling days): middle beat the tails by +10.7 / +6.9 pts in 2019-23 but LOST to them by -4.7 / -10.3 pts
+  in 2024-26 -> fails (the pattern flips again).
+B1 (shorts +$1 on middling days): wins 85-90% but -5.0 / -1.9 pts (14:00) and -0.2 / +5.0 pts (15:00) -> fails.
+B2 ($2 wings on middling days): -1.3 / +0.9 pts (14:00); +1.8 / +5.4 pts (15:00) -> fails the +2 bar in dev, but it is the
+  only variant positive in both periods. Near miss only; not adopted. Volume closed as a line of research.
