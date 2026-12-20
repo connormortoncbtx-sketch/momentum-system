@@ -37,19 +37,32 @@ def main():
             raw = urllib.request.urlopen(urllib.request.Request("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
                                          headers={"User-Agent": "Mozilla/5.0 (research script)"}), timeout=60).read(); break
         except Exception:
-            if i == 3:
-                raise
+            raw = None
             time.sleep(10 * (i + 1))
-    fr = pd.read_csv(io.BytesIO(raw)); fr.columns = ["d", "v"]; fr["d"] = pd.to_datetime(fr.d)
-    spx = pd.to_numeric(fr.v, errors="coerce").groupby(fr.d).last().dropna()
+    if raw:
+        fr = pd.read_csv(io.BytesIO(raw)); fr.columns = ["d", "v"]; fr["d"] = pd.to_datetime(fr.d)
+        spx = pd.to_numeric(fr.v, errors="coerce").groupby(fr.d).last().dropna()
+    else:                                   # FRED unreachable: SPY close x XSP/SPY at 15:00 (abs error ~0.17; same for all variants)
+        print("::warning::FRED unreachable -- settlement = SPY close x XSP/SPY ratio at 15:00")
+        sb = pd.read_parquet(f"{RD}/results/spy_15m_raw_2016.parquet"); sb["d"] = pd.to_datetime(sb.ts.dt.date); sb["tm"] = sb.ts.dt.strftime("%H:%M")
+        spy_cl = sb.groupby("d").close.last(); spy15 = sb[sb.tm == "15:00"].set_index("d").open
+        spx = None
     X = pd.read_parquet(f"{RAW}/xsp_1m.parquet"); X["d"] = pd.to_datetime(X.d)
     X = X[(X.ask > 0) & (X.ask >= X.bid) & (X.bid >= 0)]
     rows = []
     for d, dq in X.groupby("d"):
-        if d not in spx.index:
-            continue
-        settle = float(spx[d]) / 10
+        B0 = None
+        if spx is not None:
+            if d not in spx.index:
+                continue
+            settle = float(spx[d]) / 10
         B = {(int(t), round(float(k), 3), r): (bb, aa) for t, k, r, bb, aa in zip(dq.ms, dq.strike, dq.right, dq.bid, dq.ask)}
+        if spx is None:
+            t15 = ms_of("15:00"); k15 = sorted({kk for (tt, kk, r) in B if tt == t15 and (t15, kk, "C") in B and (t15, kk, "P") in B})
+            if not k15 or d not in spy_cl.index or d not in spy15.index:
+                continue
+            p15 = min(((kk, kk + sum(B[(t15, kk, "C")]) / 2 - sum(B[(t15, kk, "P")]) / 2) for kk in k15), key=lambda x: abs(x[0] - x[1]))[1]
+            settle = float(spy_cl[d]) * p15 / float(spy15[d])
         for et, (k, cut) in SLOTS.items():
             if not rr[et].get(d, np.nan) < cut:
                 continue
