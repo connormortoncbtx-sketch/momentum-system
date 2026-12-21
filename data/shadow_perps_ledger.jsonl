@@ -161,3 +161,6 @@
 {"t": "2026-12-19T13:00:00+00:00", "rate": 0.0, "funding_usd": 0.0, "basis_usd": 0.0, "mark": null, "spot": 47170.478}
 {"t": "2026-12-19T21:00:00+00:00", "rate": 0.0001191671186544, "funding_usd": 1.191671186544, "basis_usd": 0.0, "mark": null, "spot": 46955.674}
 {"t": "2026-12-20T05:00:00+00:00", "rate": 0.0, "funding_usd": 0.0, "basis_usd": 0.0, "mark": null, "spot": 46365.81}
+{"t": "2026-12-20T13:00:00+00:00", "rate": 0.0, "funding_usd": 0.0, "basis_usd": 0.0, "mark": null, "spot": 46476.212}
+{"t": "2026-12-20T21:00:00+00:00", "rate": 0.0, "funding_usd": 0.0, "basis_usd": 0.0, "mark": null, "spot": 46554.1}
+{"t": "2026-12-21T05:00:00+00:00", "rate": 0.0, "funding_usd": 0.0, "basis_usd": 0.0, "mark": null, "spot": 45649.83}
