@@ -1,0 +1,34 @@
+name: Raw data cache keep-alive (licensed quotes stay private)
+# Dec 21, 2026 (Connor cancelling ThetaData): GitHub evicts Actions caches unused for 7 days. The raw ThetaData + Databento
+# quotes (XSP/SPY/SPX 2018-2026) live only there (licensed: never pushed to the repo). Twice a week: restore the newest
+# cache and save it under a fresh key so it never goes stale. Nothing is downloaded from any data vendor.
+on:
+  schedule:
+    - cron: '17 9 * * 1,4'
+  workflow_dispatch:
+concurrency:
+  group: theta-run-no
+  cancel-in-progress: false
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Restore newest raw cache
+        id: r
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/theta_raw
+          key: theta-raw-v1-${{ github.run_id }}
+          restore-keys: theta-raw-v1-
+      - name: Inventory
+        run: |
+          echo "::notice::restored from: ${{ steps.r.outputs.cache-matched-key }}"
+          ls -la "${{ runner.temp }}/theta_raw" 2>/dev/null | head -40 || echo "::error::NO RAW CACHE FOUND"
+          du -sh "${{ runner.temp }}/theta_raw" 2>/dev/null || true
+      - name: Save under a fresh key
+        if: steps.r.outputs.cache-matched-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/theta_raw
+          key: theta-raw-v1-${{ github.run_id }}
