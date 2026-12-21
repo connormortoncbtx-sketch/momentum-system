@@ -76,9 +76,10 @@ RANGE_CUT, MIN_NAT = 1.4, 0.05
 #     by 3pm in the 2020-26 skip study). Each slot gets CONDOR_STAKE_PCT / (number of slots); the 2pm slot always
 #     trades at least 1 contract, any other slot SKIPS when its share can't cover one contract.
 # Dec 19 (Connor, after research/xsp_search.py passed its pre-registered holdouts): 14:00 shorts at 0.5 x the implied move
-# (was 1.0); $2 wings via the tier rule once one $2 condor is <= ~15% of the account (tiers.TIER2_EQUITY $870).
+# (was 1.0). 15:00 (retired, shadow only): k 1.0, cut 1.2, $3 wings = research/xsp_search.py MODE=15's pick (Dec 21).
+# $2 wings via the tier rule once one $2 condor is <= ~15% of the account (tiers.TIER2_EQUITY $870).
 SLOTS = {14: dict(start=dt.time(13, 58), end=dt.time(14, 30), k=0.5, cut=1.4),
-         15: dict(start=dt.time(14, 58), end=dt.time(15, 20), k=0.5, cut=1.5)}
+         15: dict(start=dt.time(14, 58), end=dt.time(15, 20), k=1.0, cut=1.2)}   # retired; shadow = MODE=15 pick
 # Floor rule (Connor, Nov 24): below this account equity one contract is far above the ~30% stake -> pause and ask.
 FLOOR = float(os.environ.get("CONDOR_FLOOR") or 180)
 # Dec 17 (Connor): 15 s per step (was 45 s) and up to 24 steps (~6 min, was ~9): reach the fill price sooner, closer
@@ -485,6 +486,8 @@ def main():
         closes = []
     tier, wpct, tier_note = tiers.wing_tier(eq, closes, tiers.current_tier(str(LEDGER)))
     WING_PCT = wpct / 100
+    if shadow15:                                    # Dec 21: shadow the 15:00 search's best setup -- $3 wings
+        WING_PCT = 0.0041
     if eq < FLOOR:
         row["status"] = "paused: account below the floor"
         _finish(row)
