@@ -40,6 +40,8 @@ def main():
     if SLOT15:
         X = X.assign(ms=np.where(X.ms == T15, T14, np.where(X.ms == T14, -1, X.ms)))   # score the 15:00 book as "entry"
     X = X[X.ms.isin([T14, T15]) & (X.ask > 0) & (X.ask >= X.bid) & (X.bid >= 0)]
+    cov = X[X.ms == T14].groupby(X.d.dt.year).d.nunique()
+    print("::notice::entry-book days by year: " + ", ".join(f"{y}: {n}" for y, n in cov.items()))
     sb = pd.read_parquet(f"{RD}/results/spy_15m_raw_2016.parquet"); sb["d"] = pd.to_datetime(sb.ts.dt.date); sb["tm"] = sb.ts.dt.strftime("%H:%M")
     spy_cl = sb.groupby("d").close.last(); spy14 = sb[sb.tm == "14:00"].set_index("d").open; spy15 = sb[sb.tm == "15:00"].set_index("d").open
     f5 = pd.read_parquet(f"{RD}/intraday_liquid/5m_SPY.parquet")
@@ -50,7 +52,7 @@ def main():
     pr = f5[f5.tm < ("15:00" if SLOT15 else "14:00")].groupby("d"); rr = (pr.high.max() - pr.low.min()) / DD.o / rng20
 
     variants = [("C", kp, kc, w) for kp in KS for kc in KS for w in WINGS] + [("P", k, None, w) for k in KS for w in WINGS] + [("K", None, k, w) for k in KS for w in WINGS]
-    recs = []
+    recs, miss = [], {}
     for d, dq in X.groupby("d"):
         B = {(int(t), round(float(k), 3), r): (b, a) for t, k, r, b, a in zip(dq.ms, dq.strike, dq.right, dq.bid, dq.ask)}
         def spot(t):
@@ -93,6 +95,9 @@ def main():
             fee = 2.21 if st == "C" else 1.105
             res[v] = max((cr - pay) / (w - cr), -1) - fee / (100 * (w - cr))
         recs.append((d, rr.get(d, np.nan), res))
+    if not res:
+        miss[("no variant priced")] = miss.get("no variant priced", 0) + 1
+    print(f"::notice::days with no priced variant: {miss}")
     print(f"::notice::{len(recs)} XSP days scored ({recs[0][0]:%Y-%m-%d}..{recs[-1][0]:%Y-%m-%d})")
     rows = []
     for d, r_, res in recs:
