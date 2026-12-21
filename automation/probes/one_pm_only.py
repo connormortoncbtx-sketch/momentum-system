@@ -34,7 +34,7 @@ for typ in ("OPCSH", "OPASN", "OPEXC"):
             s_ = OSI.match(str(a.get("symbol", "")))
             if m and s_:
                 d = dt.datetime.strptime(s_.group(1), "%y%m%d").date()
-                settle[d] = float(m.group(2))
+                settle[d] = float(m.group(1))
         if len(page) < 100:
             break
         tok = page[-1].get("id")
@@ -61,7 +61,7 @@ print(f"::notice::1pm trades {len(one)}: wins {sum(x[5] > 0 for x in one)}, avg 
 if start_eq:
     for k_, v in tot.items():
         print(f"::notice::{k_}: {v / start_eq * 100:+.1f}% of the starting account (condor P&L incl. fees, before the stock side)")
-    msg = (f"Condor since {days[0]}: 1pm-only would be {tot['1pm only']:+.2f} USD ({tot['1pm only']/start_eq*100:+.1f}%), "
+    msg = ("CORRECTED (ignore the earlier message): " + f"Condor since {days[0]}: 1pm-only would be {tot['1pm only']:+.2f} USD ({tot['1pm only']/start_eq*100:+.1f}%), "
            f"actual both slots {tot['actual (both)']:+.2f} USD ({tot['actual (both)']/start_eq*100:+.1f}%) -- incl. fees, condor only")
     ch = os.environ.get("NTFY_CHANNEL")
     if ch:
