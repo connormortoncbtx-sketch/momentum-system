@@ -35,7 +35,8 @@ def main():
     for f in ("xsp_db.parquet", "xsp_db15.parquet"):
         if os.path.exists(f"{RAW}/{f}"):
             Z = pd.read_parquet(f"{RAW}/{f}"); Z["d"] = pd.to_datetime(Z.d)
-            X = pd.concat([X, Z[~(Z.d.isin(set(X.d)) & Z.ms.isin(set(X.ms)))]], ignore_index=True)
+            have = set(zip(X.d, X.ms))                      # Dec 21 fix: skip only (day, minute) books already present
+            X = pd.concat([X, Z[[(d, m) not in have for d, m in zip(Z.d, Z.ms)]]], ignore_index=True)
     X = X.drop_duplicates(["d", "ms", "strike", "right"])
     if SLOT15:
         X = X.assign(ms=np.where(X.ms == T15, T14, np.where(X.ms == T14, -1, X.ms)))   # score the 15:00 book as "entry"
