@@ -13,3 +13,4 @@
 {"date": "2026-12-16", "vix_ratio": 1.021, "pred14": -0.2847, "thr14": -0.036, "model_skip14": false, "range14": 0.879, "range_skip14": false, "pred15": -0.317, "thr15": 0.0375, "model_skip15": false, "range15": 0.879, "range_skip15": false}
 {"date": "2026-12-17", "vix_ratio": 1.049, "pred14": -0.6501, "thr14": -0.036, "model_skip14": false, "range14": 1.036, "range_skip14": false, "pred15": -0.6142, "thr15": 0.0375, "model_skip15": false, "range15": 1.084, "range_skip15": false}
 {"date": "2026-12-18", "vix_ratio": 1.049, "pred14": -0.5279, "thr14": -0.036, "model_skip14": false, "range14": 1.069, "range_skip14": false, "pred15": -0.5885, "thr15": 0.0375, "model_skip15": false, "range15": 1.069, "range_skip15": false}
+{"date": "2026-12-21", "vix_ratio": 1.049, "pred14": -0.7566, "thr14": -0.036, "model_skip14": false, "range14": 0.378, "range_skip14": false, "pred15": -0.7322, "thr15": 0.0375, "model_skip15": false, "range15": 0.378, "range_skip15": false}
