@@ -1,5 +1,6 @@
 """
-research/xsp_search.py -- parameter search for a consistent XSP 1pm-CT credit trade (Dec 19, 2026; Connor: "find a
+research/xsp_search.py (MODE=15: the same pre-registered search, grid, periods and bar for the 15:00 ET / 2pm-CT entry,
+added Dec 21) -- parameter search for a consistent XSP 1pm-CT credit trade (Dec 19, 2026; Connor: "find a
 solution to XSP that will get us to SPX capital ... find the parameters that give it the consistency it needs").
 
 PRE-REGISTERED (written before any result):
@@ -25,14 +26,19 @@ sys.path.insert(0, os.path.dirname(__file__))
 RD = os.environ.get("RESEARCH_DATA", "research_data")
 RAW = os.environ.get("RAW_DIR", "/tmp/theta_raw")
 T14, T15 = 14 * 3600000, 15 * 3600000
+SLOT15 = os.environ.get("MODE") == "15"     # Dec 21: same pre-registered search for the 15:00 ET (2pm CT) entry
 KS = (0.5, 0.75, 1.0, 1.25, 1.5); WINGS = (1, 2, 3); CUTS = (None, 1.4, 1.2, 1.0)
 
 
 def main():
     X = pd.read_parquet(f"{RAW}/xsp_1m.parquet"); X["d"] = pd.to_datetime(X.d)
-    if os.path.exists(f"{RAW}/xsp_db.parquet"):
-        Z = pd.read_parquet(f"{RAW}/xsp_db.parquet"); Z["d"] = pd.to_datetime(Z.d)
-        X = pd.concat([X, Z[~Z.d.isin(set(X.d))]], ignore_index=True)
+    for f in ("xsp_db.parquet", "xsp_db15.parquet"):
+        if os.path.exists(f"{RAW}/{f}"):
+            Z = pd.read_parquet(f"{RAW}/{f}"); Z["d"] = pd.to_datetime(Z.d)
+            X = pd.concat([X, Z[~(Z.d.isin(set(X.d)) & Z.ms.isin(set(X.ms)))]], ignore_index=True)
+    X = X.drop_duplicates(["d", "ms", "strike", "right"])
+    if SLOT15:
+        X = X.assign(ms=np.where(X.ms == T15, T14, np.where(X.ms == T14, -1, X.ms)))   # score the 15:00 book as "entry"
     X = X[X.ms.isin([T14, T15]) & (X.ask > 0) & (X.ask >= X.bid) & (X.bid >= 0)]
     sb = pd.read_parquet(f"{RD}/results/spy_15m_raw_2016.parquet"); sb["d"] = pd.to_datetime(sb.ts.dt.date); sb["tm"] = sb.ts.dt.strftime("%H:%M")
     spy_cl = sb.groupby("d").close.last(); spy14 = sb[sb.tm == "14:00"].set_index("d").open; spy15 = sb[sb.tm == "15:00"].set_index("d").open
@@ -41,7 +47,7 @@ def main():
     f5 = f5[(f5.tm >= "09:30") & (f5.tm < "16:00")]
     gg = f5.groupby("d"); DD = pd.DataFrame({"o": gg.open.first(), "h": gg.high.max(), "l": gg.low.min()})
     rng20 = ((DD.h - DD.l) / DD.o).shift(1).rolling(20, min_periods=15).mean()
-    pr = f5[f5.tm < "14:00"].groupby("d"); rr = (pr.high.max() - pr.low.min()) / DD.o / rng20
+    pr = f5[f5.tm < ("15:00" if SLOT15 else "14:00")].groupby("d"); rr = (pr.high.max() - pr.low.min()) / DD.o / rng20
 
     variants = [("C", kp, kc, w) for kp in KS for kc in KS for w in WINGS] + [("P", k, None, w) for k in KS for w in WINGS] + [("K", None, k, w) for k in KS for w in WINGS]
     recs = []
@@ -61,7 +67,9 @@ def main():
         p15 = spot(T15)
         if p15 is not None and d in spy15.index:
             settle = float(spy_cl[d]) * p15 / float(spy15[d])
-        elif d in spy14.index:
+        elif SLOT15 and d in spy15.index:                      # entry book is the 15:00 one: ratio at 15:00
+            settle = float(spy_cl[d]) * S / float(spy15[d])
+        elif not SLOT15 and d in spy14.index:
             settle = float(spy_cl[d]) * S / float(spy14[d])
         else:
             continue

@@ -4207,3 +4207,10 @@ pts/trade against short options, a bit larger for closer strikes). Fill = mid - 
 - Stake curve (xsp_search.py, selected variant): Kelly 13% (holdout 2025-26) / 16% (dev); 30% loses (-36%/yr in the
   holdout). Forward test restarted Dec 21: 40 trades, bar +3%/trade after fees.
 - Bridge period ($1 wings, 0.5x shorts): search result for that cell was holdout A +2.5%, B -2.3% -- weaker than $2 wings.
+
+## Dec 21, 2026 -- the 2pm-CT (15:00 ET) slot gets its own search (Connor: "Sure")
+- Live record Nov 30 - Dec 18 (exact, from fills + Alpaca settlement records): 1pm 13 trades, 9 wins, -7.6%/trade on risk;
+  2pm 7 trades, 4 wins, +18%/trade (margin of error ~ +/-23 pts at this sample size).
+- 15:00 slot now SHADOW-logged on the main account (planned strikes + credit, no order, no message); weekly report scores it.
+- Databento 15:00 pull for Jul 2024 - Apr 2026 (MODE=gap15, cap $11), then research/xsp_search.py MODE=15: same grid,
+  same dev (2024-01..2025-06) / holdout A (2025-07..2026-10) / holdout B (2019-23) split, same bar (A >= +3%, B >= 0).

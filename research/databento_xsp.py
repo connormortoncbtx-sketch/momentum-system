@@ -24,8 +24,11 @@ SPENT = {"usd": 0.0}
 CAP = float(os.environ.get("DB_CAP_USD", "12"))
 
 
+HHMM = "15:00" if MODE == "gap15" else "14:00"      # Dec 21: MODE=gap15 pulls the 3pm-ET minute for the 15:00 search
+
+
 def pull_day(day):
-    s = pd.Timestamp(f"{day} 14:00", tz=ET).tz_convert("UTC"); e = s + pd.Timedelta(minutes=3)
+    s = pd.Timestamp(f"{day} {HHMM}", tz=ET).tz_convert("UTC"); e = s + pd.Timedelta(minutes=3)
     kw = dict(dataset="OPRA.PILLAR", schema="cbbo-1m", symbols=["XSP.OPT"], stype_in="parent", start=s.isoformat(), end=e.isoformat())
     cost = C.metadata.get_cost(**kw)
     if SPENT["usd"] + cost > CAP:
@@ -37,12 +40,12 @@ def pull_day(day):
     df = df.reset_index()
     tcol = "ts_recv" if "ts_recv" in df.columns else df.columns[0]
     df["t"] = pd.to_datetime(df[tcol], utc=True).dt.tz_convert(ET)
-    df = df[df.t.dt.strftime("%H:%M") == "14:00"]                # the 14:00 ET minute
+    df = df[df.t.dt.strftime("%H:%M") == HHMM]                   # the entry minute
     m = df.symbol.astype(str).str.extract(OSI)
     df = df.assign(exp=m[0], right=m[1], strike=pd.to_numeric(m[2], errors="coerce") / 1000)
     df = df[df.exp == pd.Timestamp(day).strftime("%y%m%d")]      # same-day expiry only
     out = pd.DataFrame({"d": pd.Timestamp(day), "strike": df.strike.astype("float32"), "right": df.right,
-                        "ms": np.int32(14 * 3600000), "bid": df.bid_px_00.astype("float32"), "ask": df.ask_px_00.astype("float32")})
+                        "ms": np.int32(int(HHMM[:2]) * 3600000), "bid": df.bid_px_00.astype("float32"), "ask": df.ask_px_00.astype("float32")})
     return out.groupby(["d", "strike", "right"], as_index=False).last()
 
 
@@ -95,7 +98,7 @@ def main():
               f"same strikes chosen {R.same_strikes.mean()*100:.0f}%")
         print(f"::notice::VERDICT (pre-stated): ThetaData {'CONFIRMED by Databento' if ok else 'DISAGREES with Databento -- treat its results as suspect'}")
     else:
-        path = f"{RAW}/xsp_db.parquet"
+        path = f"{RAW}/xsp_db.parquet" if MODE == "gap" else f"{RAW}/xsp_db15.parquet"
         have = pd.read_parquet(path) if os.path.exists(path) else pd.DataFrame(columns=["d"])
         done = set(pd.to_datetime(have.d)) if len(have) else set()
         days = [d for d in tdays if pd.Timestamp("2024-07-01") <= d <= pd.Timestamp("2026-04-30") and d not in done]

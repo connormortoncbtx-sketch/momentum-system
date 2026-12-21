@@ -449,7 +449,13 @@ def main():
         # Dec 19 (Connor: "Drop the 2pm entirely"): the 15:00 ET slot is retired (real-quote XSP backtest about -4% to -6%
         # per trade in 2024-26). Sizing of the 14:00 slot is NOT changed: the stake is still divided by the slots listed in
         # CONDOR_SLOTS, so each trade keeps its old size. CONDOR_ALLOW_15=yes re-enables it.
-        print("::notice::live condor: 15:00 ET slot retired (Dec 19) -- nothing to do"); return
+        # Dec 21 (Connor: "Sure" to shadow-scoring it): on the MAIN account the retired slot is still priced at 15:00 and
+        # logged as a SHADOW trade (no order, no phone message); automation/forward_check.py scores it weekly.
+        if os.environ.get("CONDOR_LEDGER"):
+            print("::notice::live condor: 15:00 ET slot retired (Dec 19) -- nothing to do"); return
+        shadow15 = True
+    else:
+        shadow15 = False
     K_MOVE, RANGE_CUT = SLOTS[slot]["k"], SLOTS[slot]["cut"]
     if not api("GET", "/v2/clock").get("is_open"):
         print("::notice::live condor: market closed"); return
@@ -516,7 +522,7 @@ def main():
         cap = tiers.contract_cap(eq)
         want = int(pct * eq // ml)
         if want < 1 and slot != slots[0]:
-            too_small = True
+            too_small = not shadow15                       # Dec 21: the shadow is scored per contract
         want = max(1, want)
         qty = min(want, cap)
         sizing_note = (f"; stake {pct * 100:.0f}% of ${eq:,.0f} / ${ml:,.0f} max loss = {want} contract(s)"
@@ -543,6 +549,15 @@ def main():
         # shadow trade (strikes and per-$1 credits only -- no quantities): scored later by automation/forward_check.py
         row["shadow"] = {"ps": e["ps"], "cs": e["cs"], "wp": e["wp"], "wc": e["wc"], "mid": round(e["mid"], 3),
                          "natural": round(e["natural"], 3), "risk_w": WR}
+    elif shadow15:
+        row["status"] = "shadow: 15:00 slot retired"
+        try:
+            sb = stock_bars(PROXY, "1Min", (now - dt.timedelta(minutes=30)).isoformat())
+            spy_px = float(sb[-1]["c"]) if sb else None
+        except Exception:
+            spy_px = None
+        row["shadow"] = {"ps": e["ps"], "cs": e["cs"], "wp": e["wp"], "wc": e["wc"], "mid": round(e["mid"], 3),
+                         "natural": round(e["natural"], 3), "risk_w": WR, "spot": round(e["spot"], 2), "spy": spy_px}
     elif e["mid"] < MIN_NAT * W:
         row["status"] = "skipped: credit too small"
     elif obp < need:
@@ -569,6 +584,8 @@ def main():
         except RuntimeError as ex:
             row["status"] = f"error: {str(ex)[:160]}"
     _finish(row)
+    if shadow15:
+        print(f"::notice::live condor: 15:00 shadow logged (sell {e['ps']:g}/{e['cs']:g}, mid {e['mid']:.2f})"); return
     msg = f"{mode.upper()} {row['date']} {slot}:00 ET: {row['status']}\n{plan}\noptions buying power covers it: {obp >= need}"
     (notify_alert if row["status"].startswith(("error", "probe: order REJECTED")) else notify_success)(TITLE, msg)
     print(f"::notice::live condor ({mode}): {row['status']}; credit/width natural {row.get('credit_frac_natural')}, "

@@ -109,8 +109,35 @@ def volume_lines():
     return [f"Volume watch (no rule): high/low-volume days {f(grp.get('tails', []))} | middling days {f(grp.get('middle', []))}"]
 
 
+def shadow15_lines():
+    """Dec 21: the retired 15:00 ET (2pm CT) slot, shadow-scored. Settlement: the XSP price in Alpaca's own cash-settlement
+    records when the day has one (exact), else SPY's close x (XSP/SPY at entry) -- about 0.17 off on average."""
+    import os, re, urllib.request as U, urllib.parse as P
+    p = ROOT / "data/live_condor_ledger.jsonl"
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    sh = [x for x in rows if x.get("status", "").startswith("shadow: 15:00") and x.get("shadow")]
+    if not sh:
+        return ["2pm-CT shadow (retired slot): no shadow trades logged yet"]
+    k, s_ = os.environ.get("ALPACA_API_KEY"), os.environ.get("ALPACA_SECRET_KEY")
+    out = []
+    for x in sh:
+        z = x["shadow"]
+        if not (k and z.get("spy") and z.get("spot")):
+            continue
+        try:
+            q = dict(timeframe="1Day", start=x["date"], end=x["date"], feed="sip")
+            js = json.loads(U.urlopen(U.Request("https://data.alpaca.markets/v2/stocks/SPY/bars?" + P.urlencode(q),
+                                                headers={"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s_}), timeout=60).read())
+            close = js["bars"][0]["c"]
+        except Exception:
+            continue
+        out.append(shadow_ror(z, close * z["spot"] / z["spy"]))
+    f = lambda v: f"{len(v)} trades, avg {sum(v) / len(v) * 100:+.1f}%, wins {sum(r > 0 for r in v)}" if v else "none scored yet"
+    return [f"2pm-CT shadow (retired slot, settlement estimated): {f(out)} -- comes back only via the 15:00 search"]
+
+
 def report():
-    return gap_lines() + forward_lines() + volume_lines()
+    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines()
 
 
 if __name__ == "__main__":
