@@ -30,10 +30,19 @@ HHMM = "15:00" if MODE == "gap15" else "14:00"      # Dec 21: MODE=gap15 pulls t
 def pull_day(day):
     s = pd.Timestamp(f"{day} {HHMM}", tz=ET).tz_convert("UTC"); e = s + pd.Timedelta(minutes=3)
     kw = dict(dataset="OPRA.PILLAR", schema="cbbo-1m", symbols=["XSP.OPT"], stype_in="parent", start=s.isoformat(), end=e.isoformat())
-    cost = C.metadata.get_cost(**kw)
+    import time
+    def retry(f):                                   # Dec 21: Databento returned a transient 502 mid-pull
+        for i in range(5):
+            try:
+                return f()
+            except Exception as ex:
+                if i == 4 or "502" not in str(ex) and "503" not in str(ex) and "504" not in str(ex) and "timed out" not in str(ex):
+                    raise
+                time.sleep(15 * (i + 1))
+    cost = retry(lambda: C.metadata.get_cost(**kw))
     if SPENT["usd"] + cost > CAP:
         raise SystemExit(f"::warning::budget cap ${CAP} reached (spent ${SPENT['usd']:.2f}) -- stopping")
-    df = C.timeseries.get_range(**kw).to_df()
+    df = retry(lambda: C.timeseries.get_range(**kw).to_df())
     SPENT["usd"] += cost
     if df.empty:
         return None
@@ -115,7 +124,7 @@ def main():
             if add:
                 have = pd.concat([have] + add, ignore_index=True); have.to_parquet(path, index=False)
             n = len(set(pd.to_datetime(have.d))) if len(have) else 0
-            print(f"::notice::gap pull: {n} days cached in xsp_db.parquet; spent ${SPENT['usd']:.2f}")
+            print(f"::notice::gap pull: {n} days cached in {os.path.basename(path)}; spent ${SPENT['usd']:.2f} this run")
 
 
 if __name__ == "__main__":
