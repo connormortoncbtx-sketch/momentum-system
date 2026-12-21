@@ -4122,3 +4122,5 @@
 {"timestamp": "2026-12-19T06:41:16.351621+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 42 judged-eligible, new long 0, new short 28, open trades 462, diversified-book NAV 81.83", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-19T07:29:38.699487+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Pipeline invoked (from=01, only=None, force=False)", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-19T07:29:38.701826+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Skipped: ghost run prevention (last run 0.9h ago)", "metrics": {"last_run_hours_ago": 0.87, "threshold_hours": 18}, "errors": []}
+{"timestamp": "2026-12-21T02:47:19.419079+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Starting weekend refresh (manual_refresh)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-21T03:07:07.047790+00:00", "workflow": "weekend_refresh", "status": "success", "message": "Refresh complete (manual_refresh)", "metrics": {"run_label": "manual_refresh", "symbols": 2493, "regime": "risk_on", "top_pick": "GRAL", "top_score": 0.8047}, "errors": []}
