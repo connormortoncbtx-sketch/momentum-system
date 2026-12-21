@@ -1,5 +1,8 @@
 name: Probe - live condor record, 1pm-only vs actual (read-only)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: 'probe script', default: 'one_pm_only'}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -12,4 +15,4 @@ jobs:
           ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
           ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
           NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL }}
-        run: python automation/probes/one_pm_only.py
+        run: python automation/probes/${{ inputs.script || 'one_pm_only' }}.py
