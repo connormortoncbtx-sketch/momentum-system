@@ -30,7 +30,7 @@ for typ in ("OPCSH", "OPASN", "OPEXC"):
         q = dict(after="2026-11-25", page_size=100, **({"page_token": tok} if tok else {}))
         page = api(f"/v2/account/activities/{typ}", **q) or []
         for a in page:
-            m = re.search(r"\(\(([\d.]+)\)-\(([\d.]+)\)\)", str(a.get("description", "")))
+            m = re.search(r"XSP_px=([\d.]+)", str(a.get("description", "")))
             s_ = OSI.match(str(a.get("symbol", "")))
             if m and s_:
                 d = dt.datetime.strptime(s_.group(1), "%y%m%d").date()
@@ -64,6 +64,7 @@ if start_eq:
     msg = ("CORRECTED (ignore the earlier message): " + f"Condor since {days[0]}: 1pm-only would be {tot['1pm only']:+.2f} USD ({tot['1pm only']/start_eq*100:+.1f}%), "
            f"actual both slots {tot['actual (both)']:+.2f} USD ({tot['actual (both)']/start_eq*100:+.1f}%) -- incl. fees, condor only")
     ch = os.environ.get("NTFY_CHANNEL")
-    if ch:
+    print(f"::notice::settlement prices found for {len(settle)} days: " + ", ".join(f"{d}: {v}" for d, v in sorted(settle.items())))
+    if ch and len(settle) >= 3:
         urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{ch}", data=msg.encode(), method="POST"), timeout=30)
         print("::notice::dollar summary sent to your phone")
