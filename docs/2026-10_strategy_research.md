@@ -4214,3 +4214,13 @@ pts/trade against short options, a bit larger for closer strikes). Fill = mid - 
 - 15:00 slot now SHADOW-logged on the main account (planned strikes + credit, no order, no message); weekly report scores it.
 - Databento 15:00 pull for Jul 2024 - Apr 2026 (MODE=gap15, cap $11), then research/xsp_search.py MODE=15: same grid,
   same dev (2024-01..2025-06) / holdout A (2025-07..2026-10) / holdout B (2019-23) split, same bar (A >= +3%, B >= 0).
+
+## xsp_search.py MODE=15 (Dec 21, 2026) -- the 2pm-CT (15:00 ET) slot, same pre-registered search
+Databento 15:00 fill: 454 days, $8.43 total (incl. a transient-502 restart). Coverage: 2024 239, 2025 247, 2026 195 days.
+SELECTED (dev only): CONDOR, shorts 1.0 x move both sides, $3 wings, range skip >= 1.2:
+  DEV +1.4%/trade (n 257) | HOLDOUT A +2.5% (n 135) | HOLDOUT B +0.7% (n 362) -> FAILS (A < +3%), narrowly.
+Positive in all three periods; dev ranking predicts holdout better than for the 1pm slot (rank corr +0.38 vs +0.18).
+Neighbours: kp1.0 kc0.5 $3 skip 1.2: A +4.0%, B +0.9%; kp1.0 kc0.75: A +3.7%, B +0.3% (not selected; not adopted).
+Stakes for the selected variant (low variance, $3 wings): 10%/trade +27%/yr (A), +4%/yr (B); Kelly 17-43%.
+One $3 condor risks ~$250 -> needs ~$1,700 of account at 15%. Verdict: stays parked + shadow-logged; revisit at ~$1,700
+with forward shadow data.
