@@ -109,6 +109,28 @@ def main():
     for v in ("fly2", "fly3"):
         print(f"::notice::  {v} on FOMC days 2019-26: {st(R[R.fomc][v])}")
 
+    # Dec 22 add-on (Connor: "What if we paired a condor with a butterfly?") -- PRE-REGISTERED before running:
+    # MIX = condor + $2 butterfly, equal $ at risk (per-trade return = average of the two, days where both price).
+    # PASSES if MIX account growth beats the condor alone at BOTH the 15% stake and each one's own Kelly stake, in A and B.
+    Z = R.dropna(subset=["live", "fly2"]).copy(); Z["mix"] = (Z.live + Z.fly2) / 2
+    print(f"::notice::MIX -- {len(Z)} days where both price; same-day correlation condor vs butterfly {Z.live.corr(Z.fly2):+.2f}")
+    def g(x, f):
+        yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1); return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
+    def kelly(x):
+        grid = np.arange(0.01, 0.61, 0.01); return grid[int(np.argmax([np.log1p(f * x).sum() for f in grid]))]
+    ok = True
+    for p_ in ("DEV", "A", "B"):
+        zz = Z[Z.per == p_].set_index("d"); line = []
+        for v in ("live", "fly2", "mix"):
+            x = zz[v]; kf = kelly(x)
+            line.append(f"{v} {x.mean()*100:+.1f}%/trade, 15% {g(x, .15)*100:+.0f}%/yr, Kelly {kf*100:.0f}% -> {g(x, kf)*100:+.0f}%/yr")
+        print(f"::notice::  {p_}: " + " | ".join(line))
+        if p_ != "DEV":
+            ok &= g(zz.mix, .15) > g(zz.live, .15) and g(zz.mix, kelly(zz.mix)) > g(zz.live, kelly(zz.live))
+    print(f"::notice::DECISION MIX: {'PASSES' if ok else 'fails'}")
+    yb = R.groupby(R.d.dt.year)[["live", "fly2"]].agg(["mean", "count"])
+    print("::notice::by year (per trade): " + " | ".join(f"{y}: condor {r[('live','mean')]*100:+.1f}% / fly {r[('fly2','mean')]*100:+.1f}% (n {int(r[('fly2','count')])})" for y, r in yb.iterrows()))
+
 
 if __name__ == "__main__":
     main()
