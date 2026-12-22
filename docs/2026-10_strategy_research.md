@@ -4272,3 +4272,11 @@ Condor + $2 butterfly mix (equal risk; pre-registered): same-day correlation +0.
 fly +23% (Kelly 8%), mix +60% (Kelly 11%). B: -22 / -51 / -36% at 15%. DEV: fly +1262%/yr at 15% (the mirage). -> MIX fails.
 By year the butterfly beats the condor per trade in 2021, 2022, 2024, 2025, 2026, but it is the same edge with bigger
 swings (win ~54%), so it compounds worse; 2023 bad for both.
+
+## kalshi_spx.py (Dec 22, 2026) -- Kalshi same-day S&P close markets vs SPX options (pre-registered; NO EDGE)
+1500 KXINXU daily-close markets on 33 days (Nov 2 - Dec 18 2026; public API history starts ~Nov 4), 14:00 ET bid/ask
+vs options-implied P(close >= K) from cached SPXW quotes. Kalshi mid tracks the options odds within ~1 cent in every
+bucket (e.g. 0.240 vs 0.236, 0.505 vs 0.496, 0.912 vs 0.908) -> Kalshi is priced off the options market; no
+favorite-longshot gap vs fair. Trades with >= 5c edge after fees: 58, -5.5% per $ (day t -0.7) -> no edge.
+(Realised frequencies sat below both in this short window = the market's drift after 14:00, not mispricing.)
+Note: first run had a closure bug (all days used the last day's options book); fixed before reading results.
