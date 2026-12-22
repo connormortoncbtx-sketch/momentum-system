@@ -28,6 +28,7 @@ def code(d):
 
 
 def atm_move(B):
+    B = {k: v for k, v in B.items() if v[0] == v[0] and v[1] == v[1] and v[0] >= 0 and v[1] > 0 and v[1] >= v[0]}   # Dec 22 fix: drop NaN / one-sided quotes
     ks = sorted({k for k, r in B if (k, "C") in B and (k, "P") in B})
     if not ks:
         return None
@@ -43,17 +44,26 @@ def main():
     Y = Y[(Y.d >= "2024-01-01") & (Y.ms == 14 * 3600000) & (Y.ask > 0) & (Y.ask >= Y.bid)]
     days = sorted(set(Y.d)); days = days[::max(1, len(days) // 60)][:60]
     out = []
+    cpath = f"{RAW}/es_opt_1400.parquet"
+    cached = pd.read_parquet(cpath) if os.path.exists(cpath) else pd.DataFrame(columns=["d"])
+    have = set(pd.to_datetime(cached.d)) if len(cached) else set()
+    keep = [cached] if len(cached) else []
     for d in days:
         par = f"{code(d)}.OPT"
         s = pd.Timestamp(f"{d:%Y-%m-%d} 14:00", tz="America/New_York").tz_convert("UTC"); e = s + pd.Timedelta(minutes=1)
         kw = dict(dataset="GLBX.MDP3", schema="cbbo-1m", symbols=[par], stype_in="parent", start=s.isoformat(), end=e.isoformat())
-        try:
-            c = C.metadata.get_cost(**kw)
-            if spent + c > CAP:
-                print(f"::warning::cost cap reached (${spent:.2f})"); break
-            df = C.timeseries.get_range(**kw).to_df().reset_index(); spent += c
-        except Exception as ex:
-            print(f"::notice::{d:%Y-%m-%d} {par}: {str(ex)[:120]}"); continue
+        if d in have:
+            df = cached[pd.to_datetime(cached.d) == d].drop(columns=["d"])
+        else:
+            try:
+                c = C.metadata.get_cost(**kw)
+                if spent + c > CAP:
+                    print(f"::warning::cost cap reached (${spent:.2f})"); break
+                df = C.timeseries.get_range(**kw).to_df().reset_index(); spent += c
+                df = df[["symbol", "bid_px_00", "ask_px_00"]].assign(d=d)
+                keep.append(df.copy()); df = df.drop(columns=["d"])
+            except Exception as ex:
+                print(f"::notice::{d:%Y-%m-%d} {par}: {str(ex)[:120]}"); continue
         if df.empty:
             print(f"::notice::{d:%Y-%m-%d} {par}: no data"); continue
         mcode = f"{MON[d.month - 1]}{d.year % 10}"
@@ -68,10 +78,13 @@ def main():
         if es and spy:
             out.append(dict(d=d, es=es[1] * 100, spy=spy[1] * 100, n=len(df)))
             print(f"::notice::{d:%Y-%m-%d} {par}: E-mini implied move {es[1]*100:.3f}% vs SPY {spy[1]*100:.3f}% ({(es[1]/spy[1]-1)*100:+.1f}%), {len(df)} quotes")
+    if keep:
+        pd.concat(keep, ignore_index=True).to_parquet(cpath, index=False)
     R = pd.DataFrame(out)
     if len(R):
         g = (R.es / R.spy - 1) * 100
         verdict = "priced like SPY (RICH) -> worth a full backtest" if g.mean() > -5 else "priced like SPX/XSP (EFFICIENT)" if g.mean() < -10 else "AMBIGUOUS"
+        print(f"::notice::valid days {len(R)} of {len(days)} sampled")
         print(f"::notice::E-mini vs SPY implied move: mean {g.mean():+.1f}%, median {g.median():+.1f}% over {len(R)} days (XSP/SPX were -12 to -15%) -> {verdict}; spent ${spent:.2f}")
 
 
