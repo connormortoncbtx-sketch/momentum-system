@@ -1,0 +1,127 @@
+"""
+research/xsp_skip2.py -- three reason-based skip signals for the live XSP 1pm condor (Dec 22, 2026; Connor: "prune the
+bad days ... think outside the box"). Data, settlement, fills, fees, periods as xsp_search.py / xsp_ideas.py.
+
+PRE-REGISTERED (written before any result). Measured at 14:00 ET on days the live rule trades (range < 1.4):
+  RICH_TODAY = straddle / spot  vs  today's SPY 5-min realised vol scaled to the 2 hours left (x 0.8 = expected |move|)
+               -> skip when LOW (premium cheap vs how the day is actually moving)
+  RICH_PAST  = straddle / spot  vs  the mean |14:00 -> close| SPY move over the previous 20 days -> skip when LOW
+  SKEW       = (put mid - call mid) at the live short strikes, / straddle -> skip when HIGH (fear)
+  threshold  each signal's 25th (RICH) / 75th (SKEW) percentile on DEV (2024-01..2025-06) only.
+  pass       growth at the 15% stake beats the live rule in BOTH holdouts (A 2025-07..2026-10, B 2019-23), AND the
+             skipped trades average below the kept ones in DEV. 3 signals = 3 more trials (condor total ~16).
+  Also: losers caught per winner skipped (must be > 1/2.4 for pruning to pay at a 15% stake).
+Aggregates only.
+"""
+import os, sys
+import numpy as np, pandas as pd
+RD = os.environ.get("RESEARCH_DATA", "research_data")
+RAW = os.environ.get("RAW_DIR", "/tmp/theta_raw")
+T14, T15 = 14 * 3600000, 15 * 3600000
+SLOT15 = False
+FOMC = set(pd.to_datetime("""2019-01-30 2019-03-20 2019-05-01 2019-06-19 2019-07-31 2019-09-18 2019-10-30 2019-12-11
+2020-01-29 2020-03-03 2020-04-29 2020-06-10 2020-07-29 2020-09-16 2020-11-05 2020-12-16
+2021-01-27 2021-03-17 2021-04-28 2021-06-16 2021-07-28 2021-09-22 2021-11-03 2021-12-15
+2022-01-26 2022-03-16 2022-05-04 2022-06-15 2022-07-27 2022-09-21 2022-11-02 2022-12-14
+2023-02-01 2023-03-22 2023-05-03 2023-06-14 2023-07-26 2023-09-20 2023-11-01 2023-12-13
+2024-01-31 2024-03-20 2024-05-01 2024-06-12 2024-07-31 2024-09-18 2024-11-07 2024-12-18
+2025-01-29 2025-03-19 2025-05-07 2025-06-18 2025-07-30 2025-09-17 2025-10-29 2025-12-10
+2026-01-28 2026-03-18 2026-04-29 2026-06-17 2026-07-29 2026-09-16 2026-10-28 2026-12-09""".split()))
+def main():
+    X = pd.read_parquet(f"{RAW}/xsp_1m.parquet"); X["d"] = pd.to_datetime(X.d)
+    for f in ("xsp_db.parquet", "xsp_db15.parquet"):
+        if os.path.exists(f"{RAW}/{f}"):
+            Z = pd.read_parquet(f"{RAW}/{f}"); Z["d"] = pd.to_datetime(Z.d)
+            have = set(zip(X.d, X.ms))                      # Dec 21 fix: skip only (day, minute) books already present
+            X = pd.concat([X, Z[[(d, m) not in have for d, m in zip(Z.d, Z.ms)]]], ignore_index=True)
+    X = X.drop_duplicates(["d", "ms", "strike", "right"])
+    if SLOT15:
+        X = X.assign(ms=np.where(X.ms == T15, T14, np.where(X.ms == T14, -1, X.ms)))   # score the 15:00 book as "entry"
+    X = X[X.ms.isin([T14, T15]) & (X.ask > 0) & (X.ask >= X.bid) & (X.bid >= 0)]
+    cov = X[X.ms == T14].groupby(X.d.dt.year).d.nunique()
+    print("::notice::entry-book days by year: " + ", ".join(f"{y}: {n}" for y, n in cov.items()))
+    sb = pd.read_parquet(f"{RD}/results/spy_15m_raw_2016.parquet"); sb["d"] = pd.to_datetime(sb.ts.dt.date); sb["tm"] = sb.ts.dt.strftime("%H:%M")
+    spy_cl = sb.groupby("d").close.last(); spy14 = sb[sb.tm == "14:00"].set_index("d").open; spy15 = sb[sb.tm == "15:00"].set_index("d").open
+    f5 = pd.read_parquet(f"{RD}/intraday_liquid/5m_SPY.parquet")
+    f5["ts"] = pd.to_datetime(f5.ts); f5["d"] = f5.ts.dt.normalize(); f5["tm"] = f5.ts.dt.strftime("%H:%M")
+    f5 = f5[(f5.tm >= "09:30") & (f5.tm < "16:00")]
+    gg = f5.groupby("d"); DD = pd.DataFrame({"o": gg.open.first(), "h": gg.high.max(), "l": gg.low.min()})
+    rng20 = ((DD.h - DD.l) / DD.o).shift(1).rolling(20, min_periods=15).mean()
+    pr = f5[f5.tm < ("15:00" if SLOT15 else "14:00")].groupby("d"); rr = (pr.high.max() - pr.low.min()) / DD.o / rng20
+
+
+    recs = []
+    for d, dq in X.groupby("d"):
+        if not rr.get(d, np.nan) < 1.4:
+            continue
+        B = {(int(t), round(float(k), 3), r): (b, a) for t, k, r, b, a in zip(dq.ms, dq.strike, dq.right, dq.bid, dq.ask)}
+        def spot(t):
+            ks = sorted({k for (tt, k, r) in B if tt == t and (t, k, "C") in B and (t, k, "P") in B})
+            par = [(k, k + sum(B[(t, k, "C")]) / 2 - sum(B[(t, k, "P")]) / 2) for k in ks]
+            return min(par, key=lambda x: abs(x[0] - x[1]))[1] if par else None
+        S = spot(T14)
+        if S is None or d not in spy_cl.index:
+            continue
+        a = float(round(S))
+        if (T14, a, "C") not in B or (T14, a, "P") not in B:
+            continue
+        M = sum(B[(T14, a, "C")]) / 2 + sum(B[(T14, a, "P")]) / 2
+        p15 = spot(T15)
+        if p15 is not None and d in spy15.index:
+            settle = float(spy_cl[d]) * p15 / float(spy15[d])
+        elif d in spy14.index:
+            settle = float(spy_cl[d]) * S / float(spy14[d])
+        else:
+            continue
+        q = lambda k, r: B.get((T14, float(k), r))
+        def score(legs, w, hi):
+            qq = [q(k, r) for k, r, _ in legs]
+            if any(x is None for x in qq):
+                return None
+            mid = sum(-s * sum(x) / 2 for x, (_, _, s) in zip(qq, legs))
+            if not (0.05 <= mid <= hi) or any(x[0] <= 0 for x, (_, _, s) in zip(qq, legs) if s < 0):
+                return None
+            cr = mid - 0.01
+            pay = sum(-s * (max(settle - k, 0) if r == "C" else max(k - settle, 0)) for k, r, s in legs)
+            return max((cr - pay) / (w - cr), -1) - 2.21 / (100 * (w - cr))
+        ps, cs = round(S - 0.5 * M), round(S + 0.5 * M)
+        live = score([(ps, "P", -1), (ps - 2, "P", 1), (cs, "C", -1), (cs + 2, "C", 1)], 2, 1.2)
+        if live is None or q(ps, "P") is None or q(cs, "C") is None:
+            continue
+        x5 = f5[(f5.d == d) & (f5.tm < "14:00")].close.values
+        if len(x5) < 20:
+            continue
+        rv = np.std(np.diff(np.log(x5))) * np.sqrt(24)
+        skew = (sum(q(ps, "P")) / 2 - sum(q(cs, "C")) / 2) / M
+        recs.append(dict(d=d, live=live, imp=M / S, rich_today=(M / S) / (0.8 * rv) if rv > 0 else np.nan, skew=skew))
+    R = pd.DataFrame(recs)
+    aft = (spy_cl / spy14 - 1).abs().dropna(); past = aft.shift(1).rolling(20, min_periods=15).mean()
+    R["rich_past"] = R.imp / R.d.map(past)
+    R["per"] = np.where(R.d < "2024-01-01", "B", np.where(R.d < "2025-07-01", "DEV", "A"))
+    print(f"::notice::{len(R)} live-rule trades scored ({R.d.min():%Y-%m-%d}..{R.d.max():%Y-%m-%d})")
+    def g(x, f=0.15):
+        x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
+        return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
+    dev = R[R.per == "DEV"]
+    for sig, side, qn in (("rich_today", "low", .25), ("rich_past", "low", .25), ("skew", "high", .75)):
+        th = dev[sig].quantile(qn); ok = True; out = []
+        for p in ("DEV", "A", "B"):
+            z = R[(R.per == p) & R[sig].notna()].set_index("d")
+            skip = z[sig] < th if side == "low" else z[sig] > th
+            kept, sk = z.live[~skip], z.live[skip]
+            lw, ww = (sk < 0).sum(), (sk > 0).sum(); lk = (z.live < 0).sum()
+            out.append(f"{p}: skip {skip.mean():.0%}, skipped {sk.mean()*100:+.1f}% vs kept {kept.mean()*100:+.1f}%/trade, "
+                       f"growth {g(z.live)*100:+.0f}% -> {g(kept.set_axis(kept.index))*100:+.0f}%/yr, losers caught {lw}/{lk} for {ww} winners")
+            if p == "DEV":
+                ok &= sk.mean() < kept.mean()
+            else:
+                ok &= g(kept) > g(z.live)
+        print(f"::notice::{sig} (skip {side} side, DEV threshold {th:.3f}):")
+        for o in out:
+            print(f"::notice::    {o}")
+        print(f"::notice::DECISION {sig}: {'PASSES' if ok else 'fails'}")
+    print("::notice::correlations with the trade result (all periods): " + ", ".join(f"{c} {R[c].corr(R.live):+.2f}" for c in ("rich_today", "rich_past", "skew", "imp")))
+
+
+if __name__ == "__main__":
+    main()
