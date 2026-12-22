@@ -4224,3 +4224,14 @@ Neighbours: kp1.0 kc0.5 $3 skip 1.2: A +4.0%, B +0.9%; kp1.0 kc0.75: A +3.7%, B 
 Stakes for the selected variant (low variance, $3 wings): 10%/trade +27%/yr (A), +4%/yr (B); Kelly 17-43%.
 One $3 condor risks ~$250 -> needs ~$1,700 of account at 15%. Verdict: stays parked + shadow-logged; revisit at ~$1,700
 with forward shadow data.
+
+## spy_partial_close.py (Dec 22, 2026) -- SPY held, threatened side bought back at 15:55 (pre-registered)
+Cached ThetaData SPY quotes (15:55 available on 298 days: 2018-23 only 56 days / 109 trades -- thin; 2024-26 197 days).
+Reference: HOLD (cash-settled ideal) +1.6% (2018-23) / +12.0% (2024-26) per trade; CLOSE-ALL at 15:55 -5.4% / -3.6%.
+Close a side at 15:55 if spot within BUFFER of its short strike (buy-back mid + 0.01; "assignment" = close between short
+and wing on a side left open):
+  $0.25: -1.5% / +8.9% per trade, assignment 1.8% / 4.5% of trades
+  $0.50: -3.6% / +5.7%, assignment 1.8% / 2.7%
+  $1.00: -5.5% / +0.9%, assignment 0.0% / 0.8%
+All fail (bar: >= +3%/trade AND <= 1% assignment in both periods). The trade-off is direct: buffers small enough to keep
+SPY's edge leave shares behind on ~1 trade in 20-40. Not viable for a small cash account.
