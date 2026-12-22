@@ -4241,3 +4241,11 @@ SPY's edge leave shares behind on ~1 trade in 20-40. Not viable for a small cash
 -> priced like SPX/XSP (EFFICIENT). Futures options carry no SPY-style premium; the futures route (Micro E-mini options,
 margin-based assignment) is closed. SPY's richness is SPY-specific (consistent with paying for physical settlement /
 early + after-hours exercise rights, and/or retail flow). Cost $3.94 (first run lost to a NaN-quote bug; raw now cached).
+
+## spy_last_minute.py (Dec 22, 2026) -- SPY condor, threatened side bought back at 15:59 ET (pre-registered; FAILS)
+Databento OPRA 15:59 quotes (cached), 544 days; periods Apr-Dec 2023 (337 trades) and 2024-26 (560). Spent $7.76 (cap $7 overshot by one pull).
+Hold-to-close ideal: +5.8% (2023) / +13.3% (2024-26) per trade.
+Buffer $0.10: +3.5% / +8.1%, assignment 3.6% / 3.8%.  $0.25: +1.9% / +6.9%, 2.1% / 1.4%.  $0.50: -0.5% / +4.1%, 0.3% / 0.5%.
+Bar (>= +3%/trade AND <= 1% assignment in both periods): all three fail. Trade-off is structural: tight buffer keeps the edge but
+leaves shares ~4% of trades; wide buffer removes assignment but gives back the edge (2023 negative). Not modelled: after-hours
+exercise of slightly-OTM shorts, so real assignment would be higher. SPY route closed at retail size.
