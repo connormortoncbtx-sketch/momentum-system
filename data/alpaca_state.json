@@ -1,23 +1,6 @@
 {
   "week_open_value": 63823.43,
   "positions": {
-    "TWST": {
-      "shares": 45,
-      "entry_price_est": 135.61,
-      "hard_stop_pct": 10.0,
-      "activation_pct": 8.3,
-      "trail_pct": 7.8,
-      "alpha_score": 1.0,
-      "weekly_vol": 15.68,
-      "composite_rank": 1,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 135.61,
-      "order_id": "46f0103c-28f5-4dcb-af90-44f98adac093",
-      "hard_stop_order_id": "3398b0d6-c2d5-4707-8cdc-ddb4a7d8a9d9",
-      "hard_stop_price": 125.24,
-      "entry_price_actual": 139.15
-    },
     "KRSA": {
       "shares": 156,
       "entry_price_est": 39.75,
@@ -119,23 +102,6 @@
       "hard_stop_order_id": "ab52ce51-7fb8-4db0-9403-379a073ae259",
       "hard_stop_price": 141.09,
       "entry_price_actual": 151.71
-    },
-    "KMPR": {
-      "shares": 225,
-      "entry_price_est": 27.65,
-      "hard_stop_pct": 7.0,
-      "activation_pct": 3.9,
-      "trail_pct": 3.1,
-      "alpha_score": 0.9902789999999999,
-      "weekly_vol": 6.14,
-      "composite_rank": 8,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 27.65,
-      "order_id": "27d45696-f1c1-4942-acd6-971c3ac7f31b",
-      "hard_stop_order_id": "33eaed10-48d8-4fad-aae2-4c96f79e1160",
-      "hard_stop_price": 25.72,
-      "entry_price_actual": 27.66
     },
     "BR": {
       "shares": 32,
