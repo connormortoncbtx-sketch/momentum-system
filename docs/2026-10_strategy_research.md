@@ -4259,3 +4259,12 @@ RUT:  P1 +1.8% (n 239)                               P2 +1.4% (n 288)           
 Daily correlation: SPX-NDX 0.80, SPX-RUT 0.46, NDX-RUT 0.34 -> NDX is not an independent bet; RUT partly.
 Read: SPX tracks XSP (same index): weaker 2023-24, strong 2025-26 -- consistent with XSP holdout A. No second index adds a
 passing independent edge. (Combined-portfolio lines in the log use common days only; not relied on.)
+
+## xsp_ideas.py (Dec 22, 2026) -- butterfly + FOMC skip on the live XSP 1pm rule (pre-registered; both FAIL)
+1067 XSP days 2019 - Oct 19 2026 (cached; $0). Per trade, DEV / A / B:
+live condor (k0.5, $2, skip 1.4): +5.7% / +4.0% / +0.1%
+iron butterfly $2 wings: +15.4% / +3.4% / -0.8%   (fails: B < 0 and below live in A)
+iron butterfly $3 wings: +10.2% / +3.3% / -0.1%   (fails)
+-> the butterfly's DEV advantage vanishes out of sample (same shrinkage pattern as the 420-variant search).
+FOMC days (statement at 14:00 ET entry): 2024-26 +6.8% (n 17) vs +4.8% other; 2019-23 -43.2% (n 9) vs +1.1% -> no change
+(not negative in both periods; n tiny). Butterflies on FOMC days: -11% / -19%.
