@@ -4249,3 +4249,13 @@ Buffer $0.10: +3.5% / +8.1%, assignment 3.6% / 3.8%.  $0.25: +1.9% / +6.9%, 2.1%
 Bar (>= +3%/trade AND <= 1% assignment in both periods): all three fail. Trade-off is structural: tight buffer keeps the edge but
 leaves shares ~4% of trades; wide buffer removes assignment but gives back the edge (2023 negative). Not modelled: after-hours
 exercise of slightly-OTM shorts, so real assignment would be higher. SPY route closed at retail size.
+
+## index_condor.py (Dec 22, 2026) -- live 1pm rule, untuned, on SPXW / NDXP / RUTW (pre-registered; all FAIL the bar)
+Databento OPRA 14:00 ET, Apr 2023 - Dec 18 2026, cost $47.66. Fills mid - 0.25 x (mid - natural), fees $4.80/condor.
+Bar: >= +3%/trade in both P1 (2023-24) and P2 (2025-26), n >= 100.
+SPX:  P1 +2.3% (n 326, t 0.8, 15% stake +12%/yr)   P2 +4.3% (n 342, t 1.8, +109%/yr)   -> fails narrowly (P1)
+NDX:  P1 +9.3% (n 83, below n bar)                   P2 +1.7% (n 207, t 0.5, -4%/yr)     -> fails
+RUT:  P1 +1.8% (n 239)                               P2 +1.4% (n 288)                     -> fails (at mid +5.0 / +3.9%: fills matter)
+Daily correlation: SPX-NDX 0.80, SPX-RUT 0.46, NDX-RUT 0.34 -> NDX is not an independent bet; RUT partly.
+Read: SPX tracks XSP (same index): weaker 2023-24, strong 2025-26 -- consistent with XSP holdout A. No second index adds a
+passing independent edge. (Combined-portfolio lines in the log use common days only; not relied on.)
