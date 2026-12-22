@@ -4268,3 +4268,7 @@ iron butterfly $3 wings: +10.2% / +3.3% / -0.1%   (fails)
 -> the butterfly's DEV advantage vanishes out of sample (same shrinkage pattern as the 420-variant search).
 FOMC days (statement at 14:00 ET entry): 2024-26 +6.8% (n 17) vs +4.8% other; 2019-23 -43.2% (n 9) vs +1.1% -> no change
 (not negative in both periods; n tiny). Butterflies on FOMC days: -11% / -19%.
+Condor + $2 butterfly mix (equal risk; pre-registered): same-day correlation +0.70. A: condor +79%/yr at 15% (Kelly 13%),
+fly +23% (Kelly 8%), mix +60% (Kelly 11%). B: -22 / -51 / -36% at 15%. DEV: fly +1262%/yr at 15% (the mirage). -> MIX fails.
+By year the butterfly beats the condor per trade in 2021, 2022, 2024, 2025, 2026, but it is the same edge with bigger
+swings (win ~54%), so it compounds worse; 2023 bad for both.
