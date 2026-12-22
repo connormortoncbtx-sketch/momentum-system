@@ -86,7 +86,7 @@ def calib():
             continue
         F = min(((k, k + B[(k, "C")] - B[(k, "P")]) for k in ks), key=lambda x: abs(x[0] - x[1]))[1]
         fwd[d.date()] = F
-        def P_above(K):
+        def P_above(K, B=B, ks=ks, F=F):        # Dec 22 fix: bind this day's book (closure late-binding bug)
             side = "C" if K >= F else "P"; kk = [k for k in ks if (k, side) in B]
             lo = max([k for k in kk if k <= K], default=None); hi = min([k for k in kk if k > K], default=None)
             if lo is None or hi is None:
