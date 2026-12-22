@@ -14,7 +14,7 @@ PRE-REGISTERED (written before any result; rules NOT tuned -- copied from live X
   periods   P1 = 2023-03-28 .. 2024-12-31, P2 = 2025-01-01 .. 2026-12-18.
   decision  an index PASSES if return on risk per trade (primary fills, after fees) >= +3% in BOTH periods, n >= 100 each.
             Also reported: daily correlation between indices (independence) and combined growth at a 15% total stake.
-MODE=estimate prints the Databento cost only (free); MODE=run pulls (cap IDX_CAP, default $25) and analyses.
+MODE=estimate prints the Databento cost only (free); MODE=run pulls (cap IDX_CAP, default $55) and analyses.
 Aggregates only.
 """
 import os, re, json, time, threading, urllib.request, urllib.parse, datetime as dt
@@ -24,7 +24,7 @@ import numpy as np, pandas as pd
 RD = os.environ.get("RESEARCH_DATA", "research_data")
 RAW = os.environ.get("RAW_DIR", "/tmp/theta_raw")
 MODE = (os.environ.get("MODE") or "estimate").lower()
-CAP = float(os.environ.get("IDX_CAP") or 25)
+CAP = float(os.environ.get("IDX_CAP") or 55)   # Connor approved the full ~$49 run (Dec 22)
 ROOTS = {"SPXW": "SPY", "NDXP": "QQQ", "RUTW": "IWM"}
 K, CUT, WPCT, FEE_LEG = 0.5, 1.4, 0.0027, 1.20
 START, END = dt.date(2023, 3, 28), dt.date(2026, 12, 18)
