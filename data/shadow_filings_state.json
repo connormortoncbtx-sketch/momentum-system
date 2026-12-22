@@ -1,5 +1,5 @@
 {
- "since": "2026-12-21T16:15:40-05:00",
+ "since": "2026-12-21T17:30:18-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -1389,7 +1389,7 @@
    "event_type": "contract_win",
    "summary": "Acquisition of 561-unit senior living portfolio in Nashville for $365M; closing December 7, 2026 pending conditions.",
    "entry_date": "2026-12-02",
-   "entry": 31.04
+   "entry": 30.91
   },
   {
    "book": "short_bad_news",
@@ -2179,7 +2179,7 @@
    "event_type": "acquisition",
    "summary": "Closed $365M senior living portfolio acquisition; raised $200M revolving credit and $130M term loan.",
    "entry_date": "2026-12-09",
-   "entry": 32.82
+   "entry": 32.68
   },
   {
    "book": "short_bad_news",
@@ -2763,7 +2763,7 @@
    "event_type": "divestiture",
    "summary": "Chiron to sell 179 medical office properties for $1.2B to TPG-backed entity, strengthens balance sheet.",
    "entry_date": "2026-12-14",
-   "entry": 35.0
+   "entry": 34.85
   },
   {
    "book": "short_bad_news",
@@ -3606,7 +3606,7 @@
    "event_type": "exec_departure",
    "summary": "CFO absent; interim CAO receiving supplemental pay; new executive severance plan adopted.",
    "entry_date": "2026-12-17",
-   "entry": 60.6
+   "entry": 60.32
   },
   {
    "book": "short_bad_news",
@@ -4547,6 +4547,166 @@
    "decided": "2026-12-21T16:18:26.370871-05:00",
    "event_type": "acquisition",
    "summary": "Acquisition of six Iowa skilled nursing facilities for $85M; closing by Jan 31, 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DH",
+   "accession": "0001193125-26-505713",
+   "decided": "2026-12-22T02:43:34.940985-05:00",
+   "event_type": "acquisition",
+   "summary": "Company entering into merger agreement to be taken private by Advent-affiliated buyer at $1.15/share.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MGNX",
+   "accession": "0001125345-26-000083",
+   "decided": "2026-12-22T02:43:37.181011-05:00",
+   "event_type": "clinical_negative",
+   "summary": "Company discontinues lorigerlimab development after serious adverse events in LINNET trial; FDA partial hold placed.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "UWMC",
+   "accession": "0001783398-26-000147",
+   "decided": "2026-12-22T02:43:41.694818-05:00",
+   "event_type": "strategic_review",
+   "summary": "Preferred stock certificates amended; Oaktree gains enhanced control over change-of-control mechanics and liquidity transactions.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CHMI",
+   "accession": "0001140361-26-049043",
+   "decided": "2026-12-22T02:43:43.968991-05:00",
+   "event_type": "acquisition",
+   "summary": "Company acquired by TPG Mortgage Investment Trust; merger completed December 21, 2026; delisting follows.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SRI",
+   "accession": "0001043337-26-000095",
+   "decided": "2026-12-22T02:43:48.555861-05:00",
+   "event_type": "exec_departure",
+   "summary": "Board leadership transition: Chairman Lasky, former CEO Zizelman, director Kaplan not standing for re-election; Carsten Reinhardt appointed Vice Chairman, expected Chairman after 2027 AGM; board size reduced to 6; executive compensation changes approved in response to shareholder feedback.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "NUAI",
+   "accession": "0001213900-26-131435",
+   "decided": "2026-12-22T02:43:52.813744-05:00",
+   "event_type": "contract_win",
+   "summary": "Subsidiary entered Phase 1 PSA with Vistra to acquire power infrastructure assets and delivery facilities for 207 MW generation.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "NUAI",
+   "accession": "0001213900-26-131435",
+   "decided": "2026-12-22T02:43:52.813744-05:00",
+   "event_type": "contract_win",
+   "summary": "Subsidiary entered Phase 1 PSA with Vistra to acquire power infrastructure assets and delivery facilities for 207 MW generation.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "XRN",
+   "accession": "0001628280-26-080710",
+   "decided": "2026-12-22T02:43:54.666986-05:00",
+   "event_type": "exec_departure",
+   "summary": "Director Jeffrey Busch stepped down effective December 21, 2026; no disagreement cited.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "UFI",
+   "accession": "0000100726-26-000022",
+   "decided": "2026-12-22T02:43:57.542700-05:00",
+   "event_type": "debt_financing",
+   "summary": "Refinanced debt: $80M ABL replaces $230M Wells Fargo facility; lender switch signals covenant pressure.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TRAD",
+   "accession": "0001493152-26-057682",
+   "decided": "2026-12-22T02:44:04.590385-05:00",
+   "event_type": "strategic_review",
+   "summary": "SPAC extends merger due diligence with Korai Flix to February 2027; terminates finder agreement.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SANA",
+   "accession": "0001193125-26-505350",
+   "decided": "2026-12-22T02:44:07.231112-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company raises $100M via registered direct offering with substantial dilution through shares and pre-funded warrants.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SCHL",
+   "accession": "0001193125-26-505342",
+   "decided": "2026-12-22T02:44:09.341620-05:00",
+   "event_type": "exec_departure",
+   "summary": "CEO Peter Warwick departing effective December 31, 2026; substantial severance and equity vesting granted.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ALNT",
+   "accession": "0001104659-26-139646",
+   "decided": "2026-12-22T02:44:11.559383-05:00",
+   "event_type": "acquisition",
+   "summary": "Company acquiring Micronix USA with cash and stock consideration; 1-2% dilution expected.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "GO",
+   "accession": "0001771515-26-000078",
+   "decided": "2026-12-22T02:44:16.143592-05:00",
+   "event_type": "debt_financing",
+   "summary": "Refinanced $700M senior secured credit facilities; $300M term loan plus $400M revolver maturing 2031.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ANIP",
+   "accession": "0001023024-26-000086",
+   "decided": "2026-12-22T02:44:22.192098-05:00",
+   "event_type": "acquisition",
+   "summary": "ANI completes $540M acquisition of Egetis Therapeutics with 92.1% shareholder acceptance.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RAIL",
+   "accession": "0001193125-26-505291",
+   "decided": "2026-12-22T02:44:26.356512-05:00",
+   "event_type": "debt_financing",
+   "summary": "Term loan amendment enhances financial flexibility for acquisitions and working capital needs.",
    "entry_date": null,
    "entry": null
   }
