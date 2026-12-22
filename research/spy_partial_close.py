@@ -13,7 +13,9 @@ PRE-REGISTERED (written before any result):
   rule      at 15:55 spot = put-call parity. Close a side (both its legs) if spot is within BUFFER of that side's short
             strike or past it: put side if spot <= short_put + BUFFER, call side if spot >= short_call - BUFFER.
             BUFFER in {0.25, 0.50, 1.00} (3 variants). Buy-back at mid + 0.01 and, pessimistic, at natural.
-  outcome   a side left open that settles in the money = ASSIGNMENT event (would leave shares in a small account)
+  outcome   a side left open that settles BETWEEN its short strike and wing = ASSIGNMENT event (net shares left in the
+            account; past the wing both legs exercise and the shares offset). [Corrected Dec 22 before reporting: the
+            first run also counted past-the-wing closes.]
   pass      a BUFFER passes only if, at the mid + 0.01 buy-back, the per-trade result after fees is >= +3% in BOTH
             2018-23 and 2024-26, AND assignment events are <= 1% of trades in both. Also reported: HOLD (cash-settled,
             the research ideal) and CLOSE-ALL at 15:55 for reference.
@@ -158,7 +160,8 @@ def main():
                         else:
                             p_side = sum(-L[i][2] * (max(settle - L[i][0], 0) if L[i][1] == "C" else max(L[i][0] - settle, 0)) for i in ix)
                             pay_left += p_side
-                            if p_side > 0 or ((side == "P" and settle < short_k) or (side == "C" and settle > short_k)):
+                            long_k = L[ix[1]][0]       # shares are left over ONLY if the close lands between short and wing
+                            if (side == "P" and long_k < settle < short_k) or (side == "C" and short_k < settle < long_k):
                                 assigned = True
                     row[f"b{buf}_{fill}"] = max((cr - max(cost, 0) - pay_left) / rk, -1.2) - fees / RISK
                     row[f"b{buf}_assign"] = assigned
