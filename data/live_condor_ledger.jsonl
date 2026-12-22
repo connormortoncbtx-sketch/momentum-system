@@ -42,3 +42,5 @@
 {"date": "2026-12-18", "ror": 0.3151, "events": ["OPEXP"]}
 {"date": "2026-12-21", "mode": "yes", "slot": 14, "range_ratio": 0.409, "vol_ratio": null, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.34, "credit_frac_mid": 0.37, "feed": "live-key/indicative", "status": "filled", "steps": 14, "credit_frac": 0.33}
 {"date": "2026-12-21", "mode": "yes", "slot": 15, "range_ratio": 0.409, "vol_ratio": null, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.16, "credit_frac_mid": 0.18, "feed": "live-key/indicative", "status": "shadow: 15:00 slot retired", "shadow": {"ps": 733.0, "cs": 734.0, "wp": 1.0, "wc": 1.0, "mid": 0.18, "natural": 0.16, "risk_w": 1.0, "spot": 733.72, "spy": 730.485}}
+{"date": "2026-12-21", "ror": -0.8806, "events": ["OPASN", "OPCSH", "OPEXP"]}
+{"date": "2026-12-22", "mode": "yes", "slot": 14, "range_ratio": 0.396, "vol_ratio": 0.687, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.38, "credit_frac_mid": 0.42, "feed": "live-key/indicative", "status": "filled", "steps": 9, "credit_frac": 0.41}
