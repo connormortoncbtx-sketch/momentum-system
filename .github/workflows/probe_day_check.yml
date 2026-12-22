@@ -5,6 +5,8 @@ on:
       day: {description: 'YYYY-MM-DD (blank = today)', default: ''}
       xsp_ref: {description: 'XSP price at the reference time (for the estimate if FRED has no close yet)', default: ''}
       ref_time: {description: 'reference time, UTC HH:MM', default: '19:00'}
+      prev_day: {description: 'previous day with a known XSP settlement (used when xsp_ref is blank)', default: ''}
+      prev_settle: {description: 'that day XSP settlement', default: ''}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -17,6 +19,9 @@ jobs:
           DAY: ${{ inputs.day }}
           XSP_REF: ${{ inputs.xsp_ref }}
           XSP_REF_TIME: ${{ inputs.ref_time }}
+          PREV_DAY: ${{ inputs.prev_day }}
+          PREV_SETTLE: ${{ inputs.prev_settle }}
+          NTFY: ${{ secrets.NTFY_CHANNEL }}
           MAIN_K: ${{ secrets.ALPACA_LIVE_KEY }}
           MAIN_S: ${{ secrets.ALPACA_LIVE_SECRET }}
           F1_K: ${{ secrets.ALPACA_FRIEND1_KEY }}

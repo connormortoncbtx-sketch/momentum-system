@@ -19,10 +19,16 @@ except Exception:
     pass
 if settle is None:
     b = get(f"{DATA}/v2/stocks/SPY/bars?" + urllib.parse.urlencode(dict(timeframe="1Min", start=f"{day}T13:30:00Z", end=f"{day}T21:00:00Z", limit=10000, feed="sip")), mk, ms)["bars"]
-    ref_t = os.environ.get("XSP_REF_TIME", "19:00"); ref_x = float(os.environ["XSP_REF"])
-    spy_ref = next(x["c"] for x in b if x["t"][11:16] == ref_t)
     spy_close = [x["c"] for x in b if x["t"][11:16] <= "20:59"][-1]
-    settle, src = spy_close * ref_x / spy_ref, f"estimate: SPY close {spy_close:.2f} x XSP/SPY at {ref_t} UTC"
+    if os.environ.get("XSP_REF"):
+        ref_t = os.environ.get("XSP_REF_TIME", "19:00"); ref_x = float(os.environ["XSP_REF"])
+        spy_ref = next(x["c"] for x in b if x["t"][11:16] == ref_t)
+        settle, src = spy_close * ref_x / spy_ref, f"estimate: SPY close {spy_close:.2f} x XSP/SPY at {ref_t} UTC"
+    else:   # Dec 22: no reference given -> use the previous day's official settlement / SPY close ratio
+        pd_, px = os.environ["PREV_DAY"], float(os.environ["PREV_SETTLE"])
+        bp = get(f"{DATA}/v2/stocks/SPY/bars?" + urllib.parse.urlencode(dict(timeframe="1Min", start=f"{pd_}T13:30:00Z", end=f"{pd_}T21:00:00Z", limit=10000, feed="sip")), mk, ms)["bars"]
+        spy_prev = [x["c"] for x in bp if x["t"][11:16] <= "20:59"][-1]
+        settle, src = spy_close * px / spy_prev, f"estimate: SPY close {spy_close:.2f} x ({pd_} XSP settle / SPY close)"
 print(f"::notice::{day} XSP settlement {settle:.2f} ({src})")
 accts = [("you", mk, ms), ("friend 1", os.environ.get("F1_K"), os.environ.get("F1_S")), ("friend 2", os.environ.get("F2_K"), os.environ.get("F2_S"))]
 for who, k, s in accts:
@@ -48,3 +54,19 @@ for who, k, s in accts:
         n += 1
     if not n:
         print(f"::notice::{who}: no filled condor today")
+
+# Dec 22: account snapshot -- percentages in the public log, dollars to Connor's phone only
+snap = []
+for who, k, s_ in accts:
+    if not k:
+        continue
+    a = get("https://api.alpaca.markets/v2/account", k, s_); pos = get("https://api.alpaca.markets/v2/positions", k, s_)
+    eq, le = float(a["equity"]), float(a["last_equity"])
+    print(f"::notice::{who}: equity {(eq / le - 1) * 100:+.2f}% vs yesterday's close; {len(pos)} open positions")
+    snap.append(f"{who}: ${eq:,.2f} (today {eq - le:+,.2f}, {(eq / le - 1) * 100:+.2f}%), cash ${float(a['cash']):,.2f}; "
+                + (", ".join(f"{p['symbol']} {p['qty']} ${float(p['market_value']):,.2f}" for p in pos) or "no positions"))
+ch = os.environ.get("NTFY")
+if ch and snap:
+    urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{ch}", data=("Account snapshot " + day + "\n" + "\n".join(snap)).encode(),
+                                                  headers={"Title": "Snapshot: all 3 accounts"}, method="POST"), timeout=30)
+    print("::notice::dollar snapshot sent to Connor's phone (ntfy)")
