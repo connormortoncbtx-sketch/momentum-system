@@ -175,7 +175,19 @@ VOL_LO, VOL_HI = 0.74, 1.14
 
 def volume_ratio(today):
     """SPY volume 10:30 ET -> the latest bar available now, vs the same clock window on the prior 20 sessions."""
-    b = stock_bars(PROXY, "5Min", dt.datetime.combine(today - dt.timedelta(days=45), dt.time(0, 0), ET).isoformat())
+    # Dec 21 fix: the single-call stock_bars returned only the FIRST page (oldest bars), so today's bars were missing and
+    # the ratio came back None. Page through, regular-session bars only.
+    b, tok = [], None
+    q = dict(symbols=PROXY, timeframe="5Min", start=dt.datetime.combine(today - dt.timedelta(days=40), dt.time(9, 30), ET).isoformat(),
+             limit=10000, adjustment="raw", feed="sip")
+    for _ in range(20):
+        if tok:
+            q["page_token"] = tok
+        js = api("GET", "/v2/stocks/bars", base=DATA_API, live=True, **q)
+        b += (js.get("bars") or {}).get(PROXY, [])
+        tok = js.get("next_page_token")
+        if not tok:
+            break
     if not b:
         return None
     rows = []
