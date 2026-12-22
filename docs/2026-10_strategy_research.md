@@ -4235,3 +4235,9 @@ and wing on a side left open):
   $1.00: -5.5% / +0.9%, assignment 0.0% / 0.8%
 All fail (bar: >= +3%/trade AND <= 1% assignment in both periods). The trade-off is direct: buffers small enough to keep
 SPY's edge leave shares behind on ~1 trade in 20-40. Not viable for a small cash account.
+
+## es_pricing.py (Dec 22, 2026) -- CME E-mini same-day options vs SPY (pre-registered reading)
+53 days 2024-26, 14:00 ET, ATM straddle / forward vs SPY same minute: E-mini mean -12.5%, median -9.8% (XSP/SPX -12 to -15%)
+-> priced like SPX/XSP (EFFICIENT). Futures options carry no SPY-style premium; the futures route (Micro E-mini options,
+margin-based assignment) is closed. SPY's richness is SPY-specific (consistent with paying for physical settlement /
+early + after-hours exercise rights, and/or retail flow). Cost $3.94 (first run lost to a NaN-quote bug; raw now cached).
