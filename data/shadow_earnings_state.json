@@ -1,34 +1,38 @@
 {
- "nav_a": 90.64878292557043,
- "nav_b": 90.64878292557043,
+ "nav_a": 92.46165627798115,
+ "nav_b": 92.46165627798115,
  "open": {
-  "entry": "2026-12-14",
+  "entry": "2026-12-21",
   "a": [
-   "RCEL",
-   "XERS",
-   "UPBD",
-   "SG",
-   "GKOS",
-   "HELE",
-   "IBTA",
-   "SAM",
-   "EMBC",
-   "MAZE"
+   "TWST",
+   "KRSA",
+   "IOVA",
+   "LDOS",
+   "IBRX",
+   "XP",
+   "JKHY",
+   "KMPR",
+   "BR",
+   "DXC"
   ],
   "b": [
-   "RCEL",
-   "XERS",
-   "UPBD",
-   "SG",
-   "GKOS",
-   "HELE",
-   "IBTA",
-   "SAM",
-   "EMBC",
-   "MAZE"
+   "TWST",
+   "KRSA",
+   "IOVA",
+   "LDOS",
+   "IBRX",
+   "XP",
+   "JKHY",
+   "KMPR",
+   "BR",
+   "STEP"
   ],
-  "earn_names": [],
-  "dropped": []
+  "earn_names": [
+   "STEP"
+  ],
+  "dropped": [
+   "DXC"
+  ]
  },
- "last_entry": "2026-12-14"
+ "last_entry": "2026-12-21"
 }
