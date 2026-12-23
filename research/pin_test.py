@@ -137,7 +137,7 @@ def combo(Q, Z):
         sk[d] = (B[(ps, "P")] - B[(cs, "C")]) / M
     Z = Z.copy(); Z["skew"] = pd.Series(sk); Z["rich_today"] = (Z.M / Z.S) / (0.8 * Z.index.map(rv))
     pin_th = Z[Z.index < P2].pin.quantile(0.25)
-    fire = {"gex": Z.net_gex < -0.114, "rich": Z.rich_today < 0.876, "skew": Z.skew > 0.078, "pin": Z.pin < pin_th}
+    fire = {"gex": Z.net_gex < -0.114, "rich": Z.rich_today < 0.876, "skew": Z["skew"] > 0.078, "pin": Z.pin < pin_th}
     print("::notice::COMBO share of days each fires (P1 / P2): " + ", ".join(f"{k} {v[Z.index < P2].mean():.0%}/{v[Z.index >= P2].mean():.0%}" for k, v in fire.items()))
     print("::notice::COMBO overlap with gex (share of gex-skip days the other also flags): " + ", ".join(f"{k} {(v & fire['gex']).sum() / max(fire['gex'].sum(), 1):.0%}" for k, v in fire.items() if k != "gex"))
     sets = [("none", []), ("gex only", ["gex"]), ("gex+pin", ["gex", "pin"]), ("gex+skew", ["gex", "skew"]), ("gex+rich", ["gex", "rich"]),
