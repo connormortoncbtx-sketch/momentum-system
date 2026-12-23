@@ -1,0 +1,144 @@
+"""
+research/pin_test.py -- dealer pinning / gamma as a skip signal for the live 1pm condor, on SPX (Dec 22, 2026;
+Connor: "Go for it").
+
+PRE-REGISTERED (written before any result):
+  data      same-day SPXW open interest from Databento OPRA statistics (published pre-open; window 05:00-09:30 ET), 2023-03-28
+            .. 2026-12-18, cost cap $15; 14:00 ET SPXW quotes (cached) for implied vols and gamma (T = 2 trading hours).
+  trade     the live rule on SPX as in index_condor.py (k 0.5, wings ~0.27% of spot, SPY range skip 1.4, quarter-spread
+            fills, $4.80 fees).
+  signals   NET_GEX = sum dollar-gamma x (call OI - put OI) / sum dollar-gamma x (call OI + put OI)  (standard dealer
+                      convention: dealers long calls / short puts; negative = dealers short gamma = moves get amplified)
+                      -> skip when LOW
+            PIN     = same-day OI within +/-0.25% of spot / OI within +/-2% -> skip when LOW (no magnet near the price)
+  threshold 25th percentile on P1 (2023-03..2024-12) only.
+  pass      growth at the 15% stake higher with the skip in P2 (2025-01..2026-12, held out) AND skipped trades below kept
+            in P1. 2 more trials (condor total ~18). Only one holdout period exists for SPX OI -> a pass is provisional.
+  mechanism check: correlation of each signal with |close - 14:00 forward| / straddle (does high gamma pin the afternoon?).
+Aggregates only; raw OI cached privately.
+"""
+import os, sys, json, math, threading
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(__file__))
+import index_condor as IC
+RAW = os.environ.get("RAW_DIR", "/tmp/theta_raw")
+CAP = float(os.environ.get("PIN_CAP") or 15)
+P2 = pd.Timestamp("2025-01-01")
+lock = threading.Lock(); spent = [0.0]
+
+
+def pull_oi(C, days):
+    path = f"{RAW}/oi_spxw.parquet"
+    have = pd.read_parquet(path) if os.path.exists(path) else pd.DataFrame(columns=["d"])
+    done = set(pd.to_datetime(have.d).dt.date) if len(have) else set()
+    todo = [d for d in days if d not in done]
+    print(f"::notice::OI: {len(done)} days cached, {len(todo)} to pull", flush=True)
+
+    def one(d):
+        s = pd.Timestamp(f"{d} 05:00", tz="America/New_York").tz_convert("UTC"); e = pd.Timestamp(f"{d} 09:30", tz="America/New_York").tz_convert("UTC")
+        kw = dict(dataset="OPRA.PILLAR", schema="statistics", symbols=["SPXW.OPT"], stype_in="parent", start=s.isoformat(), end=e.isoformat())
+        try:
+            c = C.metadata.get_cost(**kw)
+            with lock:
+                if spent[0] + c > CAP:
+                    return None
+                spent[0] += c
+            df = C.timeseries.get_range(**kw).to_df().reset_index()
+        except Exception as ex:
+            return ("err", str(ex)[:100])
+        if not len(df):
+            return None
+        st = pd.to_numeric(df.stat_type, errors="coerce")
+        df = df[(st == 9) | (df.stat_type.astype(str).str.upper().str.contains("OPEN_INTEREST"))]
+        m = df.symbol.astype(str).str.strip().str.extract(IC.OSI)
+        df = df.assign(exp=m[1], right=m[2], strike=pd.to_numeric(m[3], errors="coerce") / 1000)
+        df = df[df.exp == d.strftime("%y%m%d")]
+        if not len(df):
+            return None
+        g = df.groupby(["strike", "right"]).quantity.last().reset_index()
+        return g.assign(d=pd.Timestamp(d))
+
+    add = []
+    with ThreadPoolExecutor(8) as ex:
+        for i, r in enumerate(ex.map(one, todo)):
+            if isinstance(r, tuple):
+                if i < 3:
+                    print(f"::notice::OI error: {r[1]}")
+                continue
+            if r is not None:
+                add.append(r)
+    if add:
+        have = pd.concat([have] + add, ignore_index=True); have.to_parquet(path, index=False)
+    print(f"::notice::OI: {have.d.nunique() if len(have) else 0} days; spent ${spent[0]:.2f}", flush=True)
+    return have
+
+
+def ncdf(x):
+    return 0.5 * (1 + np.vectorize(math.erf)(x / math.sqrt(2)))
+
+
+def bs(S, K, T, v, call):
+    d1 = (np.log(S / K) + 0.5 * v * v * T) / (v * np.sqrt(T)); d2 = d1 - v * np.sqrt(T)
+    return np.where(call, S * ncdf(d1) - K * ncdf(d2), K * ncdf(-d2) - S * ncdf(-d1)), d1
+
+
+def signals(Q, OI):
+    T = (2 / 6.5) / 252; out = []
+    OI = OI.copy(); OI["d"] = pd.to_datetime(OI.d)
+    oi = {d: {(round(float(k), 3), r): float(q) for k, r, q in zip(g.strike, g.right, g.quantity)} for d, g in OI.groupby("d")}
+    for d, q in Q.groupby(pd.to_datetime(Q.d)):
+        if d not in oi:
+            continue
+        q = q[(q.ask > 0) & (q.ask >= q.bid) & (q.bid >= 0)]
+        B = {(round(float(k), 3), r): (b + a) / 2 for k, r, b, a in zip(q.strike, q.right, q.bid, q.ask)}
+        ks = sorted({k for k, r in B if (k, "C") in B and (k, "P") in B})
+        if len(ks) < 10:
+            continue
+        S = min(((k, k + B[(k, "C")] - B[(k, "P")]) for k in ks), key=lambda x: abs(x[0] - x[1]))[1]
+        atm = min(ks, key=lambda k: abs(k - S)); M = B[(atm, "C")] + B[(atm, "P")]
+        K = np.array([k for k in ks if abs(k / S - 1) <= 0.02])
+        if len(K) < 5:
+            continue
+        otm_call = K >= S
+        px = np.array([B[(k, "C")] if c else B[(k, "P")] for k, c in zip(K, otm_call)])
+        lo, hi = np.full(len(K), 0.01), np.full(len(K), 3.0)
+        for _ in range(40):                                  # vectorised bisection for implied vol
+            mid = (lo + hi) / 2; v, _d = bs(S, K, T, mid, otm_call); hi = np.where(v > px, mid, hi); lo = np.where(v > px, lo, mid)
+        iv = (lo + hi) / 2; _, d1 = bs(S, K, T, iv, otm_call)
+        gam = np.exp(-d1 ** 2 / 2) / np.sqrt(2 * np.pi) / (S * iv * np.sqrt(T)) * S * S * 0.01 * 100
+        oc = np.array([oi[d].get((round(float(k), 3), "C"), 0.0) for k in K]); op = np.array([oi[d].get((round(float(k), 3), "P"), 0.0) for k in K])
+        tot = (gam * (oc + op)).sum()
+        if tot <= 0:
+            continue
+        near = np.abs(K / S - 1) <= 0.0025
+        out.append(dict(d=d, net_gex=(gam * (oc - op)).sum() / tot, pin=(oc + op)[near].sum() / max((oc + op).sum(), 1), S=S, M=M))
+    return pd.DataFrame(out)
+
+
+def main():
+    import databento as dbn
+    C = dbn.Historical(os.environ["DATABENTO_API_KEY"])
+    Q = pd.read_parquet(f"{RAW}/idx_spxw_1400.parquet"); Q["d"] = pd.to_datetime(Q.d)
+    days = sorted(set(Q.d.dt.date))
+    OI = pull_oi(C, days)
+    T = IC.trades(Q, "SPY"); T = T[T.fill == "q"].set_index("d").r
+    G = signals(Q, OI).set_index("d")
+    cl, _, p14 = IC.etf_bars("SPY")
+    G["aft"] = [abs(float(cl[d]) * G.S[d] / float(p14[d]) - G.S[d]) / G.M[d] if d in cl.index and d in p14.index else np.nan for d in G.index]
+    Z = G.join(T.rename("r"), how="inner")
+    print(f"::notice::{len(G)} days with OI signals, {len(Z)} with a live-rule SPX trade ({Z.index.min():%Y-%m-%d}..{Z.index.max():%Y-%m-%d})")
+    print("::notice::mechanism: corr with afternoon |move| / straddle: " + ", ".join(f"{c} {G[c].corr(G.aft):+.2f}" for c in ("net_gex", "pin"))
+          + " | corr with trade result: " + ", ".join(f"{c} {Z[c].corr(Z.r):+.2f}" for c in ("net_gex", "pin")))
+    for sig in ("net_gex", "pin"):
+        th = Z[Z.index < P2][sig].quantile(0.25); ok = True
+        for lab, sel in (("P1 2023-24", Z.index < P2), ("P2 2025-26 (held out)", Z.index >= P2)):
+            z = Z[sel]; skip = z[sig] < th; kept, sk = z.r[~skip], z.r[skip]
+            print(f"::notice::{sig} (DEV th {th:+.3f}) {lab}: skip {skip.mean():.0%}, skipped {sk.mean()*100:+.1f}% vs kept {kept.mean()*100:+.1f}%/trade, "
+                  f"growth {IC.growth(z.r)*100:+.0f}% -> {IC.growth(kept)*100:+.0f}%/yr, losers caught {(sk < 0).sum()}/{(z.r < 0).sum()} for {(sk > 0).sum()} winners")
+            ok &= (sk.mean() < kept.mean()) if lab.startswith("P1") else (IC.growth(kept) > IC.growth(z.r))
+        print(f"::notice::DECISION {sig}: {'PASSES (provisional: one holdout)' if ok else 'fails'}")
+
+
+if __name__ == "__main__":
+    main()
