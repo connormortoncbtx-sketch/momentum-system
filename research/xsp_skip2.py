@@ -103,6 +103,22 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
+    if os.environ.get("MODE") == "gex":      # Dec 22 diagnostic: the LIVE gamma rule (from SPXW OI) applied to the XSP trades
+        import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import pin_test as PT
+        Qs = pd.read_parquet(f"{RAW}/idx_spxw_1400.parquet"); OI = pd.read_parquet(f"{RAW}/oi_spxw.parquet")
+        G = PT.signals(Qs, OI).set_index("d")
+        z = R.set_index("d").join(G.net_gex, how="inner")
+        def gr(x):
+            x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
+            return np.expm1(np.log1p(0.15 * x.clip(lower=-1)).sum() / yrs)
+        for lab, sel in (("2023-24", z.index < "2025-01-01"), ("2025-26", z.index >= "2025-01-01"), ("all", z.index > "2000-01-01")):
+            zz = z[sel]; k = zz.live[zz.net_gex >= -0.114]
+            print(f"::notice::XSP+GEX {lab}: {len(zz)} trades -> kept {len(k)} ({len(k)/len(zz):.0%}), win {(zz.live > 0).mean():.0%} -> {(k > 0).mean():.0%}, "
+                  f"{zz.live.mean()*100:+.1f}% -> {k.mean()*100:+.1f}%/trade, growth {gr(zz.live)*100:+.0f}% -> {gr(k)*100:+.0f}%/yr ({zz.index.min():%Y-%m}..{zz.index.max():%Y-%m})")
+        for y, zz in z.groupby(z.index.year):
+            k = zz.live[zz.net_gex >= -0.114]
+            print(f"::notice::XSP+GEX {y}: growth {gr(zz.live)*100:+.0f}% -> {gr(k)*100:+.0f}%/yr, {k.mean()*100:+.1f}%/trade kept")
+        return
     if os.environ.get("MODE") == "meta":
         import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import lever_meta as LM
         z = R.set_index("d")
