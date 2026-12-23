@@ -4289,3 +4289,19 @@ RICH_PAST (straddle vs prior 20 days' afternoon moves): backwards -- skipped day
 SKEW (put vs call premium at the short strikes): DEV +211 -> +14%; A +86 -> +170%; B flat. Fails (DEV).
 Correlation with the trade result: -0.06 / -0.10 / -0.01. Condor skip trials now ~16.
 OI (dealer pinning) data: Databento OPRA statistics ~$0.01/day per root in a morning window (~$10 per root for 2023-26).
+
+## pin_test.py (Dec 22, 2026) -- dealer gamma (GEX) from same-day SPXW open interest as a skip (pre-registered; PASSES, provisional)
+Databento OPRA statistics OI (pre-open), 928 days 2023-03..2026-12, $9.88. Signal NET_GEX = sum dollar-gamma x (call OI -
+put OI) / sum dollar-gamma x (call+put OI) at 14:00 ET (gamma from 14:00 implied vols, T = 2h). Live rule on SPX
+(quarter-spread fills, fees). Threshold = P1 (2023-24) 25th pct = -0.114; P2 2025-26 held out.
+P1: skip 25%, skipped -9.6% vs kept +6.4%/trade; growth at 15% +12 -> +161%/yr.
+P2 (held out): skip 29%, skipped -5.0% vs kept +8.1%; growth +109 -> +260%/yr; losers caught 43/121 for 55 winners.
+PIN (OI share within +/-0.25% of spot) also passes but weaker (P2 +109 -> +149%).
+Robustness (diagnostics after the pass): improves every year (2023 -45 -> +134, 2024 +94 -> +188, 2025 +73 -> +126,
+2026 +155 -> +494%/yr); every cutoff 10-40th pct helps in both periods (t 1-2 each); quintiles monotone in result
+(-3.2, +0.9, +3.3, +4.3, +11.5%/trade) AND in mechanism (afternoon move 0.99 -> 0.74x the straddle from low to high GEX:
+dealer long-gamma days pin, short-gamma days run). corr with range ratio -0.16 (mostly new information).
+Caveats: ~18 condor skip trials; one holdout period; individual t ~1-2 (the monotone quintiles + every-year + mechanism are
+the stronger evidence); tested on SPX, live trade is XSP (same index).
+Live data: Tradier sandbox chains return same-day SPXW open_interest + greeks (checked Dec 22: 466 of 576 Dec-23 contracts
+with OI, total 166k) -> free live source. To verify: Tradier OI vs Databento OI on the same day.
