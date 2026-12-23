@@ -125,6 +125,24 @@ def main():
                 worst = eq.rolling(20).apply(lambda w: w[-1] / w[0] - 1, raw=True).min()
                 line.append(f"{int(f*100)}%: {(eq.iloc[-1] ** (1 / yrs) - 1) * 100:+.0f}%/yr, DD {dd*100:.0f}%, worst 20 trades {worst*100:.0f}%")
             print(f"::notice::STAKE {lab} ({len(k)} kept trades): Kelly-optimal {kel*100:.0f}% | " + " | ".join(line))
+        # Dec 22 (Connor: "Where are the biggest drops"): drawdown episodes at the 15% stake, kept trades
+        k = z.live[z.net_gex >= -0.114].dropna().sort_index(); eq = (1 + 0.15 * k.clip(lower=-1)).cumprod()
+        pk = eq.cummax(); dd = eq / pk - 1; eps = []; i = 0; idx = list(eq.index)
+        while i < len(idx):
+            if dd.iloc[i] < 0:
+                j = i
+                while j < len(idx) and dd.iloc[j] < 0:
+                    j += 1
+                seg = dd.iloc[i:j]; tr = seg.idxmin()
+                peak = idx[i - 1] if i > 0 else idx[0]
+                n_l = int((k.loc[peak:tr] < 0).sum()); n = len(k.loc[peak:tr]) - 1
+                eps.append((seg.min(), peak, tr, idx[j] if j < len(idx) else None, n, n_l))
+                i = j
+            else:
+                i += 1
+        for d_, pk_, tr_, rc_, n, nl in sorted(eps)[:6]:
+            print(f"::notice::DROP {d_*100:.0f}%: peak {pk_:%Y-%m-%d} -> bottom {tr_:%Y-%m-%d} ({n} trades, {nl} losers), "
+                  f"recovered {rc_:%Y-%m-%d}" if rc_ is not None else f"::notice::DROP {d_*100:.0f}%: peak {pk_:%Y-%m-%d} -> bottom {tr_:%Y-%m-%d} ({n} trades, {nl} losers), not yet recovered")
         for y, zz in z.groupby(z.index.year):
             k = zz.live[zz.net_gex >= -0.114]
             print(f"::notice::XSP+GEX {y}: growth {gr(zz.live)*100:+.0f}% -> {gr(k)*100:+.0f}%/yr, {k.mean()*100:+.1f}%/trade kept")
