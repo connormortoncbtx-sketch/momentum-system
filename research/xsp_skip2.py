@@ -115,6 +115,16 @@ def main():
             zz = z[sel]; k = zz.live[zz.net_gex >= -0.114]
             print(f"::notice::XSP+GEX {lab}: {len(zz)} trades -> kept {len(k)} ({len(k)/len(zz):.0%}), win {(zz.live > 0).mean():.0%} -> {(k > 0).mean():.0%}, "
                   f"{zz.live.mean()*100:+.1f}% -> {k.mean()*100:+.1f}%/trade, growth {gr(zz.live)*100:+.0f}% -> {gr(k)*100:+.0f}%/yr ({zz.index.min():%Y-%m}..{zz.index.max():%Y-%m})")
+        # Dec 22 (Connor: "do we need to re-examine the ideal stake"): stake curve on the kept trades
+        for lab, sel in (("2023-24", z.index < "2025-01-01"), ("2025-26", z.index >= "2025-01-01"), ("all", z.index > "2000-01-01")):
+            k = z[sel].live[z[sel].net_gex >= -0.114].dropna(); yrs = max((k.index.max() - k.index.min()).days / 365.25, 0.1)
+            grid = np.arange(0.01, 0.61, 0.01); kel = grid[int(np.argmax([np.log1p(f * k.clip(lower=-1)).sum() for f in grid]))]
+            line = []
+            for f in (0.10, 0.15, 0.20, 0.25, 0.30, 0.40):
+                eq = (1 + f * k.clip(lower=-1)).cumprod(); dd = (eq / eq.cummax() - 1).min()
+                worst = eq.rolling(20).apply(lambda w: w[-1] / w[0] - 1, raw=True).min()
+                line.append(f"{int(f*100)}%: {(eq.iloc[-1] ** (1 / yrs) - 1) * 100:+.0f}%/yr, DD {dd*100:.0f}%, worst 20 trades {worst*100:.0f}%")
+            print(f"::notice::STAKE {lab} ({len(k)} kept trades): Kelly-optimal {kel*100:.0f}% | " + " | ".join(line))
         for y, zz in z.groupby(z.index.year):
             k = zz.live[zz.net_gex >= -0.114]
             print(f"::notice::XSP+GEX {y}: growth {gr(zz.live)*100:+.0f}% -> {gr(k)*100:+.0f}%/yr, {k.mean()*100:+.1f}%/trade kept")
