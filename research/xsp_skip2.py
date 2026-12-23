@@ -103,11 +103,13 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
-    if os.environ.get("MODE") == "gex":      # Dec 22 diagnostic: the LIVE gamma rule (from SPXW OI) applied to the XSP trades
+    if os.environ.get("MODE") in ("gex", "gexgreeks"):      # Dec 22 diagnostic: the LIVE gamma rule (from SPXW OI) applied to the XSP trades
         import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import pin_test as PT
         Qs = pd.read_parquet(f"{RAW}/idx_spxw_1400.parquet"); OI = pd.read_parquet(f"{RAW}/oi_spxw.parquet")
         G = PT.signals(Qs, OI).set_index("d")
-        z = R.set_index("d").join(G.net_gex, how="inner")
+        z = R.set_index("d").join(G[["net_gex", "charm", "vanna"]], how="inner")
+        if os.environ.get("MODE") == "gexgreeks":
+            PT.greeks(z.rename(columns={"live": "r"}), "XSP", G=G); return
         def gr(x):
             x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
             return np.expm1(np.log1p(0.15 * x.clip(lower=-1)).sum() / yrs)

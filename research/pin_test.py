@@ -112,8 +112,38 @@ def signals(Q, OI):
         if tot <= 0:
             continue
         near = np.abs(K / S - 1) <= 0.0025
-        out.append(dict(d=d, net_gex=(gam * (oc - op)).sum() / tot, pin=(oc + op)[near].sum() / max((oc + op).sum(), 1), S=S, M=M))
+        # Dec 22 add (Connor: "other greeks ... see if there's an angle"): dealer CHARM and VANNA, same convention as GEX
+        # (dealers long calls / short puts). x = delta drift to expiry with the price unchanged (1{S>K} - N(d1)), the
+        # total charm flow left in the day; vanna = dDelta/dvol = -phi(d1) d2 / vol. Normalised to [-1, 1].
+        d2 = d1 - iv * np.sqrt(T); ph = np.exp(-d1 ** 2 / 2) / np.sqrt(2 * np.pi)
+        x = (K < S).astype(float) - ncdf(d1); van = -ph * d2 / iv
+        den_c = ((oc + op) * np.abs(x)).sum(); den_v = ((oc + op) * np.abs(van)).sum()
+        out.append(dict(d=d, net_gex=(gam * (oc - op)).sum() / tot, pin=(oc + op)[near].sum() / max((oc + op).sum(), 1), S=S, M=M,
+                        charm=((oc - op) * x).sum() / den_c if den_c > 0 else np.nan,
+                        vanna=((oc - op) * van).sum() / den_v if den_v > 0 else np.nan))
     return pd.DataFrame(out)
+
+
+def greeks(Z, label, G=None):
+    """PRE-REGISTERED Dec 22 (before any result; stricter bar, Connor: "we can be stricter now"):
+    signals |CHARM| and |VANNA| (imbalance size; a condor is hurt by a push in either direction) -> skip when in the top
+    25% of all signal days 2023-03..2024-12 (P1), ON TOP of the live gamma rule (net_gex < -0.114 already skipped).
+    PASS only if ALL hold: (1) gamma+X growth at 15% > gamma-only in P1 AND P2, on SPX AND on XSP; (2) among gamma-kept
+    trades, X-skipped average below X-kept in P1 AND P2 on both; (3) mechanism: |X| correlates positively with the
+    afternoon |move| / straddle. Trials now ~20; this is the bar for a 2nd live skip."""
+    G = Z if G is None else G
+    for sig in ("charm", "vanna"):
+        th = G[G.index < P2][sig].abs().quantile(0.75)
+        mech = G[sig].abs().corr(G.aft) if "aft" in G else float("nan")
+        ok = True; line = []
+        for pl, sel in (("P1", Z.index < P2), ("P2", Z.index >= P2)):
+            z = Z[sel & (Z.net_gex >= -0.114)]; x = z[sig].abs() > th
+            gk, xk, xs = z.r, z.r[~x], z.r[x]
+            line.append(f"{pl}: X skips {x.mean():.0%} of gamma-kept, X-skipped {xs.mean()*100:+.1f}% vs X-kept {xk.mean()*100:+.1f}%/trade, "
+                        f"growth gamma-only {IC.growth(gk)*100:+.0f}% -> +X {IC.growth(xk)*100:+.0f}%/yr")
+            ok &= (IC.growth(xk) > IC.growth(gk)) and (xs.mean() < xk.mean())
+        print(f"::notice::GREEKS {label} |{sig}| (top-25% cut {th:.3f}; mechanism corr with afternoon move {mech:+.2f}): " + " | ".join(line)
+              + f" -> {'meets the bar on ' + label if ok and (mech > 0 if mech == mech else True) else 'FAILS on ' + label}")
 
 
 def combo(Q, Z):
@@ -138,6 +168,8 @@ def combo(Q, Z):
     Z = Z.copy(); Z["skew"] = pd.Series(sk); Z["rich_today"] = (Z.M / Z.S) / (0.8 * Z.index.map(rv))
     pin_th = Z[Z.index < P2].pin.quantile(0.25)
     fire = {"gex": Z.net_gex < -0.114, "rich": Z.rich_today < 0.876, "skew": Z["skew"] > 0.078, "pin": Z.pin < pin_th}
+    if os.environ.get("MODE") == "greeks":
+        greeks(Z, "SPX"); return
     if os.environ.get("MODE") == "meta":
         import lever_meta as LM
         LM.meta(Z.r, fire["gex"], {k: v for k, v in fire.items() if k != "gex"}, "SPX (base = range + gamma)")
@@ -172,7 +204,7 @@ def main():
     print(f"::notice::{len(G)} days with OI signals, {len(Z)} with a live-rule SPX trade ({Z.index.min():%Y-%m-%d}..{Z.index.max():%Y-%m-%d})")
     print("::notice::mechanism: corr with afternoon |move| / straddle: " + ", ".join(f"{c} {G[c].corr(G.aft):+.2f}" for c in ("net_gex", "pin"))
           + " | corr with trade result: " + ", ".join(f"{c} {Z[c].corr(Z.r):+.2f}" for c in ("net_gex", "pin")))
-    if os.environ.get("MODE") in ("combo", "meta"):
+    if os.environ.get("MODE") in ("combo", "meta", "greeks"):
         combo(Q, Z); return
     for sig in ("net_gex", "pin"):
         th = Z[Z.index < P2][sig].quantile(0.25); ok = True
