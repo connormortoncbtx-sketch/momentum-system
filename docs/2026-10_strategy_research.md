@@ -4315,3 +4315,10 @@ report line only (skew, rich_today, pin logged daily in the ledger since Dec 23;
 Combination diagnostic (pin_test MODE=combo, SPX 2023-26, growth/yr at 15%): gamma only +161 / +260 (2023-24 / 2025-26);
 gamma+skew +109 / +337; gamma+pin +107 / +232; gamma+rich +112 / +103; all four +120 / +133. Gamma alone is the only
 version strong in every year.
+
+## Charm / vanna on top of gamma (Dec 22, 2026; pin_test MODE=greeks, xsp_skip2 MODE=gexgreeks; pre-registered strict bar; FAIL)
+Skip if |CHARM| or |VANNA| (dealer-convention imbalance, from same-day SPXW OI) in the top 25% of 2023-24 days, on top of
+the live gamma rule. Bar: beat gamma-only in P1 and P2 on SPX and XSP, skipped < kept, positive mechanism.
+|charm|: SPX +161 -> +145 / +260 -> +272%/yr; XSP +119 -> +202 / +288 -> +153 (XSP P2 skipped days +13.2% vs kept +7.3%).
+|vanna|: SPX +161 -> +208 / +260 -> +246; XSP +119 -> +317 / +288 -> +148 (P2 skipped +12.5% vs kept +7.4%).
+Mechanism corr with afternoon move: charm +0.07, vanna +0.12 (weak). Both help 2023-24, hurt 2025-26 -> fail. ~20 trials.
