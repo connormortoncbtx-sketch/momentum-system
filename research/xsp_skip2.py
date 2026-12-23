@@ -145,6 +145,25 @@ def main():
         for d_, pk_, tr_, rc_, n, nl in sorted(eps)[:6]:
             print(f"::notice::DROP {d_*100:.0f}%: peak {pk_:%Y-%m-%d} -> bottom {tr_:%Y-%m-%d} ({n} trades, {nl} losers), "
                   f"recovered {rc_:%Y-%m-%d}" if rc_ is not None else f"::notice::DROP {d_*100:.0f}%: peak {pk_:%Y-%m-%d} -> bottom {tr_:%Y-%m-%d} ({n} trades, {nl} losers), not yet recovered")
+        if os.environ.get("MODE") == "gex" and os.environ.get("LIMIT") == "stake":
+            # Dec 22 (Connor: "what is the actual correct stake, for the long term"). Gamma-kept XSP trades 2023-26.
+            # Edge uncertainty: scale the mean edge to a fraction h of the backtest (shape of wins/losses kept), h in
+            # {0.25, 0.5, 0.75, 1.0}; weights 0.25 / 0.35 / 0.25 / 0.15 (backtests usually overstate; live so far is tiny).
+            k = z[z.net_gex >= -0.114].live.dropna().clip(lower=-1); mu = k.mean(); sd = k.std(); n = len(k)
+            yrs = (k.index.max() - k.index.min()).days / 365.25; per = n / yrs
+            print(f"::notice::STAKE2 {n} trades, mean {mu*100:+.2f}%/trade, sd {sd*100:.0f}%, 95% range of the true mean {(mu - 1.96*sd/np.sqrt(n))*100:+.1f}% to {(mu + 1.96*sd/np.sqrt(n))*100:+.1f}%, ~{per:.0f} trades/yr")
+            H = {0.25: 0.25, 0.5: 0.35, 0.75: 0.25, 1.0: 0.15}; F = np.arange(0.01, 0.41, 0.01); G = {}
+            for h in H:
+                x = (k - (1 - h) * mu).values
+                G[h] = np.array([np.log1p(f * x).mean() * per for f in F])
+                best = F[int(np.argmax(G[h]))]
+                print(f"::notice::STAKE2 if the real edge is {int(h*100)}% of the backtest ({h*mu*100:+.1f}%/trade): best stake {best*100:.0f}% -> "
+                      + ", ".join(f"{int(f*100)}%: {np.expm1(G[h][int(round(f*100))-1])*100:+.0f}%/yr" for f in (0.05, 0.10, 0.15, 0.20, 0.25, 0.30)))
+            avg = sum(H[h] * G[h] for h in H); fb = F[int(np.argmax(avg))]
+            print(f"::notice::STAKE2 weighted across those cases: best stake {fb*100:.0f}% -> " + ", ".join(f"{int(f*100)}%: {np.expm1(avg[int(round(f*100))-1])*100:+.0f}%/yr" for f in (0.05, 0.10, 0.15, 0.20, 0.25, 0.30)))
+            print("::notice::STAKE2 growth lost vs the best stake for that case (log points/yr): " + " | ".join(
+                f"{int(f*100)}%: " + " ".join(f"h{int(h*100)} {G[h].max() - G[h][int(round(f*100))-1]:.2f}" for h in H) for f in (0.10, 0.12, 0.15, 0.20, 0.25)))
+            return
         if os.environ.get("MODE") == "gex" and os.environ.get("LIMIT") == "dd30":
             # Dec 22 (Connor: what caused the ~90% drawdown at a 30% stake, and how likely again?)
             k = z[z.net_gex >= -0.114].copy(); k = k[k.live.notna()].sort_index()
