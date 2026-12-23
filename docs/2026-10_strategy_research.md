@@ -4280,3 +4280,12 @@ bucket (e.g. 0.240 vs 0.236, 0.505 vs 0.496, 0.912 vs 0.908) -> Kalshi is priced
 favorite-longshot gap vs fair. Trades with >= 5c edge after fees: 58, -5.5% per $ (day t -0.7) -> no edge.
 (Realised frequencies sat below both in this short window = the market's drift after 14:00, not mispricing.)
 Note: first run had a closure bug (all days used the last day's options book); fixed before reading results.
+
+## xsp_skip2.py (Dec 22, 2026) -- premium-richness and skew skip signals (pre-registered; all three FAIL)
+1002 live-rule XSP trades 2019-26. Thresholds from DEV only; pass = growth up at 15% in both holdouts + skipped < kept in DEV.
+RICH_TODAY (straddle vs today's 5-min realised vol): DEV +211 -> +199%/yr; A +86 -> +230%/yr (but skips 62% of A days:
+  the measure drifted); B -21 -> -22%. Fails (B, DEV).
+RICH_PAST (straddle vs prior 20 days' afternoon moves): backwards -- skipped days did BETTER in all periods. Fails.
+SKEW (put vs call premium at the short strikes): DEV +211 -> +14%; A +86 -> +170%; B flat. Fails (DEV).
+Correlation with the trade result: -0.06 / -0.10 / -0.01. Condor skip trials now ~16.
+OI (dealer pinning) data: Databento OPRA statistics ~$0.01/day per root in a morning window (~$10 per root for 2023-26).
