@@ -5,7 +5,7 @@ import os, pandas as pd, databento as dbn
 C = dbn.Historical(os.environ["DATABENTO_API_KEY"])
 days = pd.bdate_range("2023-03-28", "2026-12-18")
 smp = list(days[:: max(1, len(days) // 10)][:10])
-for schema in ("trades", "tbbo"):
+for schema in ("ohlcv-1m", "ohlcv-1h"):
     c = []
     for d in smp:
         s = pd.Timestamp(f"{d:%Y-%m-%d} 09:30", tz="America/New_York").tz_convert("UTC"); e = pd.Timestamp(f"{d:%Y-%m-%d} 14:00", tz="America/New_York").tz_convert("UTC")
