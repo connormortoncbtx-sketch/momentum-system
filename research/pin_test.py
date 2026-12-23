@@ -138,6 +138,23 @@ def main():
                   f"growth {IC.growth(z.r)*100:+.0f}% -> {IC.growth(kept)*100:+.0f}%/yr, losers caught {(sk < 0).sum()}/{(z.r < 0).sum()} for {(sk > 0).sum()} winners")
             ok &= (sk.mean() < kept.mean()) if lab.startswith("P1") else (IC.growth(kept) > IC.growth(z.r))
         print(f"::notice::DECISION {sig}: {'PASSES (provisional: one holdout)' if ok else 'fails'}")
+    # robustness (added after the pass, Dec 22 -- diagnostics, not new trials): other cutoffs, by year, t of skipped vs kept,
+    # overlap with the range rule, both signals together
+    _, rr, _ = IC.etf_bars("SPY"); Z["rr"] = Z.index.map(rr)
+    print(f"::notice::ROBUST corr(net_gex, range ratio) {Z.net_gex.corr(Z.rr):+.2f}; corr(net_gex, pin) {Z.net_gex.corr(Z.pin):+.2f}")
+    for qn in (0.10, 0.20, 0.30, 0.40):
+        th = Z[Z.index < P2].net_gex.quantile(qn); line = []
+        for lab, sel in (("P1", Z.index < P2), ("P2", Z.index >= P2)):
+            z = Z[sel]; skip = z.net_gex < th; a, b = z.r[skip], z.r[~skip]
+            t = (b.mean() - a.mean()) / np.sqrt(a.var() / len(a) + b.var() / len(b)) if len(a) > 2 else float("nan")
+            line.append(f"{lab} skip {skip.mean():.0%}, kept {b.mean()*100:+.1f}% vs skipped {a.mean()*100:+.1f}% (t {t:.1f}), growth {IC.growth(z.r)*100:+.0f}->{IC.growth(b)*100:+.0f}%/yr")
+        print(f"::notice::ROBUST cutoff P1-{int(qn*100)}th pct ({th:+.3f}): " + " | ".join(line))
+    th = Z[Z.index < P2].net_gex.quantile(0.25)
+    for y, z in Z.groupby(Z.index.year):
+        skip = z.net_gex < th
+        print(f"::notice::ROBUST {y}: n {len(z)}, skip {skip.mean():.0%}, kept {z.r[~skip].mean()*100:+.1f}% vs skipped {z.r[skip].mean()*100:+.1f}%, growth {IC.growth(z.r)*100:+.0f}->{IC.growth(z.r[~skip])*100:+.0f}%/yr")
+    q5 = pd.qcut(Z.net_gex, 5, labels=False)
+    print("::notice::ROBUST quintiles of net_gex (all days), mean result: " + ", ".join(f"Q{i+1} {Z.r[q5 == i].mean()*100:+.1f}% (afternoon move {Z.aft[q5 == i].mean():.2f}x straddle)" for i in range(5)))
 
 
 if __name__ == "__main__":
