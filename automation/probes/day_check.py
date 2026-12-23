@@ -3,8 +3,16 @@ friend 2), the official S&P 500 close if FRED has it, else an estimate (SPY clos
 Public log: strikes, credits per contract, result as % of the wing and of risk -- no contract counts, no dollars."""
 import os, re, json, io, datetime as dt, urllib.request, urllib.parse
 DATA = "https://data.alpaca.markets"
+FEED = "sip"
+
+
 def get(url, k, s):
-    return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s}), timeout=60).read())
+    try:
+        return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s}), timeout=60).read())
+    except urllib.error.HTTPError as e:      # Dec 23: SIP bars from the last 15 minutes are refused on the free plan -> IEX
+        if e.code == 403 and "feed=sip" in url:
+            return get(url.replace("feed=sip", "feed=iex"), k, s)
+        raise
 day = os.environ.get("DAY") or dt.date.today().isoformat()
 mk, ms = os.environ["MAIN_K"], os.environ["MAIN_S"]
 # settlement
@@ -18,7 +26,7 @@ try:
 except Exception:
     pass
 if settle is None:
-    b = get(f"{DATA}/v2/stocks/SPY/bars?" + urllib.parse.urlencode(dict(timeframe="1Min", start=f"{day}T13:30:00Z", end=f"{day}T21:00:00Z", limit=10000, feed="sip")), mk, ms)["bars"]
+    b = get(f"{DATA}/v2/stocks/SPY/bars?" + urllib.parse.urlencode(dict(timeframe="1Min", start=f"{day}T13:30:00Z", end=f"{day}T21:00:00Z", limit=10000, feed=FEED)), mk, ms)["bars"]
     spy_close = [x["c"] for x in b if x["t"][11:16] <= "20:59"][-1]
     if os.environ.get("XSP_REF"):
         ref_t = os.environ.get("XSP_REF_TIME", "19:00"); ref_x = float(os.environ["XSP_REF"])
@@ -26,7 +34,7 @@ if settle is None:
         settle, src = spy_close * ref_x / spy_ref, f"estimate: SPY close {spy_close:.2f} x XSP/SPY at {ref_t} UTC"
     else:   # Dec 22: no reference given -> use the previous day's official settlement / SPY close ratio
         pd_, px = os.environ["PREV_DAY"], float(os.environ["PREV_SETTLE"])
-        bp = get(f"{DATA}/v2/stocks/SPY/bars?" + urllib.parse.urlencode(dict(timeframe="1Min", start=f"{pd_}T13:30:00Z", end=f"{pd_}T21:00:00Z", limit=10000, feed="sip")), mk, ms)["bars"]
+        bp = get(f"{DATA}/v2/stocks/SPY/bars?" + urllib.parse.urlencode(dict(timeframe="1Min", start=f"{pd_}T13:30:00Z", end=f"{pd_}T21:00:00Z", limit=10000, feed=FEED)), mk, ms)["bars"]
         spy_prev = [x["c"] for x in bp if x["t"][11:16] <= "20:59"][-1]
         settle, src = spy_close * px / spy_prev, f"estimate: SPY close {spy_close:.2f} x ({pd_} XSP settle / SPY close)"
 print(f"::notice::{day} XSP settlement {settle:.2f} ({src})")
