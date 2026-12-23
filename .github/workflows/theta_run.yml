@@ -101,6 +101,7 @@ jobs:
           SIDE: ${{ inputs.mode }}
           ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
           RESEARCH_DATA: research_data
+          TRADIER_SANDBOX_TOKEN: ${{ secrets.TRADIER_SANDBOX_TOKEN }}
           LIMIT: ${{ inputs.limit }}
           MODE: ${{ inputs.mode }}
           RAW_DIR: ${{ runner.temp }}/theta_raw
