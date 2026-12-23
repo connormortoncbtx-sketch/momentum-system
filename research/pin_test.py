@@ -138,6 +138,10 @@ def combo(Q, Z):
     Z = Z.copy(); Z["skew"] = pd.Series(sk); Z["rich_today"] = (Z.M / Z.S) / (0.8 * Z.index.map(rv))
     pin_th = Z[Z.index < P2].pin.quantile(0.25)
     fire = {"gex": Z.net_gex < -0.114, "rich": Z.rich_today < 0.876, "skew": Z["skew"] > 0.078, "pin": Z.pin < pin_th}
+    if os.environ.get("MODE") == "meta":
+        import lever_meta as LM
+        LM.meta(Z.r, fire["gex"], {k: v for k, v in fire.items() if k != "gex"}, "SPX (base = range + gamma)")
+        return
     print("::notice::COMBO share of days each fires (P1 / P2): " + ", ".join(f"{k} {v[Z.index < P2].mean():.0%}/{v[Z.index >= P2].mean():.0%}" for k, v in fire.items()))
     print("::notice::COMBO overlap with gex (share of gex-skip days the other also flags): " + ", ".join(f"{k} {(v & fire['gex']).sum() / max(fire['gex'].sum(), 1):.0%}" for k, v in fire.items() if k != "gex"))
     sets = [("none", []), ("gex only", ["gex"]), ("gex+pin", ["gex", "pin"]), ("gex+skew", ["gex", "skew"]), ("gex+rich", ["gex", "rich"]),
@@ -168,7 +172,7 @@ def main():
     print(f"::notice::{len(G)} days with OI signals, {len(Z)} with a live-rule SPX trade ({Z.index.min():%Y-%m-%d}..{Z.index.max():%Y-%m-%d})")
     print("::notice::mechanism: corr with afternoon |move| / straddle: " + ", ".join(f"{c} {G[c].corr(G.aft):+.2f}" for c in ("net_gex", "pin"))
           + " | corr with trade result: " + ", ".join(f"{c} {Z[c].corr(Z.r):+.2f}" for c in ("net_gex", "pin")))
-    if os.environ.get("MODE") == "combo":
+    if os.environ.get("MODE") in ("combo", "meta"):
         combo(Q, Z); return
     for sig in ("net_gex", "pin"):
         th = Z[Z.index < P2][sig].quantile(0.25); ok = True

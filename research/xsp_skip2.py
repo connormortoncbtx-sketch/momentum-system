@@ -103,6 +103,12 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
+    if os.environ.get("MODE") == "meta":
+        import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import lever_meta as LM
+        z = R.set_index("d")
+        LM.meta(z.live, pd.Series(False, index=z.index), {"rich_today": z.rich_today < dev.rich_today.quantile(.25),
+                "rich_past": z.rich_past < dev.rich_past.quantile(.25), "skew": z["skew"] > dev["skew"].quantile(.75)}, "XSP (base = range rule)")
+        return
     for sig, side, qn in (("rich_today", "low", .25), ("rich_past", "low", .25), ("skew", "high", .75)):
         th = dev[sig].quantile(qn); ok = True; out = []
         for p in ("DEV", "A", "B"):
