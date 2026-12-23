@@ -1,5 +1,5 @@
 {
- "since": "2026-12-22T14:00:33-05:00",
+ "since": "2026-12-22T17:29:08-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -1999,7 +1999,7 @@
    "event_type": "acquisition",
    "summary": "Completed acquisition of PSB Holdings; issuing ~1.4M shares; assuming $13.9M debt",
    "entry_date": "2026-12-08",
-   "entry": 136.5
+   "entry": 135.75
   },
   {
    "book": "short_bad_news",
@@ -2323,7 +2323,7 @@
    "event_type": "prelim_results_bad",
    "summary": "Q3 revenue flat, margins compressed, profitability declined; guidance cut signaled.",
    "entry_date": "2026-12-09",
-   "entry": 14.18
+   "entry": 14.07
   },
   {
    "book": "short_bad_news",
@@ -4778,6 +4778,86 @@
    "decided": "2026-12-22T14:37:34.503878-05:00",
    "event_type": "buyback_dividend",
    "summary": "Company repurchasing $7.5M principal convertible notes for $23.5M cash via negotiated deals.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "LEE",
+   "accession": "0000058361-26-000089",
+   "decided": "2026-12-23T02:32:00.702394-05:00",
+   "event_type": "partnership",
+   "summary": "Company enters administrative and revised management agreements with Hoffmann-owned entities; royalty-based fees replace fixed payments.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BOLD",
+   "accession": "0001193125-26-507016",
+   "decided": "2026-12-23T02:32:03.885053-05:00",
+   "event_type": "acquisition",
+   "summary": "Boundless Bio acquired by Serapha in reverse merger; Boundless shareholders retain only 3.8%.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "KLXE",
+   "accession": "0001193125-26-506963",
+   "decided": "2026-12-23T02:32:09.881556-05:00",
+   "event_type": "strategic_review",
+   "summary": "Steel Partners unsolicited $1.25/share acquisition proposal triggers board review process.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "WYFI",
+   "accession": "0001213900-26-131969",
+   "decided": "2026-12-23T02:32:18.315182-05:00",
+   "event_type": "debt_financing",
+   "summary": "AI data center operator draws $200M of $300M term loan facility for NC-1 Madison project.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MFIC",
+   "accession": "0001193125-26-506950",
+   "decided": "2026-12-23T02:32:20.709004-05:00",
+   "event_type": "debt_financing",
+   "summary": "Credit facility amended to lower minimum equity covenants temporarily, signaling financial pressure.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HUBG",
+   "accession": "0001193125-26-506924",
+   "decided": "2026-12-23T02:32:28.048410-05:00",
+   "event_type": "auditor_change",
+   "summary": "Major auditor Ernst & Young refuses reappointment citing governance concerns, restatements, internal control deficiencies.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RYZ",
+   "accession": "0001193125-26-506832",
+   "decided": "2026-12-23T02:32:46.471844-05:00",
+   "event_type": "exec_appointment",
+   "summary": "COO Andrew Greiff promoted; Rick Marabito continues as President with expanded role.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NMAD",
+   "accession": "0001493152-26-057876",
+   "decided": "2026-12-23T02:32:51.841562-05:00",
+   "event_type": "exec_appointment",
+   "summary": "Executive compensation agreements for President and Interim CEO with equity financing milestones.",
    "entry_date": null,
    "entry": null
   }

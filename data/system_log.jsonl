@@ -4171,3 +4171,4 @@
 {"timestamp": "2026-12-23T00:23:17.454974+00:00", "workflow": "alpaca_trader", "status": "success", "message": "place_stops: 0 placed, 0 adopted, 8 skipped, 0 failed", "metrics": {"placed": 0, "adopted": 0, "skipped": 8, "failed": 0}, "errors": []}
 {"timestamp": "2026-12-23T01:16:17.931125+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=place_stops", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-23T01:16:18.267292+00:00", "workflow": "alpaca_trader", "status": "success", "message": "place_stops: 0 placed, 0 adopted, 8 skipped, 0 failed", "metrics": {"placed": 0, "adopted": 0, "skipped": 8, "failed": 0}, "errors": []}
+{"timestamp": "2026-12-23T07:32:56.661896+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 24 judged-eligible, new long 0, new short 8, open trades 485, diversified-book NAV 80.77", "metrics": {}, "errors": []}
