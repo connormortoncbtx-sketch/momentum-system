@@ -116,6 +116,44 @@ def signals(Q, OI):
     return pd.DataFrame(out)
 
 
+def combo(Q, Z):
+    """Dec 22 diagnostic (Connor: "how would those gel with this skip rule? just run the numbers") -- no new rule.
+    Adds the xsp_skip2 signals computed on SPX (same definitions, the XSP DEV thresholds: rich_today < 0.876,
+    skew > 0.078) and pin < P1 25th pct, combined with NET_GEX < -0.114 (skip if ANY selected signal fires)."""
+    f5 = pd.read_parquet(f"{IC.RD}/intraday_liquid/5m_SPY.parquet"); f5["ts"] = pd.to_datetime(f5.ts)
+    f5["d"] = f5.ts.dt.normalize(); f5["tm"] = f5.ts.dt.strftime("%H:%M"); f5 = f5[(f5.tm >= "09:30") & (f5.tm < "14:00")]
+    rv = f5.groupby("d").close.apply(lambda x: np.std(np.diff(np.log(x.values))) * np.sqrt(24) if len(x) >= 20 else np.nan)
+    sk = {}
+    for d, q in Q.groupby(pd.to_datetime(Q.d)):
+        if d not in Z.index:
+            continue
+        q = q[(q.ask > 0) & (q.ask >= q.bid) & (q.bid >= 0)]
+        B = {(round(float(k), 3), r): (b + a) / 2 for k, r, b, a in zip(q.strike, q.right, q.bid, q.ask)}
+        S, M = Z.S[d], Z.M[d]
+        pk = sorted(k for k, r in B if r == "P"); ck = sorted(k for k, r in B if r == "C")
+        if not pk or not ck:
+            continue
+        ps = min(pk, key=lambda k: abs(k - (S - 0.5 * M))); cs = min(ck, key=lambda k: abs(k - (S + 0.5 * M)))
+        sk[d] = (B[(ps, "P")] - B[(cs, "C")]) / M
+    Z = Z.copy(); Z["skew"] = pd.Series(sk); Z["rich_today"] = (Z.M / Z.S) / (0.8 * Z.index.map(rv))
+    pin_th = Z[Z.index < P2].pin.quantile(0.25)
+    fire = {"gex": Z.net_gex < -0.114, "rich": Z.rich_today < 0.876, "skew": Z.skew > 0.078, "pin": Z.pin < pin_th}
+    print("::notice::COMBO share of days each fires (P1 / P2): " + ", ".join(f"{k} {v[Z.index < P2].mean():.0%}/{v[Z.index >= P2].mean():.0%}" for k, v in fire.items()))
+    print("::notice::COMBO overlap with gex (share of gex-skip days the other also flags): " + ", ".join(f"{k} {(v & fire['gex']).sum() / max(fire['gex'].sum(), 1):.0%}" for k, v in fire.items() if k != "gex"))
+    sets = [("none", []), ("gex only", ["gex"]), ("gex+pin", ["gex", "pin"]), ("gex+skew", ["gex", "skew"]), ("gex+rich", ["gex", "rich"]),
+            ("gex+skew+pin", ["gex", "skew", "pin"]), ("all four", ["gex", "rich", "skew", "pin"]), ("skew only", ["skew"]), ("rich only", ["rich"])]
+    for lab, ks in sets:
+        skip = pd.Series(False, index=Z.index)
+        for k in ks:
+            skip |= fire[k].fillna(False)
+        line = []
+        for pl, sel in (("2023-24", Z.index < P2), ("2025-26", Z.index >= P2)):
+            z = Z[sel]; sp = skip[sel]; kept = z.r[~sp]
+            line.append(f"{pl}: trade {(~sp).mean():.0%} of days, {kept.mean()*100:+.1f}%/trade, {IC.growth(kept)*100:+.0f}%/yr")
+        yrs = " ".join(f"{y}:{IC.growth(Z.r[(Z.index.year == y) & ~skip])*100:+.0f}%" for y in sorted(set(Z.index.year)))
+        print(f"::notice::COMBO {lab:13} | " + " | ".join(line) + f" | by year {yrs}")
+
+
 def main():
     import databento as dbn
     C = dbn.Historical(os.environ["DATABENTO_API_KEY"])
@@ -130,6 +168,8 @@ def main():
     print(f"::notice::{len(G)} days with OI signals, {len(Z)} with a live-rule SPX trade ({Z.index.min():%Y-%m-%d}..{Z.index.max():%Y-%m-%d})")
     print("::notice::mechanism: corr with afternoon |move| / straddle: " + ", ".join(f"{c} {G[c].corr(G.aft):+.2f}" for c in ("net_gex", "pin"))
           + " | corr with trade result: " + ", ".join(f"{c} {Z[c].corr(Z.r):+.2f}" for c in ("net_gex", "pin")))
+    if os.environ.get("MODE") == "combo":
+        combo(Q, Z); return
     for sig in ("net_gex", "pin"):
         th = Z[Z.index < P2][sig].quantile(0.25); ok = True
         for lab, sel in (("P1 2023-24", Z.index < P2), ("P2 2025-26 (held out)", Z.index >= P2)):
