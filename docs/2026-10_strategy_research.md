@@ -4305,3 +4305,13 @@ Caveats: ~18 condor skip trials; one holdout period; individual t ~1-2 (the mono
 the stronger evidence); tested on SPX, live trade is XSP (same index).
 Live data: Tradier sandbox chains return same-day SPXW open_interest + greeks (checked Dec 22: 466 of 576 Dec-23 contracts
 with OI, total 166k) -> free live source. To verify: Tradier OI vs Databento OI on the same day.
+
+## lever_meta.py (Dec 22, 2026) -- does WATCHING levers on rolling 12/18/24-month windows pay? (pre-registered; NO)
+Flag rule: lever ON for a month only if it raised growth over the trailing 12, 18 AND 24 months and not hurt over all
+history. XSP 2021-09..2026-10 (61 months, base = range rule): watch-and-switch +19%/yr vs base +44%/yr; rich_today flagged
+17 months (helped 4, hurt 9), skew 5 (2/2). SPX 2025-05..2026-12 (base = range + gamma): nothing ever flagged.
+-> Switching on recent performance loses (flags light up as a lever's good stretch ends). Lever watch kept as a
+report line only (skew, rich_today, pin logged daily in the ledger since Dec 23; no trading effect).
+Combination diagnostic (pin_test MODE=combo, SPX 2023-26, growth/yr at 15%): gamma only +161 / +260 (2023-24 / 2025-26);
+gamma+skew +109 / +337; gamma+pin +107 / +232; gamma+rich +112 / +103; all four +120 / +133. Gamma alone is the only
+version strong in every year.

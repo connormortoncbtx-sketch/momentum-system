@@ -226,7 +226,11 @@ def gex_signal(today, spx_spot):
     opts = [o for o in ((j.get("options") or {}).get("option") or []) if o.get("root_symbol") == "SPXW"]
     close = dt.datetime.combine(today, dt.time(16, 0), tzinfo=ET)
     T = max((close - dt.datetime.now(ET)).total_seconds() / 3600, 0.25) / 6.5 / 252
-    num = den = 0.0; n = 0
+    num = den = 0.0; n = 0; near = tot = 0.0
+    for o in opts:
+        if o.get("open_interest") and abs(float(o["strike"]) / spx_spot - 1) <= 0.02:
+            tot += float(o["open_interest"]); near += float(o["open_interest"]) if abs(float(o["strike"]) / spx_spot - 1) <= 0.0025 else 0
+    gex_signal.pin = near / tot if tot else None
     for o in opts:
         K = float(o["strike"]); oi = float(o.get("open_interest") or 0); g = o.get("greeks") or {}
         iv = g.get("mid_iv") or g.get("smv_vol")
@@ -321,7 +325,11 @@ def price_condor(today):
     b = lambda n: lq[legs[n]][0]; a = lambda n: lq[legs[n]][1]
     natural = b("short_put") + b("short_call") - a("long_put") - a("long_call")
     midc = sum((1 if n.startswith("short") else -1) * (lq[legs[n]][0] + lq[legs[n]][1]) / 2 for n in legs)
-    return dict(spot=round(spot, 2), move=round(move, 3), ps=ps, cs=cs, legs=legs, natural=round(natural, 2),
+    try:      # Dec 22: lever watch (logged only) -- put vs call premium at the short strikes, / straddle
+        skew_x = ((lq[legs["short_put"]][0] + lq[legs["short_put"]][1]) / 2 - (lq[legs["short_call"]][0] + lq[legs["short_call"]][1]) / 2) / move
+    except Exception:
+        skew_x = None
+    return dict(skew=skew_x, spot=round(spot, 2), move=round(move, 3), ps=ps, cs=cs, legs=legs, natural=round(natural, 2),
                 mid=round(midc, 2), feed=feed2, wing=W, wp=Wp, wc=Wc, risk_w=max(Wp, Wc), notes=notes, max_qty=max_qty)
 
 
@@ -565,9 +573,22 @@ def main():
         try:
             gx, gn = gex_signal(now.date(), e["spot"] * 10)
             row["gex"] = round(gx, 3)
+            row.setdefault("levers", {})["pin"] = round(gex_signal.pin, 3) if getattr(gex_signal, "pin", None) is not None else None
             gx_note = f"; dealer gamma {gx:+.3f} (skip below {GEX_CUT:+.3f}; {gn} strikes)"
         except Exception as ex:
             gx_note = f"; dealer gamma n/a ({str(ex)[:80]}) -> not used today"
+    if slot == 14:      # Dec 22 lever watch: logged only, never used to trade (research/lever_meta.py: switching on flags lost)
+        try:
+            lv = row.setdefault("levers", {})
+            lv["skew"] = round(e["skew"], 3) if e.get("skew") is not None else None
+            b5 = stock_bars(PROXY, "5Min", dt.datetime.combine(now.date(), dt.time(9, 30), tzinfo=ET).isoformat())
+            px = [float(x["c"]) for x in b5 if dt.datetime.fromisoformat(x["t"].replace("Z", "+00:00")).astimezone(ET).time() < dt.time(14, 0)]
+            if len(px) >= 20:
+                r5 = [math.log(px[i + 1] / px[i]) for i in range(len(px) - 1)]; mu = sum(r5) / len(r5)
+                rv = math.sqrt(sum((x - mu) ** 2 for x in r5) / len(r5)) * math.sqrt(24)
+                lv["rich_today"] = round((e["move"] / e["spot"]) / (0.8 * rv), 3) if rv > 0 else None
+        except Exception:
+            pass
     W = e["wing"]; WR = e["risk_w"]; row["wing"] = WR; row["wing_tier"] = tier   # wing = widest side (risk per contract)
     if e["notes"]:
         row["collision"] = True                       # details (strikes, contract cap) go to the phone only
@@ -605,7 +626,7 @@ def main():
     elif rr is not None and rr >= RANGE_CUT:
         row["status"] = "skipped: high range day"
     elif gex_on and gx is not None and gx < GEX_CUT:
-        row["status"] = "skipped: dealers short gamma"
+        row["status"] = "skipped: dealers short gamma"   # (lever-watch values stay in row["levers"])
         try:
             sb = stock_bars(PROXY, "1Min", (now - dt.timedelta(minutes=30)).isoformat())
             spy_px = float(sb[-1]["c"]) if sb else None

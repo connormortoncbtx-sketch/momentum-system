@@ -137,7 +137,7 @@ def shadow15_lines():
 
 
 def report():
-    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines() + gex_lines()
+    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines() + gex_lines() + lever_lines()
 
 
 def gex_lines():
@@ -165,3 +165,30 @@ def gex_lines():
         out.append(shadow_ror(z, close * z["spot"] / z["spy"]))
     f = lambda v: f"{len(v)} skipped days, avg {sum(v) / len(v) * 100:+.1f}% of risk, losers {sum(r < 0 for r in v)}" if v else "none scored yet"
     return [f"gamma-skip shadow (settlement estimated): {f(out)} -- the rule is right if this stays below the traded days"]
+
+
+# Dec 22 LEVER WATCH (Connor: rolling 12/18/24-month "regime" view of the other skip levers). Watch ONLY: the
+# walk-forward test (research/lever_meta.py) found switching levers on when they looked good over 12/18/24 months LOST
+# money (XSP 2021-26: +19%/yr vs +44% leaving the rule alone). So a "would have helped" line here is NOT a switch signal.
+LEVERS = {"skew": (lambda v: v > 0.078), "rich_today": (lambda v: v < 0.876), "pin": (lambda v: v < 0.109)}
+
+
+def lever_lines():
+    import datetime as _dt
+    p = ROOT / "data/live_condor_ledger.jsonl"
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    lv = [x for x in rows if x.get("slot") == 14 and x.get("levers") and "ror" in x]   # traded days with a settled result
+    if not lv:
+        return ["Lever watch (no effect on trading): no settled days with lever readings yet"]
+    out = []
+    today = _dt.date.today()
+    for name, fires in LEVERS.items():
+        parts = []
+        for mo in (12, 18, 24):
+            lo = (today - _dt.timedelta(days=int(mo * 30.44))).isoformat()
+            z = [x for x in lv if x["date"] >= lo and x["levers"].get(name) is not None]
+            on = [x["ror"] for x in z if fires(x["levers"][name])]; off = [x["ror"] for x in z if not fires(x["levers"][name])]
+            avg = lambda v: f"{sum(v) / len(v) * 100:+.1f}%" if v else "n/a"
+            parts.append(f"{mo}m: would skip {len(on)}/{len(z)} days, those {avg(on)} vs kept {avg(off)}")
+        out.append(f"Lever watch {name} (watch only, not a switch signal): " + " | ".join(parts))
+    return out
