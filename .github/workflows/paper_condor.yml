@@ -81,6 +81,7 @@ jobs:
       - name: Live XSP condor (14:00 ET entry, hold to cash settlement)
         env:
           ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+          TRADIER_SANDBOX_TOKEN: ${{ secrets.TRADIER_SANDBOX_TOKEN }}
           ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -100,6 +101,7 @@ jobs:
         continue-on-error: true
         env:
           ALPACA_LIVE_KEY: ${{ secrets.ALPACA_LIVE_KEY }}
+          TRADIER_SANDBOX_TOKEN: ${{ secrets.TRADIER_SANDBOX_TOKEN }}
           ALPACA_LIVE_SECRET: ${{ secrets.ALPACA_LIVE_SECRET }}
         run: python automation/odds_log.py
       - name: Commit ledger (ratios only)
@@ -165,6 +167,7 @@ jobs:
       - name: Friend ${{ matrix.n }} XSP condor (14:00 ET slot)
         env:
           ALPACA_LIVE_KEY: ${{ secrets[format('ALPACA_FRIEND{0}_KEY', matrix.n)] }}
+          TRADIER_SANDBOX_TOKEN: ${{ secrets.TRADIER_SANDBOX_TOKEN }}
           ALPACA_LIVE_SECRET: ${{ secrets[format('ALPACA_FRIEND{0}_SECRET', matrix.n)] }}
           NTFY_CHANNEL: ${{ secrets[format('NTFY_CHANNEL_FRIEND{0}', matrix.n)] }}
           CONDOR_LIVE: ${{ vars[format('CONDOR_LIVE_FRIEND{0}', matrix.n)] }}

@@ -137,9 +137,31 @@ def shadow15_lines():
 
 
 def report():
-    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines()
+    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines() + gex_lines()
 
 
-if __name__ == "__main__":
-    for l in report():
-        print("::notice::" + l)
+def gex_lines():
+    """Dec 22: days the dealer-gamma rule skipped, shadow-scored (settlement estimated: SPY close x XSP/SPY at entry).
+    The rule earns its keep only if these skipped days keep scoring BELOW the traded days."""
+    import os, urllib.request as U, urllib.parse as P
+    p = ROOT / "data/live_condor_ledger.jsonl"
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    sh = [x for x in rows if x.get("status", "").startswith("skipped: dealers short gamma") and x.get("shadow")]
+    if not sh:
+        return ["gamma-skip shadow: no skipped days yet"]
+    k, s_ = os.environ.get("ALPACA_API_KEY"), os.environ.get("ALPACA_SECRET_KEY")
+    out = []
+    for x in sh:
+        z = x["shadow"]
+        if not (k and z.get("spy") and z.get("spot")):
+            continue
+        try:
+            q = dict(timeframe="1Day", start=x["date"], end=x["date"], feed="sip")
+            js = json.loads(U.urlopen(U.Request("https://data.alpaca.markets/v2/stocks/SPY/bars?" + P.urlencode(q),
+                                                headers={"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s_}), timeout=60).read())
+            close = js["bars"][0]["c"]
+        except Exception:
+            continue
+        out.append(shadow_ror(z, close * z["spot"] / z["spy"]))
+    f = lambda v: f"{len(v)} skipped days, avg {sum(v) / len(v) * 100:+.1f}% of risk, losers {sum(r < 0 for r in v)}" if v else "none scored yet"
+    return [f"gamma-skip shadow (settlement estimated): {f(out)} -- the rule is right if this stays below the traded days"]

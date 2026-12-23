@@ -207,6 +207,42 @@ def volume_ratio(today):
     return win(today) / (sum(hist) / len(hist))
 
 
+# Dec 22 (Connor: "Live from tomorrow"): dealer-gamma skip, research/pin_test.py (pre-registered; held-out 2025-26
+# +109% -> +260%/yr at a 15% stake, better in every year 2023-26, monotone by quintile). NET_GEX = sum dollar-gamma x
+# (call OI - put OI) / sum dollar-gamma x (call + put OI) over same-day SPXW strikes within 2% of spot; gamma from
+# Black-Scholes with the strike's implied vol and the time left to 16:00 ET (as in the backtest). Skip when < GEX_CUT.
+# Open interest + IVs from Tradier's sandbox chain (OI is once a day, so its 15-min delay doesn't matter). If the data
+# can't be read the rule does NOT skip (fail-open) and the phone message says so. CONDOR_GEX_RULE=off disables.
+GEX_CUT = float(os.environ.get("GEX_CUT") or -0.114)
+
+
+def gex_signal(today, spx_spot):
+    import math
+    tok = os.environ.get("TRADIER_SANDBOX_TOKEN")
+    if not tok:
+        raise RuntimeError("TRADIER_SANDBOX_TOKEN not set")
+    url = "https://sandbox.tradier.com/v1/markets/options/chains?" + urllib.parse.urlencode(dict(symbol="SPX", expiration=today.isoformat(), greeks="true"))
+    j = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}", "Accept": "application/json"}), timeout=30).read())
+    opts = [o for o in ((j.get("options") or {}).get("option") or []) if o.get("root_symbol") == "SPXW"]
+    close = dt.datetime.combine(today, dt.time(16, 0), tzinfo=ET)
+    T = max((close - dt.datetime.now(ET)).total_seconds() / 3600, 0.25) / 6.5 / 252
+    num = den = 0.0; n = 0
+    for o in opts:
+        K = float(o["strike"]); oi = float(o.get("open_interest") or 0); g = o.get("greeks") or {}
+        iv = g.get("mid_iv") or g.get("smv_vol")
+        if not oi or abs(K / spx_spot - 1) > 0.02 or not iv:
+            continue
+        iv = float(iv)
+        if iv <= 0:
+            continue
+        d1 = (math.log(spx_spot / K) + 0.5 * iv * iv * T) / (iv * math.sqrt(T))
+        gam = math.exp(-d1 * d1 / 2) / math.sqrt(2 * math.pi) / (spx_spot * iv * math.sqrt(T)) * spx_spot ** 2
+        num += gam * oi * (1 if o.get("option_type") == "call" else -1); den += gam * oi; n += 1
+    if den <= 0 or n < 10:
+        raise RuntimeError(f"too few SPXW strikes with OI and IV ({n})")
+    return num / den, n
+
+
 def contracts_today(today):
     out, tok = {}, None
     while True:
@@ -523,6 +559,15 @@ def main():
     except Exception as ex:
         row["status"] = f"error: {str(ex)[:160]}"
         _finish(row); notify_alert(TITLE, f"{mode}: could not price today's condor: {ex}"); return
+    gex_on = slot == 14 and (os.environ.get("CONDOR_GEX_RULE") or "on").lower() != "off"
+    gx, gx_note = None, ""
+    if slot == 14:
+        try:
+            gx, gn = gex_signal(now.date(), e["spot"] * 10)
+            row["gex"] = round(gx, 3)
+            gx_note = f"; dealer gamma {gx:+.3f} (skip below {GEX_CUT:+.3f}; {gn} strikes)"
+        except Exception as ex:
+            gx_note = f"; dealer gamma n/a ({str(ex)[:80]}) -> not used today"
     W = e["wing"]; WR = e["risk_w"]; row["wing"] = WR; row["wing_tier"] = tier   # wing = widest side (risk per contract)
     if e["notes"]:
         row["collision"] = True                       # details (strikes, contract cap) go to the phone only
@@ -549,7 +594,7 @@ def main():
             f"{e['cs'] + e['wc']:g} x{qty}; credit natural {e['natural']:.2f} / mid {e['mid']:.2f}; max loss ~${(WR - e['mid']) * 100 * qty:,.0f} at mid; "
             + (f"strike collision with the earlier slot: {'; '.join(e['notes'])}; " if e["notes"] else "") +
             f"SPY range so far {('%.2f' % rr) if rr is not None else 'n/a'}x its 20-day mean (skip >= {RANGE_CUT})"
-            + (f"; SPY volume since 10:30 {vr:.2f}x normal" + (f" (skip if {VOL_LO}-{VOL_HI}x)" if vol_on else "") if vr is not None else "") + sizing_note)
+            + (f"; SPY volume since 10:30 {vr:.2f}x normal" + (f" (skip if {VOL_LO}-{VOL_HI}x)" if vol_on else "") if vr is not None else "") + gx_note + sizing_note)
     acct = api("GET", "/v2/account")
     obp = float(acct.get("options_buying_power") or 0)
     need = (WR - max(e["mid"] - MAX_GIVE, 0)) * 100 * qty
@@ -559,6 +604,15 @@ def main():
         row["status"] = f"skipped: account too small for a second slot ({pct * 100:.0f}% of the account < 1 contract)"
     elif rr is not None and rr >= RANGE_CUT:
         row["status"] = "skipped: high range day"
+    elif gex_on and gx is not None and gx < GEX_CUT:
+        row["status"] = "skipped: dealers short gamma"
+        try:
+            sb = stock_bars(PROXY, "1Min", (now - dt.timedelta(minutes=30)).isoformat())
+            spy_px = float(sb[-1]["c"]) if sb else None
+        except Exception:
+            spy_px = None
+        row["shadow"] = {"ps": e["ps"], "cs": e["cs"], "wp": e["wp"], "wc": e["wc"], "mid": round(e["mid"], 3),
+                         "natural": round(e["natural"], 3), "risk_w": WR, "spot": round(e["spot"], 2), "spy": spy_px}
     elif vol_on and vr is not None and VOL_LO < vr < VOL_HI:
         row["status"] = "skipped: middling volume"
         # shadow trade (strikes and per-$1 credits only -- no quantities): scored later by automation/forward_check.py
