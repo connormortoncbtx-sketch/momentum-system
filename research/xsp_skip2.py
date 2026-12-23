@@ -145,6 +145,35 @@ def main():
         for d_, pk_, tr_, rc_, n, nl in sorted(eps)[:6]:
             print(f"::notice::DROP {d_*100:.0f}%: peak {pk_:%Y-%m-%d} -> bottom {tr_:%Y-%m-%d} ({n} trades, {nl} losers), "
                   f"recovered {rc_:%Y-%m-%d}" if rc_ is not None else f"::notice::DROP {d_*100:.0f}%: peak {pk_:%Y-%m-%d} -> bottom {tr_:%Y-%m-%d} ({n} trades, {nl} losers), not yet recovered")
+        if os.environ.get("MODE") == "gex" and os.environ.get("LIMIT") == "dd30":
+            # Dec 22 (Connor: what caused the ~90% drawdown at a 30% stake, and how likely again?)
+            k = z[z.net_gex >= -0.114].copy(); k = k[k.live.notna()].sort_index()
+            for f in (0.15, 0.20, 0.30):
+                eq = (1 + f * k.live.clip(lower=-1)).cumprod(); dd = eq / eq.cummax() - 1; tr = dd.idxmin(); pk = eq.loc[:tr].idxmax()
+                print(f"::notice::DD30 stake {int(f*100)}%: worst {dd.min()*100:.0f}% peak {pk:%Y-%m-%d} -> bottom {tr:%Y-%m-%d}")
+            eq = (1 + 0.30 * k.live.clip(lower=-1)).cumprod(); dd = eq / eq.cummax() - 1; tr = dd.idxmin(); pk = eq.loc[:tr].idxmax()
+            w = k.loc[pk:tr].iloc[1:]; rest = k.drop(w.index)
+            full = lambda x: (x <= -0.95).mean()
+            print(f"::notice::DD30 window {len(w)} trades: win {(w.live > 0).mean():.0%} (rest {(rest.live > 0).mean():.0%}), avg {w.live.mean()*100:+.1f}% (rest {rest.live.mean()*100:+.1f}%), "
+                  f"full losses {full(w.live):.0%} (rest {full(rest.live):.0%}), straddle/spot {w.imp.mean()*100:.2f}% (rest {rest.imp.mean()*100:.2f}%), "
+                  f"premium vs today's movement {w.rich_today.median():.2f} (rest {rest.rich_today.median():.2f}), dealer gamma {w.net_gex.median():+.2f} (rest {rest.net_gex.median():+.2f})")
+            print("::notice::DD30 sequence: " + " ".join(f"{d:%m/%d}:{r*100:+.0f}" for d, r in w.live.items()))
+            rng = np.random.default_rng(7); r = k.live.clip(lower=-1).values; n = len(r); yrs = (k.index.max() - k.index.min()).days / 365.25; per_yr = int(round(n / yrs))
+            for f in (0.15, 0.20, 0.25, 0.30):
+                res = {}
+                for kind in ("iid", "block20"):
+                    hits = {0.5: 0, 0.75: 0, 0.9: 0}
+                    for _ in range(4000):
+                        if kind == "iid":
+                            x = r[rng.integers(0, n, 2 * per_yr)]
+                        else:
+                            st = rng.integers(0, n - 20, (2 * per_yr) // 20 + 1); x = np.concatenate([r[s_:s_ + 20] for s_ in st])[:2 * per_yr]
+                        e = np.cumprod(1 + f * x); m = (e / np.maximum.accumulate(e) - 1).min()
+                        for t in hits:
+                            hits[t] += m <= -t
+                    res[kind] = ", ".join(f">{int(t*100)}%: {v/4000:.0%}" for t, v in hits.items())
+                print(f"::notice::DD30 odds over the next 2 years at {int(f*100)}% (~{2*per_yr} trades): random order [{res['iid']}] | in 20-trade streaks like history [{res['block20']}]")
+            return
         for y, zz in z.groupby(z.index.year):
             k = zz.live[zz.net_gex >= -0.114]
             print(f"::notice::XSP+GEX {y}: growth {gr(zz.live)*100:+.0f}% -> {gr(k)*100:+.0f}%/yr, {k.mean()*100:+.1f}%/trade kept")
