@@ -1,0 +1,23 @@
+name: Delayed dispatch (one-off timed run)
+# Dec 24, 2026 (Connor: run the pick-10 paper exit before the 12:00 CT early close). Waits on the runner until
+# at_utc, then dispatches the named workflow. workflow_dispatch events created with GITHUB_TOKEN do start runs.
+on:
+  workflow_dispatch:
+    inputs:
+      workflow: {description: 'workflow file to dispatch', required: true}
+      at_utc:   {description: 'UTC time to fire, e.g. 2026-12-24T17:40:00Z', required: true}
+permissions:
+  actions: write
+  contents: read
+jobs:
+  wait-and-fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Wait
+        run: |
+          now=$(date -u +%s); at=$(date -u -d "${{ inputs.at_utc }}" +%s); w=$((at-now))
+          echo "waiting ${w}s until ${{ inputs.at_utc }}"; [ $w -gt 0 ] && sleep $w || true
+      - name: Fire
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh workflow run "${{ inputs.workflow }}" --repo "${{ github.repository }}" --ref main && echo "dispatched ${{ inputs.workflow }} at $(date -u)"
