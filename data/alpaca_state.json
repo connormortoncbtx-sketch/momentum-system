@@ -1,23 +1,5 @@
 {
-  "week_open_value": 63823.43,
-  "positions": {
-    "KRSA": {
-      "shares": 156,
-      "entry_price_est": 39.75,
-      "hard_stop_pct": 7.0,
-      "activation_pct": 6.7,
-      "trail_pct": 4.2,
-      "alpha_score": 1.0,
-      "weekly_vol": 8.46,
-      "composite_rank": 2,
-      "is_fallback": false,
-      "phase": 1,
-      "high_water_mark": 39.75,
-      "order_id": "bff2dc9f-a45b-4c34-aa69-81e447e76cb0",
-      "hard_stop_order_id": "95939f97-a5f0-43b4-af2a-e8e566d14bfe",
-      "hard_stop_price": 37.97,
-      "entry_price_actual": 40.83
-    }
-  },
-  "entry_date": "2026-12-21"
+  "week_open_value": null,
+  "positions": {},
+  "entry_date": null
 }
