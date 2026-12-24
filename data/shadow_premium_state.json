@@ -21,7 +21,82 @@
   "trio_skipfed_natural": 98851.65822799632,
   "trio_skipfed_mid": 98993.59659546256
  },
- "open": {},
+ "open": {
+  "2026-12-24": {
+   "noon": {
+    "SPY": {
+     "und": "SPY",
+     "struct": "put",
+     "entered_at": "2026-12-24T12:05:00-05:00",
+     "spot": 740.29,
+     "quote_feed": "indicative",
+     "implied_move": 0.8,
+     "width": 5,
+     "put_strikes": [
+      739,
+      734
+     ],
+     "call_strikes": null,
+     "legs": {
+      "short_put": "SPY261224P00739000",
+      "long_put": "SPY261224P00734000"
+     },
+     "quotes": {
+      "short_put": {
+       "bid": 0.11,
+       "ask": 0.12,
+       "t": "2026-12-24T17:05:01.634996+00:00"
+      },
+      "long_put": {
+       "bid": 0.01,
+       "ask": 0.02,
+       "t": "2026-12-24T17:05:01.176520+00:00"
+      }
+     },
+     "credit": {
+      "natural": 0.09,
+      "mid": 0.1
+     },
+     "range_ratio": 0.379
+    },
+    "QQQ": {
+     "und": "QQQ",
+     "struct": "put",
+     "entered_at": "2026-12-24T12:05:00-05:00",
+     "spot": 682.64,
+     "quote_feed": "indicative",
+     "implied_move": 0.97,
+     "width": 5,
+     "put_strikes": [
+      682,
+      677
+     ],
+     "call_strikes": null,
+     "legs": {
+      "short_put": "QQQ261224P00682000",
+      "long_put": "QQQ261224P00677000"
+     },
+     "quotes": {
+      "short_put": {
+       "bid": 0.26,
+       "ask": 0.27,
+       "t": "2026-12-24T17:05:02.507909+00:00"
+      },
+      "long_put": {
+       "bid": 0.0,
+       "ask": 0.06,
+       "t": "2026-12-24T17:05:01.880537+00:00"
+      }
+     },
+     "credit": {
+      "natural": 0.2,
+      "mid": 0.235
+     },
+     "range_ratio": 0.354
+    }
+   }
+  }
+ },
  "done_days": [
   "2026-11-25",
   "2026-11-27",
