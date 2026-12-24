@@ -1,5 +1,5 @@
 {
- "since": "2026-12-23T14:09:08-05:00",
+ "since": "2026-12-23T17:27:01-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -3814,7 +3814,7 @@
    "event_type": "compensatory_arrangement_modification",
    "summary": "Compensation modifications implemented: performance awards forfeited, replaced with time-based RSUs for employees excluding top executives.",
    "entry_date": "2026-12-21",
-   "entry": 12.79
+   "entry": 12.67
   },
   {
    "book": "short_bad_news",
@@ -3844,7 +3844,7 @@
    "event_type": "dilution_other",
    "summary": "Reverse 1-for-5 stock split effective December 31, 2026; trading resumes January 4, 2027.",
    "entry_date": "2026-12-21",
-   "entry": 2.45
+   "entry": 2.429
   },
   {
    "book": "short_bad_news",
@@ -4626,6 +4626,276 @@
    "decided": "2026-12-23T14:16:53.338692-05:00",
    "event_type": "exec_departure",
    "summary": "EVP General Counsel Rachel Silverstein departed November 2026; separation agreement finalized with $908k severance plus consulting fees.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ALCO",
+   "accession": "0001193125-26-508828",
+   "decided": "2026-12-24T02:39:38.441814-05:00",
+   "event_type": "exec_departure",
+   "summary": "CFO Bradley Heine resigns effective January 1, 2027; CEO assumes interim financial officer role.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SLVM",
+   "accession": "0001193125-26-508813",
+   "decided": "2026-12-24T02:39:41.175908-05:00",
+   "event_type": "debt_financing",
+   "summary": "Credit agreement amendments to adjust covenants for anticipated European business divestiture.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DMAA",
+   "accession": "0001477932-26-007711",
+   "decided": "2026-12-24T02:39:48.240853-05:00",
+   "event_type": "strategic_review",
+   "summary": "SPAC merger valuation cut 40% after APQC acquisition failed; standalone PAGC deal continues.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "AMPG",
+   "accession": "0001493152-26-058202",
+   "decided": "2026-12-24T02:39:50.593548-05:00",
+   "event_type": "acquisition",
+   "summary": "Company issued 418K restricted shares ($1M) completing asset purchase of 5G technology per prior agreement.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "LFCR",
+   "accession": "0001140361-26-049466",
+   "decided": "2026-12-24T02:39:52.953464-05:00",
+   "event_type": "acquisition",
+   "summary": "Stockholder vote approves merger; closing expected January 5, 2027 pending final conditions.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RXST",
+   "accession": "0001193125-26-508757",
+   "decided": "2026-12-24T02:39:55.436435-05:00",
+   "event_type": "exec_departure",
+   "summary": "CFO departure; CEO assumes interim financial officer role pending search for replacement.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RILY",
+   "accession": "0001213900-26-132554",
+   "decided": "2026-12-24T02:39:58.434497-05:00",
+   "event_type": "debt_financing",
+   "summary": "Debt exchange offer launching: up to $200M new 8.00% secured notes for existing unsecured notes",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CLW",
+   "accession": "0001628280-26-081156",
+   "decided": "2026-12-24T02:40:03.416728-05:00",
+   "event_type": "debt_financing",
+   "summary": "Credit agreement amendment to modify EBITDA covenant due to operational disruptions.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "BCAX",
+   "accession": "0002023658-26-000008",
+   "decided": "2026-12-24T02:40:05.782858-05:00",
+   "event_type": "contract_win",
+   "summary": "Secured exclusive manufacturing agreement with WuXi Biologics for ficerafusp alfa through 2030.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "BCAX",
+   "accession": "0002023658-26-000008",
+   "decided": "2026-12-24T02:40:05.782858-05:00",
+   "event_type": "contract_win",
+   "summary": "Secured exclusive manufacturing agreement with WuXi Biologics for ficerafusp alfa through 2030.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ETD",
+   "accession": "0001437749-26-040677",
+   "decided": "2026-12-24T02:40:07.808144-05:00",
+   "event_type": "exec_departure",
+   "summary": "Director Maria Eugenia Casar resigned from Board effective immediately, December 18, 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "WYFI",
+   "accession": "0001213900-26-132512",
+   "decided": "2026-12-24T02:40:12.499060-05:00",
+   "event_type": "equity_financing",
+   "summary": "Filed $500M primary shelf + $200M ATM offering; Cloud Services revenue guidance cut materially.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FTH",
+   "accession": "0001193125-26-508627",
+   "decided": "2026-12-24T02:40:15.528791-05:00",
+   "event_type": "dilution_other",
+   "summary": "Board repriced 2.85M employee stock options to $7.80, down from up to $46.20, signaling distress.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SATL",
+   "accession": "0001874315-26-000062",
+   "decided": "2026-12-24T02:40:22.207991-05:00",
+   "event_type": "exec_appointment",
+   "summary": "Experienced CFO Kevin McDonnell appointed from AeroVironment; replaces interim CFO after 4 months.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CDRE",
+   "accession": "0001104659-26-140614",
+   "decided": "2026-12-24T02:40:24.665306-05:00",
+   "event_type": "exec_departure",
+   "summary": "CFO Blaine Browers resigning; interim CFO receiving retention incentives totaling ~$360k.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DUOT",
+   "accession": "0001079973-26-001654",
+   "decided": "2026-12-24T02:40:32.094130-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company secured $50M bridge debt financing backed by assets, with high fees and 90-day maturity.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "AQST",
+   "accession": "0001398733-26-000082",
+   "decided": "2026-12-24T02:40:34.953281-05:00",
+   "event_type": "contract_loss",
+   "summary": "Mutual termination of License and Supply Agreement with Pharmanovia for diazepam buccal film.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SWMR",
+   "accession": "0001104659-26-140601",
+   "decided": "2026-12-24T02:40:40.089393-05:00",
+   "event_type": "other",
+   "summary": "Company unwound Vataga drone IP acquisition; adopted executive severance plan with change-of-control triggers.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FWDI",
+   "accession": "0001683168-26-009766",
+   "decided": "2026-12-24T02:40:42.893370-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company borrows $60M from Galaxy Digital in secured digital currency loan; 10% annual fee, matures December 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "DGXX",
+   "accession": "0001213900-26-132452",
+   "decided": "2026-12-24T02:40:45.681522-05:00",
+   "event_type": "contract_win",
+   "summary": "Neocloudz subsidiary secures $171.6M GPU rental contract with Modal Labs for 60 months.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "DGXX",
+   "accession": "0001213900-26-132452",
+   "decided": "2026-12-24T02:40:45.681522-05:00",
+   "event_type": "contract_win",
+   "summary": "Neocloudz subsidiary secures $171.6M GPU rental contract with Modal Labs for 60 months.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BBNX",
+   "accession": "0001171843-26-008260",
+   "decided": "2026-12-24T02:40:48.302705-05:00",
+   "event_type": "regulatory_setback",
+   "summary": "Unauthorized cybersecurity breach with data exfiltration; no current operational impact expected but material uncertainty remains.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FLO",
+   "accession": "0001193125-26-508543",
+   "decided": "2026-12-24T02:40:50.878830-05:00",
+   "event_type": "debt_financing",
+   "summary": "Amended and consolidated $890M credit facility; tightened covenants and leverage ratios.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RENT",
+   "accession": "0001468327-26-000119",
+   "decided": "2026-12-24T02:40:55.934044-05:00",
+   "event_type": "dilution_other",
+   "summary": "Settlement of IPO class action: 2.2M shares issued worth $3M dilution.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "AVR",
+   "accession": "0001140361-26-049431",
+   "decided": "2026-12-24T02:41:05.775386-05:00",
+   "event_type": "contract_win",
+   "summary": "Supply agreement extended to February 2027; replacement agreement negotiations ongoing.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "AVR",
+   "accession": "0001140361-26-049431",
+   "decided": "2026-12-24T02:41:05.775386-05:00",
+   "event_type": "contract_win",
+   "summary": "Supply agreement extended to February 2027; replacement agreement negotiations ongoing.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BNAI",
+   "accession": "0001493152-26-058101",
+   "decided": "2026-12-24T02:41:08.244414-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Nasdaq compliance deficiency on shareholder approval for equity awards; seeking 180-day extension.",
    "entry_date": null,
    "entry": null
   }
