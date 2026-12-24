@@ -48,3 +48,4 @@
 {"date": "2026-12-22", "ror": 0.661, "events": ["OPEXP"]}
 {"date": "2026-12-23", "mode": "yes", "slot": 14, "range_ratio": 0.565, "vol_ratio": 0.548, "gex": 0.608, "levers": {"pin": 0.129, "skew": 0.326, "rich_today": 0.534}, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.39, "credit_frac_mid": 0.42, "feed": "live-key/indicative", "status": "filled", "steps": 3, "credit_frac": 0.39}
 {"date": "2026-12-23", "mode": "yes", "slot": 15, "range_ratio": 0.576, "vol_ratio": null, "wing": 3.0, "wing_tier": 1, "collision": true, "credit_frac_natural": -0.01, "credit_frac_mid": -0.003, "feed": "live-key/indicative", "status": "skipped: max loss per contract looks wrong (bad quotes?)"}
+{"date": "2026-12-23", "ror": -0.7705, "events": ["OPASN", "OPCSH", "OPEXP"]}
