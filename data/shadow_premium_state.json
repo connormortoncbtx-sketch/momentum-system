@@ -1,100 +1,28 @@
 {
  "nav": {
-  "noon_natural": 98177.41186958454,
-  "noon_mid": 98289.47560321836,
+  "noon_natural": 97999.0235122175,
+  "noon_mid": 98118.74678409558,
   "2pm_natural": 101535.99822576363,
   "2pm_mid": 101781.95341869445,
   "3pm_natural": 99373.62653144158,
   "3pm_mid": 99589.9930064796,
-  "trio_natural": 99692.21004469483,
-  "trio_mid": 99883.10728569656,
+  "trio_natural": 99631.82979614443,
+  "trio_mid": 99825.27496657814,
   "2pm_skip_natural": 100493.73422448272,
   "2pm_skip_mid": 100685.47282968066,
   "3pm_skip_natural": 98638.20057733633,
   "3pm_skip_mid": 98811.90884152964,
-  "trio_skip_natural": 99103.18933248796,
-  "trio_skip_mid": 99262.15538079332,
+  "trio_skip_natural": 99043.16583414892,
+  "trio_skip_mid": 99204.68259282784,
   "2pm_skipfed_natural": 99936.28960108783,
   "2pm_skipfed_mid": 100105.36225541055,
   "3pm_skipfed_natural": 98435.12890640245,
   "3pm_skipfed_mid": 98580.04856729935,
-  "trio_skipfed_natural": 98851.65822799632,
-  "trio_skipfed_mid": 98993.59659546256
+  "trio_skipfed_natural": 98791.7870736629,
+  "trio_skipfed_mid": 98936.27930303378
  },
  "open": {
-  "2026-12-24": {
-   "noon": {
-    "SPY": {
-     "und": "SPY",
-     "struct": "put",
-     "entered_at": "2026-12-24T12:05:00-05:00",
-     "spot": 740.29,
-     "quote_feed": "indicative",
-     "implied_move": 0.8,
-     "width": 5,
-     "put_strikes": [
-      739,
-      734
-     ],
-     "call_strikes": null,
-     "legs": {
-      "short_put": "SPY261224P00739000",
-      "long_put": "SPY261224P00734000"
-     },
-     "quotes": {
-      "short_put": {
-       "bid": 0.11,
-       "ask": 0.12,
-       "t": "2026-12-24T17:05:01.634996+00:00"
-      },
-      "long_put": {
-       "bid": 0.01,
-       "ask": 0.02,
-       "t": "2026-12-24T17:05:01.176520+00:00"
-      }
-     },
-     "credit": {
-      "natural": 0.09,
-      "mid": 0.1
-     },
-     "range_ratio": 0.379
-    },
-    "QQQ": {
-     "und": "QQQ",
-     "struct": "put",
-     "entered_at": "2026-12-24T12:05:00-05:00",
-     "spot": 682.64,
-     "quote_feed": "indicative",
-     "implied_move": 0.97,
-     "width": 5,
-     "put_strikes": [
-      682,
-      677
-     ],
-     "call_strikes": null,
-     "legs": {
-      "short_put": "QQQ261224P00682000",
-      "long_put": "QQQ261224P00677000"
-     },
-     "quotes": {
-      "short_put": {
-       "bid": 0.26,
-       "ask": 0.27,
-       "t": "2026-12-24T17:05:02.507909+00:00"
-      },
-      "long_put": {
-       "bid": 0.0,
-       "ask": 0.06,
-       "t": "2026-12-24T17:05:01.880537+00:00"
-      }
-     },
-     "credit": {
-      "natural": 0.2,
-      "mid": 0.235
-     },
-     "range_ratio": 0.354
-    }
-   },
+  "2026-12-25": {
    "2pm": {}
   }
  },
@@ -114,6 +42,7 @@
   "2026-12-16",
   "2026-12-18",
   "2026-12-21",
-  "2026-12-22"
+  "2026-12-22",
+  "2026-12-24"
  ]
 }
