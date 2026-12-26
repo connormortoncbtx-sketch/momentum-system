@@ -4201,3 +4201,5 @@
 {"timestamp": "2026-12-25T20:46:50.287957+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected thursday)", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-25T23:34:26.486125+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-25T23:34:26.488330+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected thursday)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-26T00:36:16.955582+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-26T00:36:16.957662+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected thursday)", "metrics": {}, "errors": []}
