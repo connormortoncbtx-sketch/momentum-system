@@ -4254,3 +4254,5 @@
 {"timestamp": "2026-12-26T07:42:48.342656+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Starting Stage 06: Report generator", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-26T07:42:48.706631+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Stage 06: Report generator complete", "metrics": {"stage": "06", "elapsed_sec": 0.4}, "errors": []}
 {"timestamp": "2026-12-26T07:42:48.707911+00:00", "workflow": "weekly_pipeline", "status": "success", "message": "Pipeline complete (41.8 min)", "metrics": {"elapsed_min": 41.8, "stages_run": 6}, "errors": []}
+{"timestamp": "2026-12-26T08:11:52.210742+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Pipeline invoked (from=01, only=None, force=False)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-26T08:11:52.212908+00:00", "workflow": "weekly_pipeline", "status": "info", "message": "Skipped: ghost run prevention (last run 0.5h ago)", "metrics": {"last_run_hours_ago": 0.48, "threshold_hours": 18}, "errors": []}
