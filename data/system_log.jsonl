@@ -4271,3 +4271,5 @@
 {"timestamp": "2026-12-28T21:10:12.792593+00:00", "workflow": "alpaca_monitor", "status": "info", "message": "Session quiet: 68 polls, no phase transitions", "metrics": {"polls": 68, "upgrades": 0, "stops_placed": 0, "poll_errors": 0}, "errors": []}
 {"timestamp": "2026-12-28T21:11:39.726196+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=place_stops", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-28T21:11:40.450312+00:00", "workflow": "alpaca_trader", "status": "error", "message": "place_stops: 8 placed, 0 adopted, 0 skipped, 2 failed", "metrics": {"placed": 8, "adopted": 0, "skipped": 0, "failed": 2}, "errors": []}
+{"timestamp": "2026-12-28T21:18:05.928730+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Starting weekend refresh (manual_refresh)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-28T21:18:05.931692+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Skipped: manual_refresh already ran today (2026-12-28)", "metrics": {}, "errors": []}
