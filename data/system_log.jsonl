@@ -4262,3 +4262,5 @@
 {"timestamp": "2026-12-28T08:04:05.993655+00:00", "workflow": "weekend_refresh", "status": "success", "message": "Refresh complete (manual_refresh)", "metrics": {"run_label": "manual_refresh", "symbols": 2466, "regime": "risk_on", "top_pick": "TLS", "top_score": 0.8904}, "errors": []}
 {"timestamp": "2026-12-28T12:02:08.485399+00:00", "workflow": "premarket_monitor", "status": "info", "message": "Starting premarket monitor", "metrics": {}, "errors": []}
 {"timestamp": "2026-12-28T14:02:19.304101+00:00", "workflow": "premarket_monitor", "status": "success", "message": "Completed 5 premarket checks", "metrics": {"date": "2026-12-28", "checks_done": 5, "tickers_tracked": 30, "go": 16, "caution": 0, "skip": 0}, "errors": []}
+{"timestamp": "2026-12-28T20:28:40.065889+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Starting weekend refresh (manual_refresh)", "metrics": {}, "errors": []}
+{"timestamp": "2026-12-28T20:28:40.068752+00:00", "workflow": "weekend_refresh", "status": "info", "message": "Skipped: manual_refresh already ran today (2026-12-28)", "metrics": {}, "errors": []}
