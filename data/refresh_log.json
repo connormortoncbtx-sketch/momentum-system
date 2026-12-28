@@ -1,37 +1,5 @@
 [
   {
-    "run_label": "sunday_night",
-    "timestamp": "2026-10-19T02:15:20.307126",
-    "regime": "risk_off_severe",
-    "top_5": [
-      {
-        "symbol": "MXL",
-        "alpha_score": 0.884595,
-        "alpha_rank": 1
-      },
-      {
-        "symbol": "TEAM",
-        "alpha_score": 0.779202,
-        "alpha_rank": 11
-      },
-      {
-        "symbol": "AMPL",
-        "alpha_score": 0.8563919999999999,
-        "alpha_rank": 2
-      },
-      {
-        "symbol": "FSLY",
-        "alpha_score": 0.8491829999999999,
-        "alpha_rank": 3
-      },
-      {
-        "symbol": "GRAL",
-        "alpha_score": 0.775504,
-        "alpha_rank": 13
-      }
-    ]
-  },
-  {
     "run_label": "manual_refresh",
     "timestamp": "2026-10-19T06:05:36.210381",
     "regime": "risk_off_severe",
@@ -636,6 +604,38 @@
         "symbol": "VCX",
         "alpha_score": 0.8419179999999999,
         "alpha_rank": 21
+      }
+    ]
+  },
+  {
+    "run_label": "manual_refresh",
+    "timestamp": "2026-12-28T03:53:12.815514",
+    "regime": "risk_on",
+    "top_5": [
+      {
+        "symbol": "TLS",
+        "alpha_score": 0.790358,
+        "alpha_rank": 8
+      },
+      {
+        "symbol": "XERS",
+        "alpha_score": 0.843938,
+        "alpha_rank": 1
+      },
+      {
+        "symbol": "ETRA",
+        "alpha_score": 0.763987,
+        "alpha_rank": 13
+      },
+      {
+        "symbol": "ADRX",
+        "alpha_score": 0.74733,
+        "alpha_rank": 23
+      },
+      {
+        "symbol": "TWST",
+        "alpha_score": 0.79625,
+        "alpha_rank": 7
       }
     ]
   }
