@@ -1,5 +1,5 @@
 {
- "since": "2026-12-28T17:29:04-05:00",
+ "since": "2026-12-29T15:16:25-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -243,76 +243,6 @@
   },
   {
    "book": "short_bad_news",
-   "symbol": "SPWR",
-   "accession": "0001213900-26-124574",
-   "decided": "2026-11-27T16:36:18.958060-05:00",
-   "event_type": "listing_deficiency",
-   "summary": "Nasdaq delisting notice for delayed Q3 10-Q filing; 60 days to submit compliance plan.",
-   "entry_date": "2026-11-30",
-   "entry": 1.9
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "SEV",
-   "accession": "0001493152-26-054497",
-   "decided": "2026-11-27T16:36:21.952819-05:00",
-   "event_type": "routine",
-   "summary": "Annual Meeting announcement December 9, 2026; in-person voting for Class A only.",
-   "entry_date": "2026-11-30",
-   "entry": 1.56
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "SBMT",
-   "accession": "0001539497-26-003114",
-   "decided": "2026-11-27T16:36:24.789907-05:00",
-   "event_type": "regulatory_setback",
-   "summary": "EPA settlement for Superfund site remediation costs; $799,799 payment required within 30 days.",
-   "entry_date": "2026-11-30",
-   "entry": 5.68
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "GRDX",
-   "accession": "0001104659-26-132481",
-   "decided": "2026-11-27T16:36:28.128916-05:00",
-   "event_type": "exec_appointment",
-   "summary": "CEO compensation amended with $40k/month, $250k transaction fee, 5.7M RSU grant pending approval, future 2% M&A fees.",
-   "entry_date": "2026-11-30",
-   "entry": 3.38
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "FVR",
-   "accession": "0001193125-26-480254",
-   "decided": "2026-11-27T16:36:30.724980-05:00",
-   "event_type": "compensatory_arrangements_amended",
-   "summary": "Board amended employment agreements for CEO, President/CFO, COO increasing severance bonus calculation methods.",
-   "entry_date": "2026-11-30",
-   "entry": 18.25
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "OPEN",
-   "accession": "0001140361-26-045877",
-   "decided": "2026-11-27T16:36:33.503071-05:00",
-   "event_type": "equity_financing",
-   "summary": "Company established $300M at-the-market equity offering facility with Virtu Americas.",
-   "entry_date": "2026-11-30",
-   "entry": 1.23
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "QMCO",
-   "accession": "0000709283-26-000008",
-   "decided": "2026-11-27T16:36:36.031119-05:00",
-   "event_type": "exec_departure",
-   "summary": "Chief Revenue Officer terminated for gross misconduct; guidance reconfirmed; leadership restructuring.",
-   "entry_date": "2026-11-30",
-   "entry": 13.46
-  },
-  {
-   "book": "short_bad_news",
    "symbol": "FULC",
    "accession": "0001193125-26-479975",
    "decided": "2026-11-27T16:36:39.181664-05:00",
@@ -320,56 +250,6 @@
    "summary": "Special cash dividend (~$275.7M/$3.61/share) announced in connection with Slate Medicines merger.",
    "entry_date": "2026-11-30",
    "entry": 0.6365
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "NHP",
-   "accession": "0001561032-26-000077",
-   "decided": "2026-11-27T16:36:42.536221-05:00",
-   "event_type": "divestiture",
-   "summary": "Completed $531M sale of 40 outpatient medical facilities; shifting to senior housing acquisitions.",
-   "entry_date": "2026-11-30",
-   "entry": 15.59
-  },
-  {
-   "book": "long_contract_win",
-   "symbol": "NVTS",
-   "accession": "0001104659-26-132343",
-   "decided": "2026-11-27T16:36:45.536790-05:00",
-   "event_type": "contract_win",
-   "summary": "Company acquires patent portfolio from Irish entities for $10M upfront plus contingent and royalty payments.",
-   "entry_date": "2026-11-30",
-   "entry": 7.42
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "CD",
-   "accession": "0001493152-26-054333",
-   "decided": "2026-11-27T16:36:52.087852-05:00",
-   "event_type": "partnership",
-   "summary": "Subsidiary enters joint venture to develop AI data center with 5-25 MW capacity in Texas.",
-   "entry_date": "2026-11-30",
-   "entry": 6.22
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "VPG",
-   "accession": "0001437749-26-038325",
-   "decided": "2026-11-27T16:36:54.726415-05:00",
-   "event_type": "equity_financing",
-   "summary": "Company established $200M ATM equity offering; proceeds for debt reduction and working capital.",
-   "entry_date": "2026-11-30",
-   "entry": 47.95
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "IEP",
-   "accession": "0001104659-26-132525",
-   "decided": "2026-11-28T04:05:05.788947-05:00",
-   "event_type": "compensatory_arrangement_change",
-   "summary": "CEO and CFO employment agreements restructured with major salary increases, equity cancellations, and at-will terms.",
-   "entry_date": "2026-11-30",
-   "entry": 2.59
   },
   {
    "book": "short_bad_news",
@@ -4600,8 +4480,8 @@
    "decided": "2026-12-28T17:56:24.008941-05:00",
    "event_type": "acquisition",
    "summary": "Acquisition amendment extends Ratel Robotics deal closure to February 2027; waives EU/Ukrainian financing claims.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 7.18
   },
   {
    "book": "short_bad_news",
@@ -4610,8 +4490,8 @@
    "decided": "2026-12-28T17:56:26.813032-05:00",
    "event_type": "partnership",
    "summary": "Material $40M concentrate prepayment facility with Ocean Partners; supports Montana mining acquisition and operations.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 6.11
   },
   {
    "book": "short_bad_news",
@@ -4620,8 +4500,8 @@
    "decided": "2026-12-28T17:56:29.023775-05:00",
    "event_type": "acquisition",
    "summary": "Company pays $40M toward deferred acquisition of GPU cluster from Duos Technologies.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 6.01
   },
   {
    "book": "short_bad_news",
@@ -4630,8 +4510,8 @@
    "decided": "2026-12-28T17:56:32.311007-05:00",
    "event_type": "equity_financing",
    "summary": "Equity raise $7.16M with massive dilution; shareholder approval and registration required",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 1.4
   },
   {
    "book": "short_bad_news",
@@ -4640,8 +4520,8 @@
    "decided": "2026-12-28T17:56:35.170458-05:00",
    "event_type": "acquisition",
    "summary": "Company being acquired by Sandlot Partners NS Parent LLC; shareholder vote and regulatory approval required.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 5.18
   },
   {
    "book": "short_bad_news",
@@ -4660,8 +4540,8 @@
    "decided": "2026-12-28T17:56:44.121640-05:00",
    "event_type": "debt_financing",
    "summary": "Credit facility amended extending maturity to 2029 with 36% exposure reduction, higher margins.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 2.04
   },
   {
    "book": "short_bad_news",
@@ -4670,8 +4550,8 @@
    "decided": "2026-12-28T17:56:48.607914-05:00",
    "event_type": "strategic_review",
    "summary": "Board restructures with M&A-focused directors; engages investment banks for financial transaction review",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 3.99
   },
   {
    "book": "short_bad_news",
@@ -4680,8 +4560,8 @@
    "decided": "2026-12-28T17:56:53.014667-05:00",
    "event_type": "exec_departure",
    "summary": "CFO Todd Telesz resigned effective December 31, 2026; Chief Accounting Officer interim replacement.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 9.54
   },
   {
    "book": "short_bad_news",
@@ -4690,8 +4570,8 @@
    "decided": "2026-12-28T17:56:55.170562-05:00",
    "event_type": "exec_departure",
    "summary": "VP and Chief Accounting Officer Joe Henderson resigned effective January 4, 2026.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 2.1
   },
   {
    "book": "short_bad_news",
@@ -4700,8 +4580,8 @@
    "decided": "2026-12-28T17:56:57.687247-05:00",
    "event_type": "regulatory_setback",
    "summary": "Cybersecurity incident involving unauthorized access to TouchPoint church management software platform; customer data accessed, unauthorized transactions voided.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 47.13
   },
   {
    "book": "short_bad_news",
@@ -4710,8 +4590,8 @@
    "decided": "2026-12-28T17:57:02.613001-05:00",
    "event_type": "routine",
    "summary": "Investor presentation showcasing Q3 product revenue growth 299% YoY to $6.5M, $14.8M Japan order, strong cash position $54.5M.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 1.41
   },
   {
    "book": "short_bad_news",
@@ -4720,8 +4600,8 @@
    "decided": "2026-12-28T17:57:05.881926-05:00",
    "event_type": "debt_financing",
    "summary": "Pre-revenue biotech raises $6.25M senior secured debt with 15% coupon and warrants",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 1.83
   },
   {
    "book": "short_bad_news",
@@ -4730,8 +4610,8 @@
    "decided": "2026-12-28T17:57:11.934765-05:00",
    "event_type": "executive_appointment",
    "summary": "CEO awarded $9.57M special bonus (150k shares + $2.4M cash) recognizing turnaround performance.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 31.8
   },
   {
    "book": "short_bad_news",
@@ -4740,8 +4620,8 @@
    "decided": "2026-12-28T17:57:16.226569-05:00",
    "event_type": "exec_departure",
    "summary": "Chief Site Development Officer Charlie Hamilton departed; $5.1M severance package plus RSU acceleration.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 2.235
   },
   {
    "book": "short_bad_news",
@@ -4750,8 +4630,8 @@
    "decided": "2026-12-28T17:57:19.081730-05:00",
    "event_type": "debt_financing",
    "summary": "Company secures $500K revolving AR facility at 15% interest with equity financing trigger and offset provisions.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 1.26
   },
   {
    "book": "short_bad_news",
@@ -4760,8 +4640,8 @@
    "decided": "2026-12-28T17:57:21.809479-05:00",
    "event_type": "acquisition",
    "summary": "Sanara acquisition closed; $300M term loan secured debt financing arranged.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 3.59
   },
   {
    "book": "short_bad_news",
@@ -4770,8 +4650,8 @@
    "decided": "2026-12-28T17:57:26.076995-05:00",
    "event_type": "routine",
    "summary": "FLNG 1 offshore Mexico back online after September turbine failure; resuming LNG production.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 5.5
   },
   {
    "book": "short_bad_news",
@@ -4780,8 +4660,8 @@
    "decided": "2026-12-28T17:57:28.994170-05:00",
    "event_type": "acquisition",
    "summary": "Acquisition of Noble Plains Uranium Corp. via stock exchange; LOI previously disclosed; pending regulatory approvals.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 2.53
   },
   {
    "book": "short_bad_news",
@@ -4790,8 +4670,8 @@
    "decided": "2026-12-28T17:57:33.438688-05:00",
    "event_type": "restatement",
    "summary": "Major restatement: $91.5M liabilities from private fund accounting errors spanning 2025-2026 periods.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 6.05
   },
   {
    "book": "short_bad_news",
@@ -4800,8 +4680,8 @@
    "decided": "2026-12-28T17:57:35.797322-05:00",
    "event_type": "routine",
    "summary": "Annual meeting held; directors elected; stock plan amended to increase authorized shares.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 3.8
   },
   {
    "book": "short_bad_news",
@@ -4810,8 +4690,8 @@
    "decided": "2026-12-28T17:57:40.816442-05:00",
    "event_type": "dilution_other",
    "summary": "Series D preferred stock amended with 7% accruing dividend, protective provisions, and 18-month lockup.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 3.8
   },
   {
    "book": "short_bad_news",
@@ -4820,8 +4700,8 @@
    "decided": "2026-12-28T17:57:43.179296-05:00",
    "event_type": "partnership",
    "summary": "Strategic partnership with GEP for NOMAD battery storage leasing; $20M initial order contingent on deposit.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 3.8
   },
   {
    "book": "short_bad_news",
@@ -4830,8 +4710,8 @@
    "decided": "2026-12-28T17:57:46.136531-05:00",
    "event_type": "debt_financing",
    "summary": "Refinanced $525M revolving credit facility, down from $650M; hotels/properties released from collateral.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 5.24
   },
   {
    "book": "short_bad_news",
@@ -4840,8 +4720,8 @@
    "decided": "2026-12-28T17:57:49.033498-05:00",
    "event_type": "acquisition",
    "summary": "HSR clearance received for Heron Therapeutics asset acquisition; stockholder approval still required.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 6.045
   },
   {
    "book": "short_bad_news",
@@ -4850,8 +4730,8 @@
    "decided": "2026-12-28T17:57:58.080427-05:00",
    "event_type": "acquisition",
    "summary": "Merger agreement: XPLR acquired by ACI Expedition at $11/unit cash per Common Unit.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 10.75
   },
   {
    "book": "long_contract_win",
@@ -4860,8 +4740,8 @@
    "decided": "2026-12-28T17:58:00.232917-05:00",
    "event_type": "contract_win",
    "summary": "Major PBM coverage agreement for TONMYA adds 16M lives; 71% U.S. coverage achieved.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 2.66
   },
   {
    "book": "long_contract_div",
@@ -4870,8 +4750,9 @@
    "decided": "2026-12-28T17:58:00.232917-05:00",
    "event_type": "contract_win",
    "summary": "Major PBM coverage agreement for TONMYA adds 16M lives; 71% U.S. coverage achieved.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-29",
+   "entry": 2.66,
+   "vol60": 0.9092453025332644
   },
   {
    "book": "short_bad_news",
@@ -4880,14 +4761,114 @@
    "decided": "2026-12-28T17:58:02.736869-05:00",
    "event_type": "partnership",
    "summary": "SolarMax forms majority-owned solar panel manufacturing JV; projects $120M year-one revenue.",
+   "entry_date": "2026-12-29",
+   "entry": 7.08
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "QNME",
+   "accession": "0001213900-26-133423",
+   "decided": "2026-12-29T15:25:12.539106-05:00",
+   "event_type": "contract_win",
+   "summary": "Secured $100.9M committed GPU contract; $201.8M non-binding LOI; data center deployment Q1 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "QNME",
+   "accession": "0001213900-26-133423",
+   "decided": "2026-12-29T15:25:12.539106-05:00",
+   "event_type": "contract_win",
+   "summary": "Secured $100.9M committed GPU contract; $201.8M non-binding LOI; data center deployment Q1 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BNO",
+   "accession": "0001104659-26-141258",
+   "decided": "2026-12-29T15:25:17.846928-05:00",
+   "event_type": "routine",
+   "summary": "Monthly commodity fund statement shows $163.8M loss, NAV down 30% to $668.9M.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "UGA",
+   "accession": "0001104659-26-141256",
+   "decided": "2026-12-29T15:25:20.821003-05:00",
+   "event_type": "prelim_results_bad",
+   "summary": "Monthly statement shows $37M net loss; NAV declined 22% in November 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "USO",
+   "accession": "0001104659-26-141251",
+   "decided": "2026-12-29T15:25:26.452371-05:00",
+   "event_type": "routine",
+   "summary": "Monthly commodity fund statement showing $469.9M loss in November 2026; routine disclosure.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "NODK",
+   "accession": "0001174947-26-001068",
+   "decided": "2026-12-29T15:25:31.746354-05:00",
+   "event_type": "exec_departure",
+   "summary": "CEO Cindy Launer resigned immediately due to Board disagreement; interim CEO appointed pending search.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CARL",
+   "accession": "0001794546-26-000028",
+   "decided": "2026-12-29T15:25:35.039759-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company secured $15M funded + $75M committed second lien term loan facility from Hercules Capital with structured tranches through 2032.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CANE",
+   "accession": "0001999371-26-028663",
+   "decided": "2026-12-29T15:25:37.576615-05:00",
+   "event_type": "divestiture",
+   "summary": "7RCC Bitcoin/Carbon ETF liquidation announced; CCO replaced; platform agreement terminated.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "GLTK",
+   "accession": "0001477932-26-007781",
+   "decided": "2026-12-29T15:25:45.523556-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Company completed Nasdaq uplisting from OTCQB; direct listing, no capital raise.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "AREC",
+   "accession": "0001654954-26-010848",
+   "decided": "2026-12-29T15:25:48.455516-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Regained Nasdaq compliance after filing overdue periodic reports; delisting hearing cancelled.",
    "entry_date": null,
    "entry": null
   }
  ],
  "div": {
-  "nav": 80.65918937266214,
+  "nav": 79.51199967228088,
   "closed": [],
-  "last_date": "2026-12-28",
+  "last_date": "2026-12-29",
   "history": {
    "2026-10-15": 100.3592,
    "2026-10-16": 98.6604,
@@ -4939,7 +4920,8 @@
    "2026-12-22": 80.7662,
    "2026-12-23": 81.6651,
    "2026-12-24": 81.6409,
-   "2026-12-28": 80.6592
+   "2026-12-28": 80.6592,
+   "2026-12-29": 79.512
   }
  }
 }
