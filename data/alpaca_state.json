@@ -149,7 +149,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 15.0,
-      "order_id": "7946319f-60d3-4c6f-a9cf-18d508426ffe"
+      "order_id": "7946319f-60d3-4c6f-a9cf-18d508426ffe",
+      "hard_stop_order_id": "4d608cdc-6690-4b3d-8625-010068a3eb18",
+      "hard_stop_price": 13.95,
+      "entry_price_actual": 15.0
     },
     "AZTA": {
       "shares": 122,
@@ -163,7 +166,10 @@
       "is_fallback": false,
       "phase": 1,
       "high_water_mark": 50.76,
-      "order_id": "1c012cc5-2208-4a4c-a472-7c20367a6f6a"
+      "order_id": "1c012cc5-2208-4a4c-a472-7c20367a6f6a",
+      "hard_stop_order_id": "5810650f-6a10-4ff9-976b-51c1644677d5",
+      "hard_stop_price": 46.46,
+      "entry_price_actual": 49.96
     }
   },
   "entry_date": "2026-12-28"
