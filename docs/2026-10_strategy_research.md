@@ -4322,3 +4322,11 @@ the live gamma rule. Bar: beat gamma-only in P1 and P2 on SPX and XSP, skipped <
 |charm|: SPX +161 -> +145 / +260 -> +272%/yr; XSP +119 -> +202 / +288 -> +153 (XSP P2 skipped days +13.2% vs kept +7.3%).
 |vanna|: SPX +161 -> +208 / +260 -> +246; XSP +119 -> +317 / +288 -> +148 (P2 skipped +12.5% vs kept +7.4%).
 Mechanism corr with afternoon move: charm +0.07, vanna +0.12 (weak). Both help 2023-24, hurt 2025-26 -> fail. ~20 trials.
+
+## weekly_condor.py (Dec 29, 2026) -- weekly iron condors, Mon 14:00 ET -> Friday (pre-registered; all FAIL)
+171 weeks Apr 2023 - Dec 2026, $19.70. Shorts spot -/+ k x weekly straddle, wings w x straddle, quarter-spread fills, fees.
+XSP (hold to cash settlement): every variant negative in both periods, -5.6% to -9.7%/trade, 15% stake -47% to -70%/yr.
+SPX: -5.5% to -9.4% (2023-24), -1.4% to -4.0% (2025-26). Kelly ~0 everywhere.
+SPY (closed Fri 15:30, dividend weeks skipped): 2023-24 -5.3% to -6.4%/trade. 2025-26 column unreliable (most Friday exit
+quotes missing -> n 5-23) and the hold-to-close reference is broken (5-min SPY bars are dividend-adjusted) -- neither used.
+Read: no weekly edge after costs on any of the three; the 0DTE edge is specific to the last two hours of the day.
