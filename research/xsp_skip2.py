@@ -119,6 +119,32 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
+    if os.environ.get("MODE") == "earn":
+        # Dec 30 PRE-REGISTERED (Connor: "Let's get started"; idea #1): megacap after-close earnings afternoons.
+        # Days = a megacap (AAPL MSFT NVDA AMZN GOOGL META TSLA AVGO) files its results after 16:00 ET that day.
+        # Mechanism check: straddle / spot on those days vs the median of the prior 20 trading days (richer premium?).
+        # LEAN-IN passes if the live rule's mean result on earnings afternoons beats other days in BOTH 2019-23 and
+        # 2024-26, AND sizing those days at 20% (others 15%) raises growth in both periods.
+        e = pd.read_parquet(f"{RD}/earnings_events.parquet", columns=["symbol", "accepted_et"])
+        e["accepted_et"] = pd.to_datetime(e.accepted_et)
+        mega = e[e.symbol.isin(["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO"]) & (e.accepted_et.dt.hour >= 16)]
+        days = set(pd.to_datetime(mega.accepted_et.dt.date))
+        z = R.set_index("d").sort_index(); z["earn"] = z.index.isin(days)
+        z["rich"] = z.imp / z.imp.rolling(20, min_periods=10).median().shift(1)
+        def gr(x):
+            x = pd.Series(x, index=z.index[:len(x)]) if not isinstance(x, pd.Series) else x
+            x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
+            return np.expm1(np.log1p(x.clip(lower=-1)).sum() / yrs)
+        ok = True
+        for lab, sel in (("2019-23", z.index.year <= 2023), ("2024-26", z.index.year >= 2024)):
+            zz = z[sel]; a, b = zz[zz.earn].live, zz[~zz.earn].live
+            t = (a.mean() - b.mean()) / np.sqrt(a.var() / len(a) + b.var() / len(b)) if len(a) > 2 else float("nan")
+            base = gr(0.15 * zz.live); lean = gr(pd.Series(np.where(zz.earn, 0.20, 0.15), index=zz.index) * zz.live)
+            print(f"::notice::EARN {lab}: earnings afternoons {a.mean()*100:+.1f}%/trade (n {len(a)}, win {(a > 0).mean():.0%}) vs other days {b.mean()*100:+.1f}% (t {t:.1f}) | "
+                  f"premium vs prior 20-day median: {zz[zz.earn].rich.median():.2f}x vs {zz[~zz.earn].rich.median():.2f}x | growth 15% flat {base*100:+.0f}%/yr -> lean-in {lean*100:+.0f}%/yr")
+            ok &= a.mean() > b.mean() and lean > base
+        print(f"::notice::EARN DECISION: {'PASSES' if ok else 'fails'}")
+        return
     if os.environ.get("MODE") == "chooser":
         import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import chooser as CH
         CH.run(R); return
