@@ -49,3 +49,9 @@
 {"date": "2026-12-28", "slot": 15, "variant": "iron_fly", "event": "", "ror": 1.1873, "credit_frac": 0.6, "width": 1.0}
 {"date": "2026-12-28", "slot": 15, "variant": "skew_up", "event": "", "ror": 0.2073, "credit_frac": 0.19, "width": 1.0}
 {"date": "2026-12-28", "slot": 15, "variant": "live_rule", "event": "", "ror": 0.2073, "credit_frac": 0.19, "width": 1.0}
+{"date": "2026-12-29", "slot": 14, "variant": "iron_fly", "event": "", "ror": -1.0754, "credit_frac": 0.7069, "width": 1.0}
+{"date": "2026-12-29", "slot": 14, "variant": "skew_up", "event": "", "ror": 0.3898, "credit_frac": 0.2964, "width": 1.0}
+{"date": "2026-12-29", "slot": 14, "variant": "live_rule", "event": "", "ror": -0.216, "credit_frac": 0.1864, "width": 1.0}
+{"date": "2026-12-29", "slot": 15, "variant": "iron_fly", "event": "", "ror": 1.1997, "credit_frac": 0.71, "width": 1.0}
+{"date": "2026-12-29", "slot": 15, "variant": "skew_up", "event": "", "ror": -0.011, "credit_frac": 0.355, "width": 1.0}
+{"date": "2026-12-29", "slot": 15, "variant": "live_rule", "event": "", "ror": -0.011, "credit_frac": 0.355, "width": 1.0}
