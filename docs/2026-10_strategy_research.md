@@ -4368,3 +4368,11 @@ re-centred on the magnet when within half a straddle (21% of days; median offset
 Mechanism: close no nearer the magnet than the 14:00 spot (9.30 vs 8.96 pts); slope of (close-spot) on (magnet-spot)
 +0.36 (t 1.2) -- at most a weak pull. Growth at 15%: 2023-24 +148 -> +101%/yr; 2025-26 +205 -> +201%. Net gamma (how
 much dealers dampen moves) matters; WHERE the open interest sits does not predict where the close lands.
+
+## Per-day condor chooser (Dec 30, 2026; research/chooser.py via xsp_skip2 MODE=chooser; pre-registered; FAILS)
+Scale model of the afternoon move (log|z| on range, straddle/spot, premium vs today's realised vol, skew) x training
+days' standardised moves; each day pick the max expected-log-growth condor from 75 shapes (kp, kc 0.25-1.25; $1/$2/$3
+wings) or none. Walk-forward by year; effective test years 2023-26 (earlier years too few XSP days to train).
+Growth at 15% vs the live rule: 2023 -87 vs -78%/yr; 2024 +53 vs +347; 2025 +130 vs +45; 2026 +266 vs +124.
+2023-24 worse, 2025-26 better -> inconsistent, fails. It leaned to very near put shorts (k 0.25 on 56-78% of picks)
+and wide wings in 2025-26 -- a model chasing the latest regime rather than a stable improvement.
