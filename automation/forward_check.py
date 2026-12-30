@@ -137,16 +137,28 @@ def shadow15_lines():
 
 
 def report():
-    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines() + gex_lines() + lever_lines()
+    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines() + gex_lines() + calendar_lines() + lever_lines()
+
+
+def calendar_lines():
+    """Dec 30: calendar skips (Fed decision / minutes days, month-end) shadow-scored like the gamma skips."""
+    out = []
+    for lab, pref in (("Fed-day skip", "skipped: Fed"), ("month-end skip", "skipped: month-end")):
+        out += [l.replace("gamma-skip shadow", f"{lab} shadow").replace("dealers short gamma", lab) for l in _skip_shadow(pref)]
+    return out
 
 
 def gex_lines():
+    return _skip_shadow("skipped: dealers short gamma")
+
+
+def _skip_shadow(prefix):
     """Dec 22: days the dealer-gamma rule skipped, shadow-scored (settlement estimated: SPY close x XSP/SPY at entry).
     The rule earns its keep only if these skipped days keep scoring BELOW the traded days."""
     import os, urllib.request as U, urllib.parse as P
     p = ROOT / "data/live_condor_ledger.jsonl"
     rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
-    sh = [x for x in rows if x.get("status", "").startswith("skipped: dealers short gamma") and x.get("shadow")]
+    sh = [x for x in rows if x.get("status", "").startswith(prefix) and x.get("shadow")]
     if not sh:
         return ["gamma-skip shadow: no skipped days yet"]
     k, s_ = os.environ.get("ALPACA_API_KEY"), os.environ.get("ALPACA_SECRET_KEY")

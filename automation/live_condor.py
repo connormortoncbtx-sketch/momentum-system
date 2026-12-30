@@ -525,6 +525,28 @@ def main():
     ev = fed_event(now.date())
     if ev:
         row["status"] = f"skipped: {ev} day"
+        if slot == 14 and not os.environ.get("CONDOR_LEDGER"):
+            # Dec 30 (Connor: "collect as much data as possible"): log what the trade WOULD have been on calendar-skip days
+            # (gamma reading, levers, shadow strikes) so the weekly report can score each calendar rule. No orders.
+            try:
+                e = price_condor(now.date())
+                row["shadow"] = {"ps": e["ps"], "cs": e["cs"], "wp": e["wp"], "wc": e["wc"], "mid": round(e["mid"], 3),
+                                 "natural": round(e["natural"], 3), "risk_w": e["risk_w"], "spot": round(e["spot"], 2)}
+                try:
+                    sb = stock_bars(PROXY, "1Min", (now - dt.timedelta(minutes=30)).isoformat())
+                    row["shadow"]["spy"] = float(sb[-1]["c"]) if sb else None
+                except Exception:
+                    row["shadow"]["spy"] = None
+                try:
+                    gx, _n = gex_signal(now.date(), e["spot"] * 10); row["gex"] = round(gx, 3)
+                except Exception:
+                    pass
+                try:
+                    row["range_ratio"] = round(range_ratio(now.date()), 3)
+                except Exception:
+                    pass
+            except Exception as ex:
+                row["shadow_error"] = str(ex)[:120]
         _finish(row); notify_success(TITLE, f"{mode.upper()} {row['date']} {slot}:00 ET: skipped -- {ev} day"
                                                          + (" (2pm ET Fed release)" if ev.startswith("Fed") else
                                                             " (month-end rebalancing flows into the close)"))
