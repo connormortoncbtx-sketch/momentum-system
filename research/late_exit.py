@@ -53,10 +53,13 @@ def pull(z):
 def run(z):
     z = z[z.index >= pd.Timestamp("2023-03-28")].copy()
     Q = pull(z); Q["d"] = pd.to_datetime(Q.d)
+    Q = Q.dropna(subset=["bid", "ask"]).drop_duplicates(["d", "sym", "t"], keep="last")
     def close_cost(d, r, t):
         q = Q[(Q.d == d) & (Q.t == t)].set_index("sym")
         legs = [(osi(d, r.ps, "P"), -1), (osi(d, r.ps - 2, "P"), 1), (osi(d, r.cs, "C"), -1), (osi(d, r.cs + 2, "C"), 1)]
         if any(s not in q.index for s, _ in legs):
+            return None
+        if any(q.loc[s].ask <= 0 for s, side in legs if side < 0):
             return None
         return sum((q.loc[s].ask if side < 0 else -q.loc[s].bid) for s, side in legs)   # pay asks on shorts, receive bids on longs
     rules = {"15:30": ["15:30"], "15:45": ["15:45"], "15:50": ["15:50"], "15:30+15:45": ["15:30", "15:45"]}
