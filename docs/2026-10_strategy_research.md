@@ -4361,3 +4361,10 @@ Compounded/yr, DEV 2022-23 | RECHECK 2024-25 | FRESH 2026 (Jan-Aug cohorts, neve
 none -10.6 | +20.1 | -15.5; CNN collapse veto (top 20%) +5.0 | +34.5 | -18.6 (selected); dilution veto -6.7 | +15.1 | -28.8;
 CNN+dilution -3.3 | +35.6 | -29.6; + LLM-negative 8-K veto -3.3 | +34.0 | -23.0. The CNN veto clearly improves the basket
 (avg 3m pick +5.4% -> +9.2%) but the basket still trails SPY in DEV and badly in the clean 2026 test.
+
+## Magnet-centred condor (Dec 30, 2026; pin_test MODE=magnet; pre-registered; FAILS)
+Live rule on SPX 2023-26 (477 days). Magnet = strike within 1% of spot with max gamma x (call+put OI) at 14:00. Condor
+re-centred on the magnet when within half a straddle (21% of days; median offset 3.7 pts vs straddle 10.4).
+Mechanism: close no nearer the magnet than the 14:00 spot (9.30 vs 8.96 pts); slope of (close-spot) on (magnet-spot)
++0.36 (t 1.2) -- at most a weak pull. Growth at 15%: 2023-24 +148 -> +101%/yr; 2025-26 +205 -> +201%. Net gamma (how
+much dealers dampen moves) matters; WHERE the open interest sits does not predict where the close lands.
