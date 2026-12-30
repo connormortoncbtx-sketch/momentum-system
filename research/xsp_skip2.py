@@ -52,7 +52,7 @@ def main():
 
     recs = []
     for d, dq in X.groupby("d"):
-        if not rr.get(d, np.nan) < 1.4:
+        if not rr.get(d, np.nan) < (99 if os.environ.get("MODE") == "chooser" else 1.4):
             continue
         B = {(int(t), round(float(k), 3), r): (b, a) for t, k, r, b, a in zip(dq.ms, dq.strike, dq.right, dq.bid, dq.ask)}
         def spot(t):
@@ -95,7 +95,21 @@ def main():
         skew = (sum(q(ps, "P")) / 2 - sum(q(cs, "C")) / 2) / M
         lq = [q(ps, "P"), q(ps - 2, "P"), q(cs, "C"), q(cs + 2, "C")]
         cr0 = (sum(lq[0]) / 2 - sum(lq[1]) / 2 + sum(lq[2]) / 2 - sum(lq[3]) / 2 - 0.01) if all(x is not None for x in lq) else np.nan
-        recs.append(dict(d=d, ps=ps, cs=cs, settle=settle, cr=cr0, live=live, imp=M / S, rich_today=(M / S) / (0.8 * rv) if rv > 0 else np.nan, skew=skew))
+        cands = []
+        if os.environ.get("MODE") == "chooser":
+            for kp in (0.25, 0.5, 0.75, 1.0, 1.25):
+                for kc in (0.25, 0.5, 0.75, 1.0, 1.25):
+                    for w in (1, 2, 3):
+                        p_, c_ = round(S - kp * M), round(S + kc * M)
+                        legs = [(p_, "P", -1), (p_ - w, "P", 1), (c_, "C", -1), (c_ + w, "C", 1)]
+                        qq = [q(k, r) for k, r, _ in legs]
+                        if c_ <= p_ or any(x is None for x in qq) or any(x[0] <= 0 for x, (_, _, sd) in zip(qq, legs) if sd < 0):
+                            continue
+                        mid_ = sum(-sd * sum(x) / 2 for x, (_, _, sd) in zip(qq, legs))
+                        if not 0.05 <= mid_ <= 0.6 * w:
+                            continue
+                        cands.append((kp, kc, w, p_, c_, mid_ - 0.01))
+        recs.append(dict(d=d, ps=ps, cs=cs, settle=settle, cr=cr0, live=live, S=S, M=M, rr=rr.get(d, np.nan), cands=cands, imp=M / S, rich_today=(M / S) / (0.8 * rv) if rv > 0 else np.nan, skew=skew))
     R = pd.DataFrame(recs)
     aft = (spy_cl / spy14 - 1).abs().dropna(); past = aft.shift(1).rolling(20, min_periods=15).mean()
     R["rich_past"] = R.imp / R.d.map(past)
@@ -105,6 +119,9 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
+    if os.environ.get("MODE") == "chooser":
+        import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import chooser as CH
+        CH.run(R); return
     if os.environ.get("MODE") == "late":
         import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import pin_test as PT, late_exit as LE
         G = PT.signals(pd.read_parquet(f"{RAW}/idx_spxw_1400.parquet"), pd.read_parquet(f"{RAW}/oi_spxw.parquet")).set_index("d")
