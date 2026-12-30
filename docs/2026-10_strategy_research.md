@@ -4382,3 +4382,8 @@ Afternoons when AAPL/MSFT/NVDA/AMZN/GOOGL/META/TSLA/AVGO report after 16:00 ET. 
 79%) vs -1.2% other days (t 2.6); 2024-26 +3.6% (n 53) vs +5.0% (t -0.2). Premium not richer in 2019-23 (0.96x vs 0.97x of
 the prior 20-day median), slightly richer in 2024-26 (1.04x) but no better. Lean-in (20% on those days) lowers growth in
 2024-26. Strong in one period only -> no rule.
+
+## Fed-day 15:00 "crush" condor (Dec 30, 2026; xsp_skip2 MODE=fomc15; pre-registered; FAILS)
+Fed decision days, condor sold at 15:00 ET (shorts 1.0 straddle out, $3 wings), no range skip. 2019-23 -9.5%/trade (n 9),
+2024-26 +10.3% (n 16, win 88%); same trade on other days ~0%. The live 14:00 trade on Fed days: -43.2% (2019-23) / +6.8%
+(2024-26) -- the Fed-day skip has protected against the bad era. Too few days and opposite signs -> no rule; logged.
