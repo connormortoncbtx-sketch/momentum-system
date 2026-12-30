@@ -199,6 +199,11 @@ def magnet(Q, OI):
               f"| shifted days only: {z[z['shift']].base.mean()*100:+.1f}% -> {z[z['shift']].mag_r.mean()*100:+.1f}% (n {int(z['shift'].sum())})")
         ok &= IC.growth(z.mag_r) > IC.growth(z.base)
     print(f"::notice::MAGNET DECISION: {'PASSES' if ok else 'fails'}")
+    R["dist"] = (R.mag - R.S).abs() / R.M                                   # Dec 30 diagnostic only
+    q = pd.qcut(R.dist, 3, labels=["near", "mid", "far"], duplicates="drop")
+    for lab, sel in (("2023-24", R.index < P2), ("2025-26", R.index >= P2)):
+        z = R[sel]; qq = q[sel]
+        print(f"::notice::MAGNET DIAG {lab}: spot-centred result by magnet distance tercile: " + " / ".join(f"{k} {z.base[qq == k].mean()*100:+.1f}% (n {int((qq == k).sum())})" for k in ("near", "mid", "far")))
 
 
 def greeks(Z, label, G=None):

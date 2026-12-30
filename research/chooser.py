@@ -39,7 +39,7 @@ def run(R):
         beta = np.linalg.lstsq(A, y, rcond=None)[0]
         scale_tr = np.exp(A @ beta); U = tr.z.values / scale_tr                       # standardised training moves
         for _, r in te.iterrows():
-            a = np.r_[1, ((r[X] - mu) / sd).values]; s = float(np.exp(a @ beta))
+            a = np.r_[1, ((r[X] - mu) / sd).values]; s = float(np.exp(a @ beta)); pred_scale = s
             zs = s * U; best, bg = None, 0.0
             for kp, kc, w, p, c, cr in r.cands:
                 if cr <= 0 or cr >= w:
@@ -51,10 +51,10 @@ def run(R):
                 if eg > bg:
                     bg, best = eg, (kp, kc, w, p, c, cr)
             if best is None:
-                out.append(dict(d=r.d, ch=np.nan, kp=np.nan, kc=np.nan, w=np.nan, live=r.live if r.rr < 1.4 else np.nan)); continue
+                out.append(dict(d=r.d, ch=np.nan, kp=np.nan, kc=np.nan, w=np.nan, live=r.live if r.rr < 1.4 else np.nan, sc=pred_scale, az=abs(r.z), declined=True)); continue
             kp, kc, w, p, c, cr = best
             res = max((cr - pay(r.settle, p, c, w)) / (w - cr) - 2.21 / (100 * (w - cr)), -1)
-            out.append(dict(d=r.d, ch=res, kp=kp, kc=kc, w=w, live=r.live if r.rr < 1.4 else np.nan))
+            out.append(dict(d=r.d, ch=res, kp=kp, kc=kc, w=w, live=r.live if r.rr < 1.4 else np.nan, sc=pred_scale, az=abs(r.z), declined=False))
     T = pd.DataFrame(out).set_index("d")
     def g(x):
         x = x.dropna(); yrs = max((T.index.max() - T.index.min()).days / 365.25 if len(T) else 1, 0.1)
@@ -76,3 +76,12 @@ def run(R):
     for y, z in T.groupby(T.index.year):
         print(f"::notice::CHOOSER {y}: chooser {growth(z.ch, z.index)*100:+.0f}%/yr ({z.ch.notna().sum()} trades) vs live {growth(z.live, z.index)*100:+.0f}%/yr ({z.live.notna().sum()})")
     print(f"::notice::CHOOSER DECISION: {'PASSES' if ok else 'fails'}")
+    # Dec 30 diagnostics (Connor: "is there anything incremental to be gleaned") -- not decisions
+    from scipy.stats import spearmanr
+    for y, z in T.groupby(T.index.year):
+        rho = spearmanr(z.sc, z.az).correlation
+        lv = z.dropna(subset=["live"]); q = pd.qcut(lv.sc, 3, labels=["low", "mid", "high"]) if len(lv) > 30 else None
+        terc = " / ".join(f"{k} {lv.live[q == k].mean()*100:+.1f}%" for k in ("low", "mid", "high")) if q is not None else "n/a"
+        dec, tak = lv[lv.declined].live, lv[~lv.declined].live
+        print(f"::notice::DIAG {y}: forecast vs actual move size rank corr {rho:+.2f} | live rule by forecast tercile (small -> big move): {terc} | "
+              f"live rule on days the chooser declined {dec.mean()*100:+.1f}% (n {len(dec)}) vs took {tak.mean()*100:+.1f}% (n {len(tak)})")
