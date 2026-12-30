@@ -134,6 +134,9 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
+    if os.environ.get("MODE") == "leg":
+        import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import legging as LG
+        LG.run(R); return
     if os.environ.get("MODE") == "bonds":
         # Dec 30 PRE-REGISTERED (idea #4): cross-market stress. TLT (long Treasuries) and UUP (dollar) 5-min bars from
         # Alpaca (free). Stress = either ETF's 9:30-14:00 high-low range >= 1.5x its own prior 20-day mean daily range.
