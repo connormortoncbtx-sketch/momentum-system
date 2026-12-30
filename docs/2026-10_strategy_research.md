@@ -4376,3 +4376,9 @@ wings) or none. Walk-forward by year; effective test years 2023-26 (earlier year
 Growth at 15% vs the live rule: 2023 -87 vs -78%/yr; 2024 +53 vs +347; 2025 +130 vs +45; 2026 +266 vs +124.
 2023-24 worse, 2025-26 better -> inconsistent, fails. It leaned to very near put shorts (k 0.25 on 56-78% of picks)
 and wide wings in 2025-26 -- a model chasing the latest regime rather than a stable improvement.
+
+## Megacap-earnings lean-in (Dec 30, 2026; xsp_skip2 MODE=earn; pre-registered; FAILS)
+Afternoons when AAPL/MSFT/NVDA/AMZN/GOOGL/META/TSLA/AVGO report after 16:00 ET. Live rule: 2019-23 +15.3%/trade (n 34, win
+79%) vs -1.2% other days (t 2.6); 2024-26 +3.6% (n 53) vs +5.0% (t -0.2). Premium not richer in 2019-23 (0.96x vs 0.97x of
+the prior 20-day median), slightly richer in 2024-26 (1.04x) but no better. Lean-in (20% on those days) lowers growth in
+2024-26. Strong in one period only -> no rule.
