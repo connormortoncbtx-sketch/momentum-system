@@ -4330,3 +4330,17 @@ SPX: -5.5% to -9.4% (2023-24), -1.4% to -4.0% (2025-26). Kelly ~0 everywhere.
 SPY (closed Fri 15:30, dividend weeks skipped): 2023-24 -5.3% to -6.4%/trade. 2025-26 column unreliable (most Friday exit
 quotes missing -> n 5-23) and the hold-to-close reference is broken (5-min SPY bars are dividend-adjusted) -- neither used.
 Read: no weekly edge after costs on any of the three; the 0DTE edge is specific to the last two hours of the day.
+
+## moonshot.py (Dec 30, 2026) -- ex-ante model for stocks that double within 12 months (pre-registered; PASSES, provisional)
+Listed + delisted daily bars 2016-26, month-end cohorts 2017-01..2025-11, universe px >= $1 and 20d median $vol >= $500k
+(534,775 stock-months, base rate 4.2% double). HistGradientBoosting, walk-forward by year 2020-25 (train windows end before
+the test year). Basket = top 20 predicted each month, held 12 months, 1% round-trip cost.
+2020-22: top-20 +49.2% 12m (SPY +14.0%, universe +12.7%, bottom-20 -1.1%); hit rate 20.1% vs 5.9% (3.4x); AUC 0.80.
+2023-25: top-20 +56.4% (SPY +21.3%, universe +14.5%, bottom-20 +5.9%); hit 21.7% vs 4.4% (5.0x); AUC 0.82.
+By year: 2020 +149 (SPY +36), 2021 +2 (-2), 2022 -4 (+8), 2023 +40 (+28), 2024 +56 (+16), 2025 +74 (+19).
+Checks: capped at +300% per stock still +33% / +32%; without the top 1% of picks +37% / +42%; median pick +2% / -1%;
+19% / 26% of picks lose > 50%; 28% of monthly cohorts lose money (worst -57%). NOT "buy volatility": top-20 by vol60 alone
+-10% / -37%; 12-1 momentum top-20 +14% / +21%. Picks: median price ~$4 (56% under $5), beaten down (negative 12-1),
+volatile; biggest winners real (RGTI, QBTS, ACRS, RIOT, CVNA, SMR, ERAS). Feature importance: vol60 >> max21, price,
+52w low/high. Open issues before any money: leveraged ETFs in the universe (SOXL), costs on sub-$5 names likely > 1%,
+12 overlapping sleeves x 20 names = 240 positions (shorter holds untested), delisting returns at last print.
