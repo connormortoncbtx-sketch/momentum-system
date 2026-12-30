@@ -137,7 +137,7 @@ def shadow15_lines():
 
 
 def report():
-    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines() + gex_lines() + calendar_lines() + lever_lines()
+    return gap_lines() + forward_lines() + volume_lines() + shadow15_lines() + gex_lines() + calendar_lines() + lever_lines() + news_desk_lines()
 
 
 def calendar_lines():
@@ -204,3 +204,16 @@ def lever_lines():
             parts.append(f"{mo}m: would skip {len(on)}/{len(z)} days, those {avg(on)} vs kept {avg(off)}")
         out.append(f"Lever watch {name} (watch only, not a switch signal): " + " | ".join(parts))
     return out
+
+
+def news_desk_lines():
+    """Dec 30: the AI news desk (shadow) vs what the 1pm condor actually did on traded days."""
+    p, q = ROOT / "data/news_desk_ledger.jsonl", ROOT / "data/live_condor_ledger.jsonl"
+    nd = {json.loads(l)["date"]: json.loads(l) for l in p.read_text().splitlines() if l.strip()} if p.exists() else {}
+    tr = [json.loads(l) for l in q.read_text().splitlines() if l.strip()] if q.exists() else []
+    pairs = [(nd[x["date"]].get("score"), x["ror"]) for x in tr if x.get("slot") == 14 and "ror" in x and x["date"] in nd and nd[x["date"]].get("score") is not None]
+    if not pairs:
+        return [f"News desk (shadow, watch only): {len(nd)} day(s) scored, none paired with a settled trade yet"]
+    b = {"calm (<=4)": [r for s, r in pairs if s <= 4], "normal (5)": [r for s, r in pairs if s == 5], "risky (>=6)": [r for s, r in pairs if s >= 6]}
+    avg = lambda v: f"{sum(v) / len(v) * 100:+.1f}% (n {len(v)})" if v else "n/a"
+    return ["News desk (shadow, watch only) -- condor result by the desk's 13:40 score: " + " | ".join(f"{k} {avg(v)}" for k, v in b.items())]
