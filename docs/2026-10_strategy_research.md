@@ -4387,3 +4387,7 @@ the prior 20-day median), slightly richer in 2024-26 (1.04x) but no better. Lean
 Fed decision days, condor sold at 15:00 ET (shorts 1.0 straddle out, $3 wings), no range skip. 2019-23 -9.5%/trade (n 9),
 2024-26 +10.3% (n 16, win 88%); same trade on other days ~0%. The live 14:00 trade on Fed days: -43.2% (2019-23) / +6.8%
 (2024-26) -- the Fed-day skip has protected against the bad era. Too few days and opposite signs -> no rule; logged.
+
+## Bond / dollar stress skip (Dec 30, 2026; xsp_skip2 MODE=bonds; pre-registered; FAILS)
+TLT or UUP 9:30-14:00 range >= 1.5x its prior 20-day mean range (8-10% of days). Live rule on stress days: +1.7%/trade
+(2019-23) and +7.4% (2024-26) vs ~0.0% / +4.6% other days -- stress days were BETTER. Corr with |result| +0.07 / +0.04.
