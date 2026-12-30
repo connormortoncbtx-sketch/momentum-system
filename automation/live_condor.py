@@ -233,6 +233,7 @@ def gex_signal(today, spx_spot):
         if o.get("open_interest") and abs(float(o["strike"]) / spx_spot - 1) <= 0.02:
             tot += float(o["open_interest"]); near += float(o["open_interest"]) if abs(float(o["strike"]) / spx_spot - 1) <= 0.0025 else 0
     gex_signal.pin = near / tot if tot else None
+    gex_signal.magnet = None
     for o in opts:
         K = float(o["strike"]); oi = float(o.get("open_interest") or 0); g = o.get("greeks") or {}
         iv = g.get("mid_iv") or g.get("smv_vol")
@@ -244,6 +245,10 @@ def gex_signal(today, spx_spot):
         d1 = (math.log(spx_spot / K) + 0.5 * iv * iv * T) / (iv * math.sqrt(T))
         gam = math.exp(-d1 * d1 / 2) / math.sqrt(2 * math.pi) / (spx_spot * iv * math.sqrt(T)) * spx_spot ** 2
         num += gam * oi * (1 if o.get("option_type") == "call" else -1); den += gam * oi; n += 1
+        if abs(K / spx_spot - 1) <= 0.01:                     # Dec 30: magnet strike (max gamma x OI within 1%), logged only
+            acc = getattr(gex_signal, "_mag", {}); acc[K] = acc.get(K, 0) + gam * oi; gex_signal._mag = acc
+    acc = getattr(gex_signal, "_mag", {}); gex_signal._mag = {}
+    gex_signal.magnet = max(acc, key=acc.get) if acc else None
     if den <= 0 or n < 10:
         raise RuntimeError(f"too few SPXW strikes with OI and IV ({n})")
     return num / den, n
@@ -598,6 +603,8 @@ def main():
             gx, gn = gex_signal(now.date(), e["spot"] * 10)
             row["gex"] = round(gx, 3)
             row.setdefault("levers", {})["pin"] = round(gex_signal.pin, 3) if getattr(gex_signal, "pin", None) is not None else None
+            if getattr(gex_signal, "magnet", None) and e.get("move"):
+                row["levers"]["magnet_dist"] = round(abs(gex_signal.magnet - e["spot"] * 10) / (e["move"] * 10), 3)
             gx_note = f"; dealer gamma {gx:+.3f} (skip below {GEX_CUT:+.3f}; {gn} strikes)"
         except Exception as ex:
             gx_note = f"; dealer gamma n/a ({str(ex)[:80]}) -> not used today"

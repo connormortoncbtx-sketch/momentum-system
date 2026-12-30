@@ -1,0 +1,50 @@
+name: News desk (shadow, afternoon catalyst score)
+
+# Dec 30, 2026 (Connor): idea #3 -- Claude scores the risk of an unusual 14:00-16:00 ET move from the day's headlines at
+# ~13:40 ET. Shadow only (no orders). Starts early and waits on the runner because GitHub cron drifts.
+on:
+  schedule:
+    - cron: '0 16 * * 1-5'    # 11:00 EST / 12:00 EDT -> waits until 13:40 ET
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-desk
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install anthropic
+      - name: Wait until 13:40 ET
+        run: |
+          now=$(date +%s); tgt=$(TZ=America/New_York date -d "$(TZ=America/New_York date +%F) 13:40" +%s)
+          w=$((tgt-now)); echo "waiting ${w}s"; [ $w -gt 0 ] && [ $w -lt 11000 ] && sleep $w || true
+      - name: Score
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python automation/news_desk.py
+      - name: Commit ledger
+        if: always()
+        run: |
+          git config user.name  "momentum-bot"
+          git config user.email "momentum-bot@users.noreply.github.com"
+          [ -e data/news_desk_ledger.jsonl ] && git add data/news_desk_ledger.jsonl
+          git diff --cached --quiet && exit 0
+          git commit -q -m "news desk: $(date +%Y-%m-%d)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then break; fi
+            git rebase --abort 2>/dev/null || true
+            [ $attempt -eq 5 ] && exit 1
+            sleep $((RANDOM % 5 + 2))
+          done
