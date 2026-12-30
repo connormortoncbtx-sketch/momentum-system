@@ -6,6 +6,8 @@ on:
   schedule:
     - cron: '0 16 * * 1-5'    # 11:00 EST / 12:00 EDT -> waits until 13:40 ET
   workflow_dispatch:
+    inputs:
+      dry: {description: 'dry run now (1 = score now, do not log)', default: ''}
 
 permissions:
   contents: write
@@ -25,6 +27,7 @@ jobs:
           python-version: '3.11'
       - run: pip install anthropic
       - name: Wait until 13:40 ET
+        if: inputs.dry != '1'
         run: |
           now=$(date +%s); tgt=$(TZ=America/New_York date -d "$(TZ=America/New_York date +%F) 13:40" +%s)
           w=$((tgt-now)); echo "waiting ${w}s"; [ $w -gt 0 ] && [ $w -lt 11000 ] && sleep $w || true
@@ -33,6 +36,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          NEWS_DESK_DRY: ${{ inputs.dry }}
         run: python automation/news_desk.py
       - name: Commit ledger
         if: always()

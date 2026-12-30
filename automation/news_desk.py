@@ -61,9 +61,10 @@ def main():
     if day.weekday() >= 5:
         return
     rows = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()] if LEDGER.exists() else []
-    if any(r.get("date") == day.isoformat() for r in rows):
+    if any(r.get("date") == day.isoformat() for r in rows) and os.environ.get("NEWS_DESK_DRY") != "1":
         print("::notice::news desk: already scored today"); return
-    if now.time() >= dt.time(14, 0):
+    dry = os.environ.get("NEWS_DESK_DRY") == "1"
+    if now.time() >= dt.time(14, 0) and not dry:
         print("::warning::news desk: too late (after the 14:00 ET entry) -- not scored today, to avoid look-ahead"); return
     prev = now - dt.timedelta(days=3 if day.weekday() == 0 else 1)
     t0 = prev.replace(hour=16, minute=0, second=0, microsecond=0)
@@ -78,6 +79,8 @@ def main():
         j = {"score": None, "catalysts": [], "summary": "unparseable reply"}
     row = {"date": day.isoformat(), "scored_at": now.strftime("%H:%M"), "n_headlines": len(hs), "score": j.get("score"),
            "catalysts": [str(c)[:80] for c in (j.get("catalysts") or [])][:6], "summary": str(j.get("summary", ""))[:200], "model": MODEL}
+    if dry:
+        print(f"::notice::DRY RUN (not logged): {json.dumps(row)}"); return
     with open(LEDGER, "a") as fh:
         fh.write(json.dumps(row) + "\n")
     print(f"::notice::news desk {day}: score {row['score']} from {len(hs)} headlines -- {row['summary']}")
