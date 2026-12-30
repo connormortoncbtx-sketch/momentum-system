@@ -4349,3 +4349,10 @@ compounded growth with periodic rebalancing, costs 1% / 3%. PRIMARY top 20, 3-mo
 (SPY +14.6%, DD -64%), 2023-25 +23.8% (SPY +21.0%). 1-month holds die on costs. Best: 12-month hold, top 20, 3% cost
 +18.6% / +31.6% a year (SPY +12.3% / +21.2%), DD ~-40%. The first round's +49/+56% was the arithmetic average of
 overlapping 12-month cohorts (with leveraged ETFs in); compounded, the edge is +6 to +10 points a year over SPY at best.
+Round 2 (moonshot2.py, pre-registered; FAILS). FIX: round 1's price filter and log-price feature used split-ADJUSTED
+prices, which inflate the past price of stocks that later reverse-split (adj/raw > 1,000x on 1% of rows) -> look-ahead
+bias. Raw prices now; ETFs out. DEV 2020-22 (top 20, 3% cost, compounded/yr; SPY +14.6%): round-1 features A/L12 -16.1%,
+A/L3 -4.1%; +fundamentals B/L12 -4.3%, B/L3 +10.3% (best); +filings C -11 to -14%; all D -11 to -16%. Selected B/L3 ->
+FINAL 2023-25 once: 3m hold +23.2% (SPY +21.0%), 6m +33.2% (SPY +21.3%), 12m +21.3% (SPY +21.2%); doubling hit rate
+16.7% vs 6.1% base. Read: the model ranks doublers 2.5-3x better than chance, but the basket does not beat SPY after
+realistic costs; most of round 1's apparent edge was the adjusted-price look-ahead plus leveraged ETFs.
