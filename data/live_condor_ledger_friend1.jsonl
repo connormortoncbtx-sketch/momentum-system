@@ -14,3 +14,4 @@
 {"date": "2026-12-28", "mode": "yes", "slot": 14, "range_ratio": 0.391, "vol_ratio": 0.573, "gex": 0.122, "levers": {"pin": 0.184, "skew": 0.299, "rich_today": 0.574}, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.34, "credit_frac_mid": 0.36, "feed": "live-key/indicative", "status": "filled", "steps": 11, "credit_frac": 0.34}
 {"date": "2026-12-28", "ror": 0.5152, "events": ["OPEXP"]}
 {"date": "2026-12-29", "mode": "yes", "slot": 14, "range_ratio": 0.438, "vol_ratio": 0.604, "gex": -0.169, "levers": {"pin": 0.143, "skew": -0.331, "rich_today": 0.852}, "wing": 1.0, "wing_tier": 1, "credit_frac_natural": 0.27, "credit_frac_mid": 0.3, "feed": "live-key/indicative", "status": "skipped: dealers short gamma", "shadow": {"ps": 738.0, "cs": 739.0, "wp": 1.0, "wc": 1.0, "mid": 0.3, "natural": 0.27, "risk_w": 1.0, "spot": 738.91, "spy": 735.0499}}
+{"date": "2026-12-30", "mode": "yes", "slot": 14, "status": "skipped: Fed minutes day"}
