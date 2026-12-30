@@ -134,6 +134,41 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
+    if os.environ.get("MODE") == "bonds":
+        # Dec 30 PRE-REGISTERED (idea #4): cross-market stress. TLT (long Treasuries) and UUP (dollar) 5-min bars from
+        # Alpaca (free). Stress = either ETF's 9:30-14:00 high-low range >= 1.5x its own prior 20-day mean daily range.
+        # PASS if skipping stress days (on top of the live rule) lowers the skipped days' mean below the kept days' AND
+        # raises growth at 15% in BOTH 2019-23 and 2024-26.
+        import json as _j, urllib.request as _u, urllib.parse as _p
+        k_, s_ = os.environ.get("ALPACA_API_KEY"), os.environ.get("ALPACA_SECRET_KEY")
+        def bars(sym):
+            rows, tok = [], None
+            while True:
+                q_ = dict(symbols=sym, timeframe="5Min", start="2019-07-01", end="2026-10-31", feed="sip", adjustment="raw", limit=10000)
+                if tok:
+                    q_["page_token"] = tok
+                js = _j.load(_u.urlopen(_u.Request("https://data.alpaca.markets/v2/stocks/bars?" + _p.urlencode(q_), headers={"APCA-API-KEY-ID": k_, "APCA-API-SECRET-KEY": s_}), timeout=60))
+                rows += js.get("bars", {}).get(sym, []); tok = js.get("next_page_token")
+                if not tok:
+                    break
+            b = pd.DataFrame(rows); b["ts"] = pd.to_datetime(b.t).dt.tz_convert("America/New_York").dt.tz_localize(None)
+            b["d"] = b.ts.dt.normalize(); b["tm"] = b.ts.dt.strftime("%H:%M"); b = b[(b.tm >= "09:30") & (b.tm < "16:00")]
+            day = b.groupby("d").agg(h=("h", "max"), l=("l", "min"), o=("o", "first"))
+            rng20 = ((day.h - day.l) / day.o).shift(1).rolling(20, min_periods=15).mean()
+            pre = b[b.tm < "14:00"].groupby("d"); return (pre.h.max() - pre.l.min()) / day.o / rng20
+        tl, uu = bars("TLT"), bars("UUP")
+        z = R.set_index("d"); z["tlt"] = z.index.map(tl); z["uup"] = z.index.map(uu)
+        z = z.dropna(subset=["tlt", "uup", "live"]); z["stress"] = (z.tlt >= 1.5) | (z.uup >= 1.5)
+        def gr(x):
+            yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1); return np.expm1(np.log1p(0.15 * x.clip(lower=-1)).sum() / yrs)
+        ok = True
+        print(f"::notice::BONDS corr with |trade result| -- TLT range ratio {z.tlt.corr(z.live.abs()):+.2f}, UUP {z.uup.corr(z.live.abs()):+.2f}")
+        for lab, sel in (("2019-23", z.index.year <= 2023), ("2024-26", z.index.year >= 2024)):
+            zz = z[sel]; a, b = zz[zz.stress].live, zz[~zz.stress].live
+            print(f"::notice::BONDS {lab}: stress days {zz.stress.mean():.0%} -> {a.mean()*100:+.1f}%/trade (n {len(a)}) vs other {b.mean()*100:+.1f}% | growth {gr(zz.live)*100:+.0f}% -> skip stress {gr(b)*100:+.0f}%/yr")
+            ok &= a.mean() < b.mean() and gr(b) > gr(zz.live)
+        print(f"::notice::BONDS DECISION: {'PASSES' if ok else 'fails'}")
+        return
     if os.environ.get("MODE") == "fomc15":
         # Dec 30 PRE-REGISTERED (idea #2): on Fed DECISION days (statement 14:00 ET) sell at 15:00 ET instead of skipping --
         # after the statement shock and the vol crush. Condor = the MODE=15 search pick (shorts 1.0 straddle out, $3 wings),
