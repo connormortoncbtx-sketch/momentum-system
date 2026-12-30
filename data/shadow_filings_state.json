@@ -1,5 +1,5 @@
 {
- "since": "2026-12-29T15:16:25-05:00",
+ "since": "2026-12-29T17:30:14-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -3654,7 +3654,7 @@
    "event_type": "litigation",
    "summary": "Court of Appeals made $118.7M damages enforceable; company liable despite appeal pending.",
    "entry_date": "2026-12-22",
-   "entry": 12.46
+   "entry": 12.29
   },
   {
    "book": "short_bad_news",
@@ -4861,6 +4861,126 @@
    "decided": "2026-12-29T15:25:48.455516-05:00",
    "event_type": "listing_deficiency",
    "summary": "Regained Nasdaq compliance after filing overdue periodic reports; delisting hearing cancelled.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "WAFD",
+   "accession": "0001140361-26-049763",
+   "decided": "2026-12-30T03:11:40.617612-05:00",
+   "event_type": "acquisition",
+   "summary": "EverBank merger proceeding; accelerated equity vesting and executive severance arrangements approved",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BWIN",
+   "accession": "0000950103-26-019928",
+   "decided": "2026-12-30T03:11:42.890677-05:00",
+   "event_type": "acquisition",
+   "summary": "Conditional full redemption of $600M notes contingent on Square acquisition closing by January 12, 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "JAGX",
+   "accession": "0001193125-26-513640",
+   "decided": "2026-12-30T03:11:45.302873-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company amends dual royalty agreements and secured note, extending payment initiation by one month.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TRNS",
+   "accession": "0001628280-26-081423",
+   "decided": "2026-12-30T03:11:47.407894-05:00",
+   "event_type": "exec_departure",
+   "summary": "Chief Information Officer Michael Haddad resigned; severance agreement finalized December 21, 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "DUOT",
+   "accession": "0001079973-26-001664",
+   "decided": "2026-12-30T03:11:49.598890-05:00",
+   "event_type": "contract_win",
+   "summary": "Duos signed $127M five-year contract with Axe Compute for 10 MW Columbus capacity, $65M upfront payment.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "DUOT",
+   "accession": "0001079973-26-001664",
+   "decided": "2026-12-30T03:11:49.598890-05:00",
+   "event_type": "contract_win",
+   "summary": "Duos signed $127M five-year contract with Axe Compute for 10 MW Columbus capacity, $65M upfront payment.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ABUS",
+   "accession": "0001171843-26-008293",
+   "decided": "2026-12-30T03:11:55.137948-05:00",
+   "event_type": "litigation",
+   "summary": "Federal Circuit reverses ruling; Section 1498 immunity shields Moderna; contingent payments now at risk.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "JRSH",
+   "accession": "0001213900-26-133580",
+   "decided": "2026-12-30T03:11:57.538006-05:00",
+   "event_type": "exec_appointment",
+   "summary": "COO appointed; CEO faces Hong Kong securities fraud allegations regarding prior company.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SGLY",
+   "accession": "0001213900-26-133577",
+   "decided": "2026-12-30T03:11:59.686559-05:00",
+   "event_type": "regulatory_approval",
+   "summary": "Nasdaq delisting threat resolved; regained minimum bid price compliance after appeal.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SIND",
+   "accession": "0001140361-26-049750",
+   "decided": "2026-12-30T03:12:01.702654-05:00",
+   "event_type": "exec_departure",
+   "summary": "CFO separation agreement finalized; departure previously announced October 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "AVNW",
+   "accession": "0001628280-26-081405",
+   "decided": "2026-12-30T03:12:03.834777-05:00",
+   "event_type": "debt_financing",
+   "summary": "Credit facility amendment reduces revolving commitments; covenant modifications suggest financial pressure.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "OPRX",
+   "accession": "0001448431-26-000025",
+   "decided": "2026-12-30T03:12:05.986044-05:00",
+   "event_type": "exec_departure",
+   "summary": "Former CFO/Strategy Officer departs; company engages his new firm for $50K coaching services.",
    "entry_date": null,
    "entry": null
   }
