@@ -69,9 +69,10 @@ def features(C, H, V):
         j = min(n - 1, i + 252)
         if j - i < 240:
             continue
-        seg = Cv[i: j + 1, cols]
-        last = pd.DataFrame(seg).ffill().values[-1]           # last print (delisted -> last close)
+        seg = pd.DataFrame(Cv[i: j + 1, cols]).ffill().values   # last print carried (delisted -> last close)
+        last = seg[-1]
         fwd = last / px[cols] - 1
+        fh = {h: seg[min(len(seg) - 1, h)] / px[cols] - 1 for h in (21, 63, 126)}
         badw = bad.values[i + 1: j + 1, cols].any(axis=0)
         def ret(a, b):
             return Cv[i - b, cols] / Cv[i - a, cols] - 1
@@ -79,7 +80,7 @@ def features(C, H, V):
         rr = r.values[max(0, i - 59): i + 1, cols]
         dv120 = np.nanmean(V.values[max(0, i - 119): i + 1, cols], axis=0)
         F = pd.DataFrame({
-            "sym": C.columns[cols], "date": m, "fwd": fwd, "bad": badw,
+            "sym": C.columns[cols], "date": m, "fwd": fwd, "bad": badw, "fwd1": fh[21], "fwd3": fh[63], "fwd6": fh[126],
             "r1": px[cols] / Cv[i - 21, cols] - 1, "r3": px[cols] / Cv[i - 63, cols] - 1, "r6": px[cols] / Cv[i - 126, cols] - 1,
             "r12_1": Cv[i - 21, cols] / Cv[i - 251, cols] - 1,
             "hi52": px[cols] / np.nanmax(hh, axis=0), "lo52": px[cols] / np.nanmin(w, axis=0),
@@ -90,6 +91,8 @@ def features(C, H, V):
         lo = ins[(ins.filing_date > m - pd.Timedelta(days=90)) & (ins.filing_date <= m)].groupby("symbol").value_usd.agg(["count", "sum"])
         F["ins_n"] = F.sym.map(lo["count"]).fillna(0).values; F["ins_usd"] = np.log1p(F.sym.map(lo["sum"]).fillna(0).values)
         F["spy_fwd"] = (spy.iloc[j] / spy.iloc[i] - 1) if spy is not None else np.nan
+        for h, k in ((21, "spy1"), (63, "spy3"), (126, "spy6")):
+            F[k] = spy.iloc[min(n - 1, i + h)] / spy.iloc[i] - 1
         out.append(F)
     D = pd.concat(out, ignore_index=True)
     D = D[~D.bad & D.fwd.notna()].replace([np.inf, -np.inf], np.nan)

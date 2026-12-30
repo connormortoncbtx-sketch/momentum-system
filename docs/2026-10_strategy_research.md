@@ -4344,3 +4344,8 @@ Checks: capped at +300% per stock still +33% / +32%; without the top 1% of picks
 volatile; biggest winners real (RGTI, QBTS, ACRS, RIOT, CVNA, SMR, ERAS). Feature importance: vol60 >> max21, price,
 52w low/high. Open issues before any money: leveraged ETFs in the universe (SOXL), costs on sub-$5 names likely > 1%,
 12 overlapping sleeves x 20 names = 240 positions (shorter holds untested), delisting returns at last print.
+Robustness round (moonshot_robust.py, pre-registered; PRIMARY FAILS): ETF-like products removed (153,887 of 534,775 rows),
+compounded growth with periodic rebalancing, costs 1% / 3%. PRIMARY top 20, 3-month hold, 3% cost: 2020-22 -1.5%/yr
+(SPY +14.6%, DD -64%), 2023-25 +23.8% (SPY +21.0%). 1-month holds die on costs. Best: 12-month hold, top 20, 3% cost
++18.6% / +31.6% a year (SPY +12.3% / +21.2%), DD ~-40%. The first round's +49/+56% was the arithmetic average of
+overlapping 12-month cohorts (with leveraged ETFs in); compounded, the edge is +6 to +10 points a year over SPY at best.
