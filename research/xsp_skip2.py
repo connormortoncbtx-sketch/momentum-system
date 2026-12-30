@@ -52,7 +52,7 @@ def main():
 
     recs = []
     for d, dq in X.groupby("d"):
-        if not rr.get(d, np.nan) < (99 if os.environ.get("MODE") == "chooser" else 1.4):
+        if not rr.get(d, np.nan) < (99 if os.environ.get("MODE") in ("chooser", "fomc15") else 1.4):
             continue
         B = {(int(t), round(float(k), 3), r): (b, a) for t, k, r, b, a in zip(dq.ms, dq.strike, dq.right, dq.bid, dq.ask)}
         def spot(t):
@@ -95,6 +95,21 @@ def main():
         skew = (sum(q(ps, "P")) / 2 - sum(q(cs, "C")) / 2) / M
         lq = [q(ps, "P"), q(ps - 2, "P"), q(cs, "C"), q(cs + 2, "C")]
         cr0 = (sum(lq[0]) / 2 - sum(lq[1]) / 2 + sum(lq[2]) / 2 - sum(lq[3]) / 2 - 0.01) if all(x is not None for x in lq) else np.nan
+        f15 = None
+        if os.environ.get("MODE") == "fomc15" and p15 is not None:
+            q15 = lambda k, r: B.get((T15, float(k), r))
+            a15 = float(round(p15))
+            if (T15, a15, "C") in B and (T15, a15, "P") in B:
+                M15 = sum(B[(T15, a15, "C")]) / 2 + sum(B[(T15, a15, "P")]) / 2
+                p_, c_ = round(p15 - M15), round(p15 + M15)
+                legs = [(p_, "P", -1), (p_ - 3, "P", 1), (c_, "C", -1), (c_ + 3, "C", 1)]
+                qq = [q15(k, r) for k, r, _ in legs]
+                if c_ > p_ and all(x is not None for x in qq):
+                    mid_ = sum(-sd * sum(x) / 2 for x, (_, _, sd) in zip(qq, legs))
+                    if 0.05 <= mid_ <= 1.8:
+                        cr15 = mid_ - 0.01
+                        pay15 = sum(-sd * (max(settle - k, 0) if r == "C" else max(k - settle, 0)) for k, r, sd in legs)
+                        f15 = max((cr15 - pay15) / (3 - cr15), -1) - 2.21 / (100 * (3 - cr15))
         cands = []
         if os.environ.get("MODE") == "chooser":
             for kp in (0.25, 0.5, 0.75, 1.0, 1.25):
@@ -109,7 +124,7 @@ def main():
                         if not 0.05 <= mid_ <= 0.6 * w:
                             continue
                         cands.append((kp, kc, w, p_, c_, mid_ - 0.01))
-        recs.append(dict(d=d, ps=ps, cs=cs, settle=settle, cr=cr0, live=live, S=S, M=M, rr=rr.get(d, np.nan), cands=cands, imp=M / S, rich_today=(M / S) / (0.8 * rv) if rv > 0 else np.nan, skew=skew))
+        recs.append(dict(d=d, ps=ps, cs=cs, settle=settle, cr=cr0, live=live, S=S, M=M, rr=rr.get(d, np.nan), cands=cands, f15=f15, imp=M / S, rich_today=(M / S) / (0.8 * rv) if rv > 0 else np.nan, skew=skew))
     R = pd.DataFrame(recs)
     aft = (spy_cl / spy14 - 1).abs().dropna(); past = aft.shift(1).rolling(20, min_periods=15).mean()
     R["rich_past"] = R.imp / R.d.map(past)
@@ -119,6 +134,20 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
+    if os.environ.get("MODE") == "fomc15":
+        # Dec 30 PRE-REGISTERED (idea #2): on Fed DECISION days (statement 14:00 ET) sell at 15:00 ET instead of skipping --
+        # after the statement shock and the vol crush. Condor = the MODE=15 search pick (shorts 1.0 straddle out, $3 wings),
+        # no range skip, mid - 0.01, fees. PASS if Fed-day 15:00 trades average >= +3%/trade in BOTH 2019-23 and 2024-26.
+        # Also reported: the same 15:00 trade on non-Fed days (context) and the live 14:00 trade on Fed days (what the skip avoids).
+        z = R.set_index("d"); z["fomc"] = z.index.isin(FOMC)
+        ok = True
+        for lab, sel in (("2019-23", z.index.year <= 2023), ("2024-26", z.index.year >= 2024)):
+            zz = z[sel]; f = zz[zz.fomc].f15.dropna(); o = zz[~zz.fomc].f15.dropna(); l14 = zz[zz.fomc].live.dropna()
+            print(f"::notice::FOMC15 {lab}: Fed-day 15:00 condor {f.mean()*100:+.1f}%/trade (n {len(f)}, win {(f > 0).mean():.0%}) | same trade other days {o.mean()*100:+.1f}% (n {len(o)}) | "
+                  f"the 14:00 live trade on Fed days (skipped live) {l14.mean()*100:+.1f}% (n {len(l14)})")
+            ok &= len(f) >= 10 and f.mean() >= 0.03
+        print(f"::notice::FOMC15 DECISION: {'PASSES' if ok else 'fails'}")
+        return
     if os.environ.get("MODE") == "earn":
         # Dec 30 PRE-REGISTERED (Connor: "Let's get started"; idea #1): megacap after-close earnings afternoons.
         # Days = a megacap (AAPL MSFT NVDA AMZN GOOGL META TSLA AVGO) files its results after 16:00 ET that day.
