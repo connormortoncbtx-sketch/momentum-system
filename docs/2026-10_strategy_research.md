@@ -4356,3 +4356,8 @@ A/L3 -4.1%; +fundamentals B/L12 -4.3%, B/L3 +10.3% (best); +filings C -11 to -14
 FINAL 2023-25 once: 3m hold +23.2% (SPY +21.0%), 6m +33.2% (SPY +21.3%), 12m +21.3% (SPY +21.2%); doubling hit rate
 16.7% vs 6.1% base. Read: the model ranks doublers 2.5-3x better than chance, but the basket does not beat SPY after
 realistic costs; most of round 1's apparent edge was the adjusted-price look-ahead plus leveraged ETFs.
+Round 3 (moonshot3.py, pre-registered; FAILS): round-2 B/L3 picks, top 40 -> vetoes -> first 20, 3m hold, 3% cost.
+Compounded/yr, DEV 2022-23 | RECHECK 2024-25 | FRESH 2026 (Jan-Aug cohorts, never used before); SPY +9.0 | +16.9 | +27.7:
+none -10.6 | +20.1 | -15.5; CNN collapse veto (top 20%) +5.0 | +34.5 | -18.6 (selected); dilution veto -6.7 | +15.1 | -28.8;
+CNN+dilution -3.3 | +35.6 | -29.6; + LLM-negative 8-K veto -3.3 | +34.0 | -23.0. The CNN veto clearly improves the basket
+(avg 3m pick +5.4% -> +9.2%) but the basket still trails SPY in DEV and badly in the clean 2026 test.

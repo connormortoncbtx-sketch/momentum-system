@@ -120,19 +120,20 @@ def run(D, feats, label, years, cat=None):
     preds = []
     for Y in years:
         tr = D[D.date + pd.DateOffset(months=12) < pd.Timestamp(f"{Y}-01-01")]; te = D[D.date.dt.year == Y]
+        tr = tr[tr[label].notna()]
         m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=200, l2_regularization=1.0,
                                            random_state=0, categorical_features=[feats.index(c) for c in (cat or []) if c in feats] or None)
         m.fit(tr[feats], tr[label]); preds.append(te.assign(p=m.predict_proba(te[feats])[:, 1]))
     return pd.concat(preds)
 
 
-def main():
+def build():
     C, H, V = M.load(); D = M.features(C, H, V)
     D = D[~D.sym.isin(MR.etf_like())].copy()
     ratio = raw_px(D); D["rawpx"] = np.exp(D.lpx) / ratio
     D = D[(D.rawpx >= 1) & D.rawpx.notna()].copy(); D["lpx"] = np.log(D.rawpx)
     print(f"universe after ETF removal and RAW-price >= $1: {len(D):,} stock-months; base rate {D.moon.mean():.2%}")
-    D["L3"] = (D.groupby("date").fwd3.rank(pct=True) >= 0.9).astype(int); D["L12"] = D.moon
+    D["L3"] = (D.groupby("date").fwd3.rank(pct=True) >= 0.9).astype(float); D["L12"] = D.moon
     cik, sic = ticker_cik(); D["sic2"] = D.sym.map(sic).fillna(-1).clip(-1, 99).astype(int) + 1
     Fu = fundamentals(D, cik); px = D.rawpx
     D["lmcap"] = np.log(px * Fu.CommonStockSharesOutstanding)
@@ -147,6 +148,11 @@ def main():
     print(f"filings: offerings>0 {(D.off > 0).mean():.0%}, 13D>0 {(D.act > 0).mean():.0%}, PDUFA ahead {D.pdufa.mean():.1%}")
     A = M.FEATS; B = A + ["lmcap", "cash_mc", "lev", "rev_g", "roa", "rd_rev", "dil"]; Cc = A + ["off", "reg", "act", "k8", "pdufa", "sic2"]
     designs = {"A": A, "B": B, "C": Cc, "D": B + ["off", "reg", "act", "k8", "pdufa", "sic2"]}
+    return D, designs
+
+
+def main():
+    D, designs = build()
     dates = sorted(D.date.unique()); best = None
     print("DEV 2020-22 (top 20, compounded per year after 3% cost; SPY in brackets):")
     for dn, feats in designs.items():

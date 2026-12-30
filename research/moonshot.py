@@ -50,7 +50,7 @@ def features(C, H, V):
     r = C.pct_change(fill_method=None)
     bad = (r > 10) | (r < -0.95)                      # ticker reuse / bad prints
     me = C.index.to_series().groupby(C.index.to_period("M")).max().values
-    me = [m for m in me if pd.Timestamp("2017-01-01") <= m <= pd.Timestamp("2025-11-30")]
+    me = [m for m in me if pd.Timestamp("2017-01-01") <= m <= pd.Timestamp("2026-08-31")]
     hist = C.notna().cumsum()
     out = []
     ins = pd.read_parquet(f"{RD}/insider_buys.parquet", columns=["symbol", "filing_date", "value_usd"])
@@ -67,12 +67,12 @@ def features(C, H, V):
         if not len(cols):
             continue
         j = min(n - 1, i + 252)
-        if j - i < 240:
+        if j - i < 63:                    # Dec 30: keep 2026 cohorts with >= 3 months forward (12m label NaN)
             continue
         seg = pd.DataFrame(Cv[i: j + 1, cols]).ffill().values   # last print carried (delisted -> last close)
         last = seg[-1]
-        fwd = last / px[cols] - 1
-        fh = {h: seg[min(len(seg) - 1, h)] / px[cols] - 1 for h in (21, 63, 126)}
+        fwd = last / px[cols] - 1 if j - i >= 240 else np.full(len(cols), np.nan)
+        fh = {h: (seg[h] / px[cols] - 1) if h < len(seg) else np.full(len(cols), np.nan) for h in (21, 63, 126)}
         badw = bad.values[i + 1: j + 1, cols].any(axis=0)
         def ret(a, b):
             return Cv[i - b, cols] / Cv[i - a, cols] - 1
@@ -90,13 +90,13 @@ def features(C, H, V):
         })
         lo = ins[(ins.filing_date > m - pd.Timedelta(days=90)) & (ins.filing_date <= m)].groupby("symbol").value_usd.agg(["count", "sum"])
         F["ins_n"] = F.sym.map(lo["count"]).fillna(0).values; F["ins_usd"] = np.log1p(F.sym.map(lo["sum"]).fillna(0).values)
-        F["spy_fwd"] = (spy.iloc[j] / spy.iloc[i] - 1) if spy is not None else np.nan
+        F["spy_fwd"] = (spy.iloc[j] / spy.iloc[i] - 1) if j - i >= 240 else np.nan
         for h, k in ((21, "spy1"), (63, "spy3"), (126, "spy6")):
-            F[k] = spy.iloc[min(n - 1, i + h)] / spy.iloc[i] - 1
+            F[k] = (spy.iloc[i + h] / spy.iloc[i] - 1) if i + h < n else np.nan
         out.append(F)
     D = pd.concat(out, ignore_index=True)
-    D = D[~D.bad & D.fwd.notna()].replace([np.inf, -np.inf], np.nan)
-    D["moon"] = (D.fwd >= 1.0).astype(int)
+    D = D[~D.bad & D.fwd3.notna()].replace([np.inf, -np.inf], np.nan)
+    D["moon"] = (D.fwd >= 1.0).astype(float).where(D.fwd.notna())
     say(f"{len(D):,} stock-months, {D.date.nunique()} cohorts, base rate {D.moon.mean():.2%}")
     return D
 
