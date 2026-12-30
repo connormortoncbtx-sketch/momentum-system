@@ -93,7 +93,9 @@ def main():
             continue
         rv = np.std(np.diff(np.log(x5))) * np.sqrt(24)
         skew = (sum(q(ps, "P")) / 2 - sum(q(cs, "C")) / 2) / M
-        recs.append(dict(d=d, live=live, imp=M / S, rich_today=(M / S) / (0.8 * rv) if rv > 0 else np.nan, skew=skew))
+        lq = [q(ps, "P"), q(ps - 2, "P"), q(cs, "C"), q(cs + 2, "C")]
+        cr0 = (sum(lq[0]) / 2 - sum(lq[1]) / 2 + sum(lq[2]) / 2 - sum(lq[3]) / 2 - 0.01) if all(x is not None for x in lq) else np.nan
+        recs.append(dict(d=d, ps=ps, cs=cs, settle=settle, cr=cr0, live=live, imp=M / S, rich_today=(M / S) / (0.8 * rv) if rv > 0 else np.nan, skew=skew))
     R = pd.DataFrame(recs)
     aft = (spy_cl / spy14 - 1).abs().dropna(); past = aft.shift(1).rolling(20, min_periods=15).mean()
     R["rich_past"] = R.imp / R.d.map(past)
@@ -103,6 +105,11 @@ def main():
         x = x.dropna(); yrs = max((x.index.max() - x.index.min()).days / 365.25, 0.1)
         return np.expm1(np.log1p(f * x.clip(lower=-1)).sum() / yrs)
     dev = R[R.per == "DEV"]
+    if os.environ.get("MODE") == "late":
+        import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import pin_test as PT, late_exit as LE
+        G = PT.signals(pd.read_parquet(f"{RAW}/idx_spxw_1400.parquet"), pd.read_parquet(f"{RAW}/oi_spxw.parquet")).set_index("d")
+        z = R.set_index("d").join(G.net_gex, how="inner"); z = z[(z.net_gex >= -0.114) & z.live.notna() & z.cr.notna()]
+        LE.run(z); return
     if os.environ.get("MODE") in ("gex", "gexgreeks"):      # Dec 22 diagnostic: the LIVE gamma rule (from SPXW OI) applied to the XSP trades
         import sys as _s; _s.path.insert(0, os.path.dirname(__file__)); import pin_test as PT
         Qs = pd.read_parquet(f"{RAW}/idx_spxw_1400.parquet"); OI = pd.read_parquet(f"{RAW}/oi_spxw.parquet")
