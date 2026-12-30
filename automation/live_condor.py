@@ -55,7 +55,8 @@ ET = ZoneInfo("America/New_York")
 # tiers and reconcile never mix. Ledgers stay ratios-only like the main one.
 LEDGER = ROOT / (os.environ.get("CONDOR_LEDGER") or "data/live_condor_ledger.jsonl")
 TITLE = os.environ.get("CONDOR_TITLE") or "Live XSP condor"
-TRADE, DATA_API = "https://api.alpaca.markets", "https://data.alpaca.markets"
+TRADE, DATA_API = os.environ.get("ALPACA_TRADE_BASE") or "https://api.alpaca.markets", "https://data.alpaca.markets"
+# Dec 30: ALPACA_TRADE_BASE=https://paper-api.alpaca.markets runs this same code in a paper account (Paper 2: 11:00 slot)
 UND, PROXY = "XSP", "SPY"
 K_MOVE, WING = 1.0, 1.0       # WING: fallback for ledger rows written before Dec 7 (all $1)
 # Dec 7 (Connor: get ahead of index drift): wing width is a SHARE OF THE PRICE, not a fixed $1. 0.15% of XSP rounded
@@ -78,7 +79,8 @@ RANGE_CUT, MIN_NAT = 1.4, 0.05
 # Dec 19 (Connor, after research/xsp_search.py passed its pre-registered holdouts): 14:00 shorts at 0.5 x the implied move
 # (was 1.0). 15:00 (retired, shadow only): k 1.0, cut 1.2, $3 wings = research/xsp_search.py MODE=15's pick (Dec 21).
 # $2 wings via the tier rule once one $2 condor is <= ~15% of the account (tiers.TIER2_EQUITY $870).
-SLOTS = {14: dict(start=dt.time(13, 58), end=dt.time(14, 30), k=0.5, cut=1.4),
+SLOTS = {11: dict(start=dt.time(10, 58), end=dt.time(11, 30), k=0.5, cut=1.4),    # Dec 30: Paper 2 forward test only
+         14: dict(start=dt.time(13, 58), end=dt.time(14, 30), k=0.5, cut=1.4),
          15: dict(start=dt.time(14, 58), end=dt.time(15, 20), k=1.0, cut=1.2)}   # retired; shadow = MODE=15 pick
 # Floor rule (Connor, Nov 24): below this account equity one contract is far above the ~30% stake -> pause and ask.
 FLOOR = float(os.environ.get("CONDOR_FLOOR") or 180)
@@ -496,7 +498,7 @@ def main():
     except Exception as ex:
         print(f"::warning::live condor reconcile failed: {str(ex)[:200]}")
     global K_MOVE, RANGE_CUT
-    slots = [int(x) for x in (os.environ.get("CONDOR_SLOTS") or "14").replace(" ", "").split(",") if x in ("14", "15")] or [14]
+    slots = [int(x) for x in (os.environ.get("CONDOR_SLOTS") or "14").replace(" ", "").split(",") if x in ("11", "14", "15")] or [14]
     if os.environ.get("CONDOR_RECONCILE_ONLY") == "1":
         print("::notice::live condor: reconcile-only run"); return
     slot = next((h for h in slots if SLOTS[h]["start"] <= now.time() <= SLOTS[h]["end"]), None)
@@ -589,9 +591,9 @@ def main():
     except Exception as ex:
         row["status"] = f"error: {str(ex)[:160]}"
         _finish(row); notify_alert(TITLE, f"{mode}: could not price today's condor: {ex}"); return
-    gex_on = slot == 14 and (os.environ.get("CONDOR_GEX_RULE") or "on").lower() != "off"
+    gex_on = slot in (11, 14) and (os.environ.get("CONDOR_GEX_RULE") or "on").lower() != "off"
     gx, gx_note = None, ""
-    if slot == 14:
+    if slot in (11, 14):
         try:
             gx, gn = gex_signal(now.date(), e["spot"] * 10)
             row["gex"] = round(gx, 3)
@@ -599,7 +601,7 @@ def main():
             gx_note = f"; dealer gamma {gx:+.3f} (skip below {GEX_CUT:+.3f}; {gn} strikes)"
         except Exception as ex:
             gx_note = f"; dealer gamma n/a ({str(ex)[:80]}) -> not used today"
-    if slot == 14:      # Dec 22 lever watch: logged only, never used to trade (research/lever_meta.py: switching on flags lost)
+    if slot in (11, 14):      # Dec 22 lever watch: logged only, never used to trade (research/lever_meta.py: switching on flags lost)
         try:
             lv = row.setdefault("levers", {})
             lv["skew"] = round(e["skew"], 3) if e.get("skew") is not None else None

@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   paper:
+    # Dec 30 (Connor): SPY paper condor retired -- Paper 2 now runs paper_xsp_1100.yml, Paper 3 paper_overnight.yml
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
