@@ -104,7 +104,10 @@ def picks_for(fri, state):
     raw = fetch_daily(syms, fri - dt.timedelta(days=HISTORY_DAYS), fri, "raw")
     for d in (adj, raw):
         d["date"] = pd.to_datetime(d.timestamp).dt.tz_convert("America/New_York").dt.date
-    if fri not in set(adj.date):
+    # Dec 30 fix: a holiday Friday (Christmas 2026, Good Friday, Jul 4 on a Friday) has no Friday close -- the week's
+    # last close (Thursday) completes the formation week. Before this, the shadow stopped at the Dec 25 formation.
+    have = [x for x in set(adj.date) if x <= fri]
+    if not have or (fri - max(have)).days > 1:
         raise RuntimeError(f"no closes for formation {fri} yet")
     # build_panel labels weeks by Friday; pass the following Monday so the formation week is complete
     p = build_panel(adj, raw, {k: names.get(k, k) for k in set(syms)}, fri + dt.timedelta(days=3))
@@ -112,6 +115,8 @@ def picks_for(fri, state):
     rk = lambda x: B.xrank(x, U)
     live = (0.35 * rk(f["rs_live"]) + 0.25 * rk(f["trend"]) + 0.20 * rk(f["hi52"])) / 0.80
     w = pd.Timestamp(fri)
+    if w not in live.index:                               # holiday Friday: the panel may label the week by its last day
+        w = max(x for x in live.index if x <= w)
     s = live.loc[w].where(U.loc[w]).dropna().sort_values(ascending=False)
     cand = list(s.index[: N * 5])
     codes = sic2(cand, state)
