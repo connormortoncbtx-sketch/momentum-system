@@ -124,6 +124,83 @@ def signals(Q, OI):
     return pd.DataFrame(out)
 
 
+def magnet(Q, OI):
+    """PRE-REGISTERED Dec 30 (Connor: "Go"; idea #1): centre the condor on the dealer-gamma MAGNET strike.
+    Days: the live rule on SPX (range skip, gamma skip net_gex >= -0.114). Magnet = the strike within 1% of spot with the
+    largest gamma x (call OI + put OI) at 14:00 ET. If |magnet - spot| <= 0.5 x straddle, the condor is centred on the
+    magnet (shorts magnet -/+ 0.5 x straddle, same wings); otherwise unchanged. Quarter-spread fills, $4.80 fees.
+    PASS only if (1) magnet-centred growth at a 15% stake beats spot-centred in BOTH 2023-24 and 2025-26, AND
+    (2) mechanism: on shifted days the close lands nearer the magnet than the 14:00 spot (mean |close - magnet| <
+    mean |close - spot|), with the slope of (close - spot) on (magnet - spot) > 0 at t >= 2."""
+    import math
+    T = (2 / 6.5) / 252; cl, rr, p14 = IC.etf_bars("SPY")
+    OI = OI.copy(); OI["d"] = pd.to_datetime(OI.d)
+    oi = {d: {(round(float(k), 3), r): float(q) for k, r, q in zip(g.strike, g.right, g.quantity)} for d, g in OI.groupby("d")}
+    rows = []
+    for d, q in Q.groupby(pd.to_datetime(Q.d)):
+        if d not in oi or d not in cl.index or d not in p14.index or not rr.get(d, np.nan) < 1.4:
+            continue
+        q = q[(q.ask > 0) & (q.ask >= q.bid) & (q.bid >= 0)]
+        B = {(round(float(k), 3), r): (float(b), float(a)) for k, r, b, a in zip(q.strike, q.right, q.bid, q.ask)}
+        mid = lambda k, r: sum(B[(k, r)]) / 2
+        ks = sorted({k for k, r in B if (k, "C") in B and (k, "P") in B})
+        if len(ks) < 10:
+            continue
+        S = min(((k, k + mid(k, "C") - mid(k, "P")) for k in ks), key=lambda x: abs(x[0] - x[1]))[1]
+        atm = min(ks, key=lambda k: abs(k - S)); M = mid(atm, "C") + mid(atm, "P")
+        K = np.array([k for k in ks if abs(k / S - 1) <= 0.02])
+        otm = K >= S; px = np.array([mid(k, "C") if c else mid(k, "P") for k, c in zip(K, otm)])
+        lo, hi = np.full(len(K), 0.01), np.full(len(K), 3.0)
+        for _ in range(40):
+            md = (lo + hi) / 2; v, _d = bs(S, K, T, md, otm); hi = np.where(v > px, md, hi); lo = np.where(v > px, lo, md)
+        iv = (lo + hi) / 2; _, d1 = bs(S, K, T, iv, otm)
+        gam = np.exp(-d1 ** 2 / 2) / (S * iv * np.sqrt(T))
+        oc = np.array([oi[d].get((round(float(k), 3), "C"), 0.0) for k in K]); op = np.array([oi[d].get((round(float(k), 3), "P"), 0.0) for k in K])
+        tot = (gam * (oc + op)).sum()
+        if tot <= 0:
+            continue
+        net = (gam * (oc - op)).sum() / tot
+        if net < -0.114:
+            continue
+        near = np.abs(K / S - 1) <= 0.01
+        mag = float(K[near][np.argmax((gam * (oc + op))[near])]) if near.any() else S
+        settle = float(cl[d]) * S / float(p14[d])
+        near_s = [k for k in ks if abs(k - S) < 0.01 * S]; step = min(np.diff(sorted(near_s))) if len(near_s) > 2 else 5.0
+        w = step * np.ceil(0.0027 * S / step - 1e-9)
+        def condor(c):
+            ps = min((k for k, r in B if r == "P"), key=lambda k: abs(k - (c - 0.5 * M))); cs = min((k for k, r in B if r == "C"), key=lambda k: abs(k - (c + 0.5 * M)))
+            L = [(ps, "P", -1), (ps - w, "P", 1), (cs, "C", -1), (cs + w, "C", 1)]
+            if cs <= ps or any((round(x, 3), r) not in B for x, r, _ in L):
+                return None
+            qs = [B[(round(x, 3), r)] for x, r, _ in L]
+            m_cr = sum(-sd * (b + a) / 2 for (b, a), (_, _, sd) in zip(qs, L)); nat = sum((b if sd < 0 else -a) for (b, a), (_, _, sd) in zip(qs, L))
+            if not 0.025 * w <= m_cr <= 0.40 * w:
+                return None
+            cr = m_cr - 0.25 * (m_cr - nat)
+            pay = sum(-sd * (max(settle - x, 0) if r == "C" else max(x - settle, 0)) for x, r, sd in L)
+            return (cr - pay - 0.048) / (w - cr)
+        base = condor(S)
+        shift = abs(mag - S) <= 0.5 * M and abs(mag - S) >= step / 2
+        mg = condor(mag) if shift else base
+        if base is None or mg is None:
+            continue
+        rows.append(dict(d=d, S=S, M=M, mag=mag, settle=settle, shift=shift, base=base, mag_r=mg, net=net))
+    R = pd.DataFrame(rows).set_index("d")
+    print(f"::notice::MAGNET {len(R)} live-rule SPX days 2023-26; shifted on {R['shift'].mean():.0%}; median |magnet - spot| on shifted days {(R[R['shift']].mag - R[R['shift']].S).abs().median():.1f} pts (straddle {R.M.median():.1f})")
+    sh = R[R["shift"]]
+    a = (sh.settle - sh.mag).abs().mean(); b = (sh.settle - sh.S).abs().mean()
+    x = (sh.mag - sh.S).values; y = (sh.settle - sh.S).values
+    slope = (x * y).sum() / (x * x).sum(); res = y - slope * x; se = np.sqrt((res ** 2).sum() / max(len(x) - 1, 1) / (x * x).sum())
+    print(f"::notice::MAGNET mechanism (shifted days, n {len(sh)}): mean |close - magnet| {a:.2f} vs |close - spot| {b:.2f} pts; slope of (close - spot) on (magnet - spot) {slope:+.2f} (t {slope / se:.1f})")
+    ok = a < b and slope / se >= 2
+    for lab, sel in (("2023-24", R.index < P2), ("2025-26", R.index >= P2)):
+        z = R[sel]
+        print(f"::notice::MAGNET {lab}: spot-centred {z.base.mean()*100:+.1f}%/trade, {IC.growth(z.base)*100:+.0f}%/yr | magnet-centred {z.mag_r.mean()*100:+.1f}%/trade, {IC.growth(z.mag_r)*100:+.0f}%/yr "
+              f"| shifted days only: {z[z['shift']].base.mean()*100:+.1f}% -> {z[z['shift']].mag_r.mean()*100:+.1f}% (n {int(z['shift'].sum())})")
+        ok &= IC.growth(z.mag_r) > IC.growth(z.base)
+    print(f"::notice::MAGNET DECISION: {'PASSES' if ok else 'fails'}")
+
+
 def greeks(Z, label, G=None):
     """PRE-REGISTERED Dec 22 (before any result; stricter bar, Connor: "we can be stricter now"):
     signals |CHARM| and |VANNA| (imbalance size; a condor is hurt by a push in either direction) -> skip when in the top
@@ -196,6 +273,8 @@ def main():
     Q = pd.read_parquet(f"{RAW}/idx_spxw_1400.parquet"); Q["d"] = pd.to_datetime(Q.d)
     days = sorted(set(Q.d.dt.date))
     OI = pull_oi(C, days)
+    if os.environ.get("MODE") == "magnet":
+        magnet(Q, OI); return
     T = IC.trades(Q, "SPY"); T = T[T.fill == "q"].set_index("d").r
     G = signals(Q, OI).set_index("d")
     cl, _, p14 = IC.etf_bars("SPY")
