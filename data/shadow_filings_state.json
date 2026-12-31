@@ -1,5 +1,5 @@
 {
- "since": "2026-12-30T14:24:07-05:00",
+ "since": "2026-12-30T17:26:58-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -399,7 +399,7 @@
    "event_type": "strategic_review",
    "summary": "Special stockholder meeting adjourned to December 17 to align merger vote timing with CHMI.",
    "entry_date": "2026-12-02",
-   "entry": 4.019
+   "entry": 3.991
   },
   {
    "book": "long_contract_win",
@@ -989,7 +989,7 @@
    "event_type": "restructuring",
    "summary": "One-for-ten reverse stock split effective December 7, 2026; previously announced.",
    "entry_date": "2026-12-08",
-   "entry": 3.9
+   "entry": 3.813
   },
   {
    "book": "short_bad_news",
@@ -2772,7 +2772,7 @@
    "event_type": "acquisition",
    "summary": "Company acquiring Pritchard Electric and McDaniel Electric for up to $10M in stock with earnout provisions.",
    "entry_date": "2026-12-18",
-   "entry": 7.91
+   "entry": 7.874
   },
   {
    "book": "short_bad_news",
@@ -3412,7 +3412,7 @@
    "event_type": "debt_financing",
    "summary": "$200M term loan refinancing at SOFR+90bps with restrictive covenants.",
    "entry_date": "2026-12-22",
-   "entry": 17.52
+   "entry": 17.31
   },
   {
    "book": "short_bad_news",
@@ -4016,7 +4016,7 @@
    "event_type": "exec_departure",
    "summary": "CFO Bradley Heine resigns effective January 1, 2027; CEO assumes interim financial officer role.",
    "entry_date": "2026-12-24",
-   "entry": 35.06
+   "entry": 35.01
   },
   {
    "book": "short_bad_news",
@@ -4851,6 +4851,96 @@
    "decided": "2026-12-30T14:52:44.082627-05:00",
    "event_type": "exec_departure",
    "summary": "Vice President and Chief Accounting Officer Joe Henderson departing effective January 4, 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "HUBG",
+   "accession": "0001193125-26-515442",
+   "decided": "2026-12-31T03:13:39.436240-05:00",
+   "event_type": "listing_deficiency",
+   "summary": "Nasdaq delisting extension granted through Feb 2027; auditor changed; financial filings severely delinquent.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FCEL",
+   "accession": "0001104659-26-141724",
+   "decided": "2026-12-31T03:13:41.633998-05:00",
+   "event_type": "exec_appointment",
+   "summary": "CEO Jason Few's severance package substantially enhanced; suggests potential change-of-control transaction.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "VATE",
+   "accession": "0001006837-26-000149",
+   "decided": "2026-12-31T03:13:45.985295-05:00",
+   "event_type": "debt_financing",
+   "summary": "Forbearance extension on defaulted $9.50% convertible and $10.50% secured notes due 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RWT",
+   "accession": "0001104659-26-141697",
+   "decided": "2026-12-31T03:13:51.922671-05:00",
+   "event_type": "dilution_other",
+   "summary": "One-for-five reverse stock split effective January 4, 2027; previously announced.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TPVG",
+   "accession": "0001580345-26-000040",
+   "decided": "2026-12-31T03:13:56.629742-05:00",
+   "event_type": "exec_departure",
+   "summary": "President Srivastava departs; interim CFO Wilhelms assumes role effective December 31, 2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "OPFI",
+   "accession": "0001818502-26-000111",
+   "decided": "2026-12-31T03:13:58.666058-05:00",
+   "event_type": "contract_loss",
+   "summary": "Company terminates BNCC bank acquisition; pays $1.46M termination fee after regulatory withdrawal.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "INO",
+   "accession": "0001193125-26-515287",
+   "decided": "2026-12-31T03:14:03.184998-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company establishes $100M at-the-market equity offering, replacing prior $60M program.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ERII",
+   "accession": "0001421517-26-000096",
+   "decided": "2026-12-31T03:14:05.721608-05:00",
+   "event_type": "debt_financing",
+   "summary": "Fourth amendment to credit agreement grants covenant relief through June 2027; liquidity concerns evident.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "FRMI",
+   "accession": "0001213900-26-134036",
+   "decided": "2026-12-31T03:14:08.083079-05:00",
+   "event_type": "debt_financing",
+   "summary": "Debt amendment extends timeline, releases collateral lien for $14.2M payment.",
    "entry_date": null,
    "entry": null
   }
