@@ -29,7 +29,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: theta-run-${{ inputs.terminal }}    # cached-only runs (terminal=no) don't queue behind a data pull
+  group: theta-run-${{ inputs.terminal }}-${{ inputs.save || 'nosave' }}    # cached-only analysis runs don't queue behind a data pull (save=yes)
   cancel-in-progress: false
 
 jobs:
