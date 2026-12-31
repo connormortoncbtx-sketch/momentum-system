@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-30T09:32:38+00:00",
+ "updated": "2026-12-31T09:35:42+00:00",
  "start": "2026-10-27T00:00:00+00:00",
- "settlements": 193,
- "days": 64.21,
+ "settlements": 196,
+ "days": 65.21,
  "notional": 10000.0,
  "capital": 12000.0,
- "funding_usd": 101.24,
+ "funding_usd": 102.39,
  "basis_usd": 0.0,
- "tbill_usd": 80.22,
- "carry_ann_pct": 4.8,
- "total_ann_pct": 4.8,
- "excess_ann_pct": 1.0,
+ "tbill_usd": 81.47,
+ "carry_ann_pct": 4.78,
+ "total_ann_pct": 4.78,
+ "excess_ann_pct": 0.98,
  "share_positive": 0.332,
- "last_rate": 0.0
+ "last_rate": 0.0001152714415789
 }
