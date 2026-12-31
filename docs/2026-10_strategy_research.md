@@ -4399,3 +4399,10 @@ range in bottom quarter, <= 0.53): adds 21 days; 2023-24 +148 -> +78% (13 days -
 Range x gamma table (mean/trade, n): negative-gamma days lose in EVERY range bucket (-9.2% / -5.5% / -5.2% / -19.4%);
 positive gamma wins in every bucket incl. range >= 1.4 (+9.0%, n 11). -> The two rules act independently; gamma is the
 dominant one; no interaction beats plain OR logic.
+
+### Dec 30, 2026: three more pre-registered ideas, all fail
+
+- **Leveraged-ETF close flow** (`research/letf_close.py`): on days SPY had moved ≥1% by 3:30, trading 3:30–4:00 in that direction made −0.1 / −0.6 bp per trade (t −0.2). Fails.
+- **S&P 500 addition front-running** (`research/sp500_adds.py`): the top 20 profitable non-members by market cap were added within 3 months 3.9× (2018–21) and 5.9× (2022–26) as often as the top-200 base rate, but the basket made +13.2% vs SPY +15.7% and +13.6% vs +13.2% a year. The prediction works, but the trade doesn't. Fails.
+- **Turn-of-month timing for the core book** (`research/turn_of_month.py`): SPY on turn-of-month days made +8.6 vs +5.8 bp/day (2016–20) and +5.5 vs +5.9 bp/day (2021–26); pooled t 0.2. Those days are 19% of all days and earned 22% of the return. Tilting the 80/20 book cut return by about 3.5 points a year for no Sharpe gain. Fails: the effect has disappeared.
+- **Claude 8-K desk:** already covered by the October LLM filing study (bad news drifts, good news is priced by the open; the contract-win long went into Contract-10, now off).
