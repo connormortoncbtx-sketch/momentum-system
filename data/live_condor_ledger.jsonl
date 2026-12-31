@@ -57,3 +57,4 @@
 {"date": "2026-12-30", "mode": "yes", "slot": 14, "status": "skipped: Fed minutes day"}
 {"date": "2026-12-30", "mode": "yes", "slot": 15, "status": "skipped: Fed minutes day"}
 {"date": "2026-12-31", "mode": "yes", "slot": 14, "status": "skipped: month-end day", "shadow": {"ps": 723.0, "cs": 725.0, "wp": 1.0, "wc": 1.0, "mid": 0.43, "natural": 0.41, "risk_w": 1.0, "spot": 723.88, "spy": 720.615}, "gex": -0.466, "range_ratio": 1.111}
+{"date": "2026-12-31", "mode": "yes", "slot": 15, "status": "skipped: month-end day"}
