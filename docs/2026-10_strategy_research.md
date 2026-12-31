@@ -4391,3 +4391,11 @@ Fed decision days, condor sold at 15:00 ET (shorts 1.0 straddle out, $3 wings), 
 ## Bond / dollar stress skip (Dec 30, 2026; xsp_skip2 MODE=bonds; pre-registered; FAILS)
 TLT or UUP 9:30-14:00 range >= 1.5x its prior 20-day mean range (8-10% of days). Live rule on stress days: +1.7%/trade
 (2019-23) and +7.4% (2024-26) vs ~0.0% / +4.6% other days -- stress days were BETTER. Corr with |result| +0.07 / +0.04.
+
+## Skip-rule interactions (Dec 30, 2026; pin_test MODE=override; pre-registered; both FAIL)
+SPX 2023-26, 669 days with OI. Override A (no range skip when net_gex in its top quarter, >= +0.503): adds back 6 days;
+2023-24 +148 -> +126%/yr (the 1 added day -100%), 2025-26 +205 -> +247% (5 days +34.9%). Override B (no gamma skip when
+range in bottom quarter, <= 0.53): adds 21 days; 2023-24 +148 -> +78% (13 days -27.7%), 2025-26 +205 -> +210%.
+Range x gamma table (mean/trade, n): negative-gamma days lose in EVERY range bucket (-9.2% / -5.5% / -5.2% / -19.4%);
+positive gamma wins in every bucket incl. range >= 1.4 (+9.0%, n 11). -> The two rules act independently; gamma is the
+dominant one; no interaction beats plain OR logic.
