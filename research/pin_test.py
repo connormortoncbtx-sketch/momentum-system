@@ -124,7 +124,40 @@ def signals(Q, OI):
     return pd.DataFrame(out)
 
 
-def magnet(Q, OI):
+def override(Q, OI):
+    """PRE-REGISTERED Dec 30 (Connor: should the skip rules relate to each other? -> "Sure").
+    SPX live shape (k 0.5, ~0.27% wings, quarter-spread fills, $4.80 fees) on EVERY day with OI (no skips applied), then:
+      live  skip if range >= 1.4 OR net_gex < -0.114
+      A     range skip NOT applied when net_gex is in its top quarter (cut from 2023-24 days)
+      B     gamma skip NOT applied when range is in its bottom quarter (cut from 2023-24 days)
+    PASS (each override separately): growth at a 15% stake above live in BOTH 2023-24 and 2025-26.
+    The range x gamma table is reported for context only."""
+    globals()["_ALLDAY"] = True
+    R = magnet(Q, OI, allday=True)
+    p1 = R[R.index < P2]; g75 = p1.net.quantile(0.75); r25 = p1.rr.quantile(0.25)
+    live = (R.rr >= 1.4) | (R.net < -0.114)
+    A = ((R.rr >= 1.4) & (R.net < g75)) | (R.net < -0.114)
+    B = (R.rr >= 1.4) | ((R.net < -0.114) & (R.rr > r25))
+    print(f"::notice::OVERRIDE {len(R)} SPX days; cuts from 2023-24: gamma top quarter >= {g75:+.3f}, range bottom quarter <= {r25:.2f}")
+    print(f"::notice::OVERRIDE days A adds back: {int((live & ~A).sum())}; days B adds back: {int((live & ~B).sum())}")
+    res = {}
+    for lab, sel in (("2023-24", R.index < P2), ("2025-26", R.index >= P2)):
+        z = R[sel]
+        for nm, sk in (("live", live), ("A", A), ("B", B)):
+            k = z.base[~sk[sel]]; res[(nm, lab)] = IC.growth(k)
+            add = z.base[(live & ~sk)[sel]]
+            print(f"::notice::OVERRIDE {lab} {nm:4}: {len(k)} trades, {k.mean()*100:+.1f}%/trade, growth {res[(nm, lab)]*100:+.0f}%/yr"
+                  + (f" | the {len(add)} added-back days averaged {add.mean()*100:+.1f}%" if nm != "live" else ""))
+    for nm in ("A", "B"):
+        ok = all(res[(nm, l)] > res[("live", l)] for l in ("2023-24", "2025-26"))
+        print(f"::notice::OVERRIDE DECISION {nm}: {'PASSES' if ok else 'fails'}")
+    rb = pd.cut(R.rr, [0, 0.7, 1.0, 1.4, 99], labels=["range <0.7", "0.7-1.0", "1.0-1.4", ">=1.4"])
+    gb = pd.cut(R.net, [-9, -0.114, R.net.median(), 9], labels=["gamma < -0.114", "mid", "high"])
+    t = R.groupby([rb, gb], observed=True).base.agg(["mean", "count"])
+    print("::notice::OVERRIDE table (all years, mean result per trade, n): " + " | ".join(f"{a}/{b}: {r['mean']*100:+.1f}% ({int(r['count'])})" for (a, b), r in t.iterrows()))
+
+
+def magnet(Q, OI, allday=False):
     """PRE-REGISTERED Dec 30 (Connor: "Go"; idea #1): centre the condor on the dealer-gamma MAGNET strike.
     Days: the live rule on SPX (range skip, gamma skip net_gex >= -0.114). Magnet = the strike within 1% of spot with the
     largest gamma x (call OI + put OI) at 14:00 ET. If |magnet - spot| <= 0.5 x straddle, the condor is centred on the
@@ -138,7 +171,7 @@ def magnet(Q, OI):
     oi = {d: {(round(float(k), 3), r): float(q) for k, r, q in zip(g.strike, g.right, g.quantity)} for d, g in OI.groupby("d")}
     rows = []
     for d, q in Q.groupby(pd.to_datetime(Q.d)):
-        if d not in oi or d not in cl.index or d not in p14.index or not rr.get(d, np.nan) < 1.4:
+        if d not in oi or d not in cl.index or d not in p14.index or not rr.get(d, np.nan) < (99 if allday else 1.4):
             continue
         q = q[(q.ask > 0) & (q.ask >= q.bid) & (q.bid >= 0)]
         B = {(round(float(k), 3), r): (float(b), float(a)) for k, r, b, a in zip(q.strike, q.right, q.bid, q.ask)}
@@ -160,7 +193,7 @@ def magnet(Q, OI):
         if tot <= 0:
             continue
         net = (gam * (oc - op)).sum() / tot
-        if net < -0.114:
+        if net < -0.114 and not allday:
             continue
         near = np.abs(K / S - 1) <= 0.01
         mag = float(K[near][np.argmax((gam * (oc + op))[near])]) if near.any() else S
@@ -184,8 +217,10 @@ def magnet(Q, OI):
         mg = condor(mag) if shift else base
         if base is None or mg is None:
             continue
-        rows.append(dict(d=d, S=S, M=M, mag=mag, settle=settle, shift=shift, base=base, mag_r=mg, net=net))
+        rows.append(dict(d=d, S=S, M=M, mag=mag, settle=settle, shift=shift, base=base, mag_r=mg, net=net, rr=float(rr.get(d, np.nan))))
     R = pd.DataFrame(rows).set_index("d")
+    if allday:
+        return R
     print(f"::notice::MAGNET {len(R)} live-rule SPX days 2023-26; shifted on {R['shift'].mean():.0%}; median |magnet - spot| on shifted days {(R[R['shift']].mag - R[R['shift']].S).abs().median():.1f} pts (straddle {R.M.median():.1f})")
     sh = R[R["shift"]]
     a = (sh.settle - sh.mag).abs().mean(); b = (sh.settle - sh.S).abs().mean()
@@ -280,6 +315,8 @@ def main():
     OI = pull_oi(C, days)
     if os.environ.get("MODE") == "magnet":
         magnet(Q, OI); return
+    if os.environ.get("MODE") == "override":
+        override(Q, OI); return
     T = IC.trades(Q, "SPY"); T = T[T.fill == "q"].set_index("d").r
     G = signals(Q, OI).set_index("d")
     cl, _, p14 = IC.etf_bars("SPY")
