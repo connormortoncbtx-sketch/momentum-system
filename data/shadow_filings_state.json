@@ -1,5 +1,5 @@
 {
- "since": "2026-12-30T17:26:58-05:00",
+ "since": "2026-12-31T14:39:42-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -273,16 +273,6 @@
   },
   {
    "book": "short_bad_news",
-   "symbol": "MTX",
-   "accession": "0001140361-26-046200",
-   "decided": "2026-12-01T12:43:45.357397-05:00",
-   "event_type": "acquisition",
-   "summary": "Company acquiring Clariant's global adsorbents business for $956.5M; debt financing secured.",
-   "entry_date": "2026-12-02",
-   "entry": 61.0
-  },
-  {
-   "book": "short_bad_news",
    "symbol": "DSGR",
    "accession": "0001193125-26-483088",
    "decided": "2026-12-01T12:43:50.388429-05:00",
@@ -293,146 +283,6 @@
   },
   {
    "book": "short_bad_news",
-   "symbol": "BNAI",
-   "accession": "0001493152-26-054790",
-   "decided": "2026-12-01T12:43:53.595967-05:00",
-   "event_type": "partnership",
-   "summary": "Increased ownership in Accelevate to 20% via dilutive equity issuance; partnership deepens.",
-   "entry_date": "2026-12-02",
-   "entry": 17.55
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "DJT",
-   "accession": "0001437749-26-038509",
-   "decided": "2026-12-01T12:44:00.160384-05:00",
-   "event_type": "debt_financing",
-   "summary": "Paid off $883.5M convertible debt; pending TAE merger with significant capital/execution risks.",
-   "entry_date": "2026-12-02",
-   "entry": 4.59
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "PSIX",
-   "accession": "0001193125-26-483015",
-   "decided": "2026-12-01T12:44:02.800480-05:00",
-   "event_type": "exec_departure",
-   "summary": "Chairman Jiwen Zhang resigns from board effective December 1, 2026 due to Weichai America exit.",
-   "entry_date": "2026-12-02",
-   "entry": 39.51
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "BCBP",
-   "accession": "0001193125-26-483009",
-   "decided": "2026-12-01T12:44:11.730981-05:00",
-   "event_type": "divestiture",
-   "summary": "Bank divests $70M cannabis loans, $77M deposits to exit underperforming segment.",
-   "entry_date": "2026-12-02",
-   "entry": 9.02
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "MPT",
-   "accession": "0001193125-26-483001",
-   "decided": "2026-12-01T12:44:14.387355-05:00",
-   "event_type": "routine",
-   "summary": "Investor presentation at leveraged finance conference; refinancing and capital structure updates.",
-   "entry_date": "2026-12-02",
-   "entry": 2.003
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "UNIT",
-   "accession": "0000950103-26-018539",
-   "decided": "2026-12-01T12:44:28.515658-05:00",
-   "event_type": "debt_financing",
-   "summary": "Company refinances revolving credit facility; extends maturity to 2031 with higher rates.",
-   "entry_date": "2026-12-02",
-   "entry": 4.14
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "AVTX",
-   "accession": "0001534120-26-000059",
-   "decided": "2026-12-01T12:44:31.519148-05:00",
-   "event_type": "clinical_positive",
-   "summary": "Abdakibart Phase 2 expansion into CPPD disease; study initiation planned H1 2027.",
-   "entry_date": "2026-12-02",
-   "entry": 8.96
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "CYPH",
-   "accession": "0001104659-26-133058",
-   "decided": "2026-12-01T12:44:43.910824-05:00",
-   "event_type": "acquisition",
-   "summary": "Cypherpunk acquired 15 MW Tennessee data center for $7.95M to vertically integrate Zcash mining operations.",
-   "entry_date": "2026-12-02",
-   "entry": 17.5
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "ABTC",
-   "accession": "0001193125-26-482829",
-   "decided": "2026-12-01T12:44:49.857945-05:00",
-   "event_type": "contract_loss",
-   "summary": "Company loses critical Bitcoin mining infrastructure; receives $460.7M contingent on relocation.",
-   "entry_date": "2026-12-02",
-   "entry": 5.6
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "PLTK",
-   "accession": "0001828016-26-000059",
-   "decided": "2026-12-02T06:15:48.766251-05:00",
-   "event_type": "restructuring",
-   "summary": "15% workforce reduction (~$15M cost) to optimize structure amid organic portfolio revenue challenges.",
-   "entry_date": "2026-12-02",
-   "entry": 2.45
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "MITT",
-   "accession": "0001628280-26-076567",
-   "decided": "2026-12-02T06:15:53.217395-05:00",
-   "event_type": "strategic_review",
-   "summary": "Special stockholder meeting adjourned to December 17 to align merger vote timing with CHMI.",
-   "entry_date": "2026-12-02",
-   "entry": 3.991
-  },
-  {
-   "book": "long_contract_win",
-   "symbol": "XRN",
-   "accession": "0001628280-26-076537",
-   "decided": "2026-12-02T06:15:58.006164-05:00",
-   "event_type": "contract_win",
-   "summary": "Acquisition of 561-unit senior living portfolio in Nashville for $365M; closing December 7, 2026 pending conditions.",
-   "entry_date": "2026-12-02",
-   "entry": 30.91
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "RYAM",
-   "accession": "0001140361-26-046395",
-   "decided": "2026-12-02T06:16:00.552377-05:00",
-   "event_type": "strategic_review",
-   "summary": "Board observer seats granted to top-ten shareholders during ongoing strategic review process.",
-   "entry_date": "2026-12-02",
-   "entry": 5.2
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "HNRG",
-   "accession": "0001628280-26-076529",
-   "decided": "2026-12-02T06:16:03.258367-05:00",
-   "event_type": "debt_financing",
-   "summary": "Company secures $75M senior secured revolving credit facility with tight financial covenants.",
-   "entry_date": "2026-12-02",
-   "entry": 9.9
-  },
-  {
-   "book": "short_bad_news",
    "symbol": "PSNL",
    "accession": "0001193125-26-483844",
    "decided": "2026-12-02T06:16:07.546042-05:00",
@@ -440,76 +290,6 @@
    "summary": "Acquisition by Tempus AI completed; shareholders receive $16.25/share cash plus stock consideration.",
    "entry_date": null,
    "entry": null
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "RILY",
-   "accession": "0001213900-26-125525",
-   "decided": "2026-12-02T06:16:10.401456-05:00",
-   "event_type": "acquisition",
-   "summary": "BRC acquiring Sangoma; pro forma financials filed; shareholder vote pending December 8.",
-   "entry_date": "2026-12-02",
-   "entry": 3.11
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "VGZ",
-   "accession": "0001104659-26-133398",
-   "decided": "2026-12-02T06:16:16.405460-05:00",
-   "event_type": "acquisition",
-   "summary": "Supreme Court grants interim order for Artemis Gold acquisition; shareholder vote January 19, 2027.",
-   "entry_date": "2026-12-02",
-   "entry": 2.39
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "INN",
-   "accession": "0001104659-26-133360",
-   "decided": "2026-12-02T06:16:29.103713-05:00",
-   "event_type": "equity_financing",
-   "summary": "Announced 24M share offering; signaled $52M hotel acquisition and $500M+ pipeline; divesting assets",
-   "entry_date": "2026-12-02",
-   "entry": 6.58
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "DJT",
-   "accession": "0001437749-26-038576",
-   "decided": "2026-12-02T06:16:41.969959-05:00",
-   "event_type": "acquisition",
-   "summary": "TMTG merger with TAE Technologies shareholder vote supplement filed; stockholder meeting December 14, 2026.",
-   "entry_date": "2026-12-02",
-   "entry": 4.59
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "DLX",
-   "accession": "0001104659-26-133331",
-   "decided": "2026-12-02T06:16:44.156682-05:00",
-   "event_type": "divestiture",
-   "summary": "Company divesting Promotional Solutions business unit; closing expected by end of 2026.",
-   "entry_date": "2026-12-02",
-   "entry": 25.55
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "UMAC",
-   "accession": "0001683168-26-009209",
-   "decided": "2026-12-02T06:16:47.362468-05:00",
-   "event_type": "routine",
-   "summary": "Investor day presentation on drone component manufacturer's growth strategy into defense/commercial/consumer segments.",
-   "entry_date": "2026-12-02",
-   "entry": 12.05
-  },
-  {
-   "book": "short_bad_news",
-   "symbol": "ARTV",
-   "accession": "0001193125-26-483677",
-   "decided": "2026-12-02T06:16:56.426783-05:00",
-   "event_type": "exec_departure",
-   "summary": "CEO and two senior executives terminated; COO promoted to CEO; restructuring and program discontinuation.",
-   "entry_date": "2026-12-02",
-   "entry": 4.1
   },
   {
    "book": "short_bad_news",
@@ -2320,17 +2100,6 @@
    "summary": "U.S. Army prime contract award $2.5M for AI-enabled threat detection software; first milestone $995K completed.",
    "entry_date": "2026-12-16",
    "entry": 2.18
-  },
-  {
-   "book": "long_contract_div",
-   "symbol": "SPAI",
-   "accession": "0001493152-26-056773",
-   "decided": "2026-12-15T15:37:09.975589-05:00",
-   "event_type": "contract_win",
-   "summary": "U.S. Army prime contract award $2.5M for AI-enabled threat detection software; first milestone $995K completed.",
-   "entry_date": "2026-12-16",
-   "entry": 2.18,
-   "vol60": 1.020792724425189
   },
   {
    "book": "short_bad_news",
@@ -4801,8 +4570,8 @@
    "decided": "2026-12-30T14:52:31.640096-05:00",
    "event_type": "acquisition",
    "summary": "Merger with ClearOne extended 30 days to January 27, 2027; regulatory approvals still pending.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 1.49
   },
   {
    "book": "long_contract_win",
@@ -4811,8 +4580,8 @@
    "decided": "2026-12-30T14:52:34.337905-05:00",
    "event_type": "contract_win",
    "summary": "Amended ground lease for Project Matador campus; sublease contingent, terminable March 2027.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 1.725
   },
   {
    "book": "long_contract_div",
@@ -4821,8 +4590,9 @@
    "decided": "2026-12-30T14:52:34.337905-05:00",
    "event_type": "contract_win",
    "summary": "Amended ground lease for Project Matador campus; sublease contingent, terminable March 2027.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 1.725,
+   "vol60": 1.4193258126055162
   },
   {
    "book": "short_bad_news",
@@ -4831,8 +4601,8 @@
    "decided": "2026-12-30T14:52:39.584944-05:00",
    "event_type": "equity_financing",
    "summary": "Private placement: $528K for 55K shares + 55K warrants at $9.60/share",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 8.01
   },
   {
    "book": "short_bad_news",
@@ -4841,8 +4611,8 @@
    "decided": "2026-12-30T14:52:41.864551-05:00",
    "event_type": "dilution_other",
    "summary": "Board rescinded 1.7M vested restricted shares from 5 executives; $6.5M liability reduction.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 3.15
   },
   {
    "book": "short_bad_news",
@@ -4851,8 +4621,8 @@
    "decided": "2026-12-30T14:52:44.082627-05:00",
    "event_type": "exec_departure",
    "summary": "Vice President and Chief Accounting Officer Joe Henderson departing effective January 4, 2027.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 2.09
   },
   {
    "book": "short_bad_news",
@@ -4861,8 +4631,8 @@
    "decided": "2026-12-31T03:13:39.436240-05:00",
    "event_type": "listing_deficiency",
    "summary": "Nasdaq delisting extension granted through Feb 2027; auditor changed; financial filings severely delinquent.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 18.3
   },
   {
    "book": "short_bad_news",
@@ -4871,8 +4641,8 @@
    "decided": "2026-12-31T03:13:41.633998-05:00",
    "event_type": "exec_appointment",
    "summary": "CEO Jason Few's severance package substantially enhanced; suggests potential change-of-control transaction.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 5.63
   },
   {
    "book": "short_bad_news",
@@ -4881,8 +4651,8 @@
    "decided": "2026-12-31T03:13:45.985295-05:00",
    "event_type": "debt_financing",
    "summary": "Forbearance extension on defaulted $9.50% convertible and $10.50% secured notes due 2027.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 2.63
   },
   {
    "book": "short_bad_news",
@@ -4891,8 +4661,8 @@
    "decided": "2026-12-31T03:13:51.922671-05:00",
    "event_type": "dilution_other",
    "summary": "One-for-five reverse stock split effective January 4, 2027; previously announced.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 2.28
   },
   {
    "book": "short_bad_news",
@@ -4901,8 +4671,8 @@
    "decided": "2026-12-31T03:13:56.629742-05:00",
    "event_type": "exec_departure",
    "summary": "President Srivastava departs; interim CFO Wilhelms assumes role effective December 31, 2026.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 3.25
   },
   {
    "book": "short_bad_news",
@@ -4911,8 +4681,8 @@
    "decided": "2026-12-31T03:13:58.666058-05:00",
    "event_type": "contract_loss",
    "summary": "Company terminates BNCC bank acquisition; pays $1.46M termination fee after regulatory withdrawal.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 5.15
   },
   {
    "book": "short_bad_news",
@@ -4921,8 +4691,8 @@
    "decided": "2026-12-31T03:14:03.184998-05:00",
    "event_type": "equity_financing",
    "summary": "Company establishes $100M at-the-market equity offering, replacing prior $60M program.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 1.26
   },
   {
    "book": "short_bad_news",
@@ -4931,8 +4701,8 @@
    "decided": "2026-12-31T03:14:05.721608-05:00",
    "event_type": "debt_financing",
    "summary": "Fourth amendment to credit agreement grants covenant relief through June 2027; liquidity concerns evident.",
-   "entry_date": null,
-   "entry": null
+   "entry_date": "2026-12-31",
+   "entry": 7.08
   },
   {
    "book": "short_bad_news",
@@ -4941,27 +4711,101 @@
    "decided": "2026-12-31T03:14:08.083079-05:00",
    "event_type": "debt_financing",
    "summary": "Debt amendment extends timeline, releases collateral lien for $14.2M payment.",
+   "entry_date": "2026-12-31",
+   "entry": 1.725
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RMBI",
+   "accession": "0001628280-26-081545",
+   "decided": "2026-12-31T15:09:46.854813-05:00",
+   "event_type": "prelim_results_bad",
+   "summary": "Material impairment and investment losses totaling ~$30M; net loss expected Q4/FY2026.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_win",
+   "symbol": "QNME",
+   "accession": "0001213900-26-134379",
+   "decided": "2026-12-31T15:09:49.016335-05:00",
+   "event_type": "contract_win",
+   "summary": "Master Compute Services Agreement win: $100M+ over 60 months, 64 NVIDIA HGX B300 nodes",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "long_contract_div",
+   "symbol": "QNME",
+   "accession": "0001213900-26-134379",
+   "decided": "2026-12-31T15:09:49.016335-05:00",
+   "event_type": "contract_win",
+   "summary": "Master Compute Services Agreement win: $100M+ over 60 months, 64 NVIDIA HGX B300 nodes",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "INDP",
+   "accession": "0001493152-26-058977",
+   "decided": "2026-12-31T15:09:54.168058-05:00",
+   "event_type": "debt_financing",
+   "summary": "Series B convertible note amendment extends funding deadline to March 31, 2027; tranche-based structure with dilutive warrants.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "VANI",
+   "accession": "0001753926-26-002556",
+   "decided": "2026-12-31T15:09:56.727144-05:00",
+   "event_type": "regulatory_approval",
+   "summary": "Nasdaq approves combined ClearOne-Cortigent listing; merger progresses toward close.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "SEV",
+   "accession": "0001493152-26-058972",
+   "decided": "2026-12-31T15:10:01.809019-05:00",
+   "event_type": "equity_financing",
+   "summary": "Registered direct offering and private placement: $9.6M gross proceeds via 8.8M share dilution, warrant repricing",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "TONX",
+   "accession": "0001493152-26-058969",
+   "decided": "2026-12-31T15:10:04.354394-05:00",
+   "event_type": "buyback_dividend",
+   "summary": "Company announces Rule 10b5-1 trading plan for share repurchases under existing $250M authorization.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "CRNC",
+   "accession": "0001628280-26-081529",
+   "decided": "2026-12-31T15:10:07.141514-05:00",
+   "event_type": "exec_departure",
+   "summary": "Chief Administrative Officer Jennifer Salinas resigns effective Dec 31; two executives receive $7M retention bonuses",
    "entry_date": null,
    "entry": null
   }
  ],
  "div": {
-  "nav": 76.1552064427333,
+  "nav": 74.37267043092345,
   "closed": [
    {
-    "symbol": "CRMD",
-    "entry_date": "2026-12-15",
-    "exit_date": "2026-12-30",
-    "vol60": 0.829448496956978
-   },
-   {
-    "symbol": "GNL",
-    "entry_date": "2026-12-15",
-    "exit_date": "2026-12-30",
-    "vol60": 0.26463413343344944
+    "symbol": "SPAI",
+    "entry_date": "2026-12-16",
+    "exit_date": "2026-12-31",
+    "vol60": 1.020792724425189
    }
   ],
-  "last_date": "2026-12-30",
+  "last_date": "2026-12-31",
   "history": {
    "2026-10-15": 100.3592,
    "2026-10-16": 98.6604,
@@ -5015,7 +4859,8 @@
    "2026-12-24": 81.6409,
    "2026-12-28": 80.6592,
    "2026-12-29": 79.512,
-   "2026-12-30": 76.1552
+   "2026-12-30": 76.1552,
+   "2026-12-31": 74.3727
   }
  }
 }
