@@ -1,5 +1,5 @@
 {
- "since": "2026-12-31T14:39:42-05:00",
+ "since": "2026-12-31T17:28:55-05:00",
  "open": [
   {
    "book": "short_bad_news",
@@ -4791,6 +4791,96 @@
    "decided": "2026-12-31T15:10:07.141514-05:00",
    "event_type": "exec_departure",
    "summary": "Chief Administrative Officer Jennifer Salinas resigns effective Dec 31; two executives receive $7M retention bonuses",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "ASPI",
+   "accession": "0001477932-26-007858",
+   "decided": "2027-01-01T03:41:17.412432-05:00",
+   "event_type": "acquisition",
+   "summary": "Second amendment to merger agreement extends outside date to March 31, 2027; reduces cash condition.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "QXL",
+   "accession": "0001493152-26-059096",
+   "decided": "2027-01-01T03:41:23.744259-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company established $30M at-the-market equity offering with AGP; significant dilution expected.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "BARK",
+   "accession": "0001628280-26-081606",
+   "decided": "2027-01-01T03:41:25.916433-05:00",
+   "event_type": "exec_departure",
+   "summary": "Principal Financial Officer terminated without cause; internal interim CFO appointed effective immediately.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RCMT",
+   "accession": "0000929638-26-004943",
+   "decided": "2027-01-01T03:41:28.313269-05:00",
+   "event_type": "debt_financing",
+   "summary": "Revolving credit facility increased $65M to $70M; maturity extended to 2031",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "RILY",
+   "accession": "0001213900-26-134627",
+   "decided": "2027-01-01T03:41:31.545301-05:00",
+   "event_type": "debt_financing",
+   "summary": "Company secures $20M FLLO term loan at high cost with related-party involvement",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "DGXX",
+   "accession": "0001213900-26-134622",
+   "decided": "2027-01-01T03:41:34.123320-05:00",
+   "event_type": "equity_financing",
+   "summary": "Company upsizes at-the-market offering by $95M, adding to prior $175M raised. Significant shareholder dilution.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "INDP",
+   "accession": "0001493152-26-059062",
+   "decided": "2027-01-01T03:41:38.950231-05:00",
+   "event_type": "equity_financing",
+   "summary": "Expanded at-the-market offering from $100M to $196.5M capacity via amendment.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "MLAB",
+   "accession": "0001437749-26-040975",
+   "decided": "2027-01-01T03:41:43.148324-05:00",
+   "event_type": "exec_departure",
+   "summary": "Senior VP Continuous Improvement and Operations terminated without cause, effective March 31, 2027.",
+   "entry_date": null,
+   "entry": null
+  },
+  {
+   "book": "short_bad_news",
+   "symbol": "LMNR",
+   "accession": "0001104659-26-141959",
+   "decided": "2027-01-01T03:41:45.730020-05:00",
+   "event_type": "partnership",
+   "summary": "ACP transfers 50% interest in 1,284-acre Arizona farm to WAM affiliate; receives $4.6M reimbursements.",
    "entry_date": null,
    "entry": null
   }
