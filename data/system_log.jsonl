@@ -4330,3 +4330,5 @@
 {"timestamp": "2027-01-01T20:01:49.421281+00:00", "workflow": "alpaca_monitor", "status": "info", "message": "Starting monitor (duration=69min, mode=PAPER)", "metrics": {}, "errors": []}
 {"timestamp": "2027-01-01T20:01:49.425959+00:00", "workflow": "alpaca_monitor", "status": "info", "message": "Skipped: market holiday 2027-01-01", "metrics": {}, "errors": []}
 {"timestamp": "2027-01-01T20:24:10.375459+00:00", "workflow": "shadow_filings", "status": "success", "message": "Shadow filings: 0 judged-eligible, new long 0, new short 0, open trades 487, diversified-book NAV 74.37", "metrics": {}, "errors": []}
+{"timestamp": "2027-01-01T20:46:48.883038+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Starting alpaca_trader mode=exit", "metrics": {}, "errors": []}
+{"timestamp": "2027-01-01T20:46:48.885730+00:00", "workflow": "alpaca_trader", "status": "info", "message": "Skipped: not exit day (expected thursday)", "metrics": {}, "errors": []}
